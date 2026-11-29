@@ -1431,8 +1431,8 @@ f:b2f252bced4172f5b8873ca8a9bb85f2:perl-digest-sha1/override
 f:da6646093c80f91b4d9028cdbe98debe:perl-test-requiresinternet/CHANGELOG
 f:f469cafe1eeaed9f8409eb7d6a5418c2:perl-test-requiresinternet/spkgbuild
 f:066ea1eca6f948b9eb191744bc9d6591:perl-test-requiresinternet/override
-f:d5c624b87e14bae45c2d51bee58c3a9e:perlbrew/CHANGELOG
-f:6b67dd3e11d3c12d2f4323b783912b7e:perlbrew/spkgbuild
+f:aa2d54b6380ec4582e5ac1a760617212:perlbrew/CHANGELOG
+f:dce1dc01648cda2ff72e674f3511d0a4:perlbrew/spkgbuild
 f:b09abb74529edd08005f0823a39bfd03:perlbrew/override
 f:cf9521d5023cd268f6f7258eda576ee3:perl-io-stringy/CHANGELOG
 f:d2e00b7b9a84f444e68dd1e483342688:perl-io-stringy/spkgbuild

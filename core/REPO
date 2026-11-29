@@ -659,8 +659,8 @@ f:c4138b8e11767053457881c8b81312ba:spirv-headers/CHANGELOG
 f:d24c9c71b018fe6e5c2ad1af30d32485:spirv-headers/spkgbuild
 f:85283baa2c314405363324abc6333f6e:spirv-headers/override
 f:7877ffe889e5387287f5a94910e8a0a3:which/.pkgfiles
-f:0554f130b86d25d40e29dbf3da1ae5a6:which/CHANGELOG
-f:303e3b8c872f72331ab7ff499bd6dd82:which/spkgbuild
+f:18752fec0f6d6333916ab46096febb5e:which/CHANGELOG
+f:c10522f6e45299e92701ae61cdd19ebf:which/spkgbuild
 f:ed9054ffcfe6f5b4b598f8e3697cf502:js52/mozjs52-disable-mozglue.patch
 f:90b3f5df0c0574dc6fef34de39df02aa:js52/no-error.diff
 f:a2790bdc6b6e1434488b1a4da6f80b85:js52/mozjs52-fix-soname.patch
@@ -1666,8 +1666,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:aa792e2fdf6cd23e49c97ef1ea4df7a3:flex/CHANGELOG
-f:f6cfaa7f8ea1a3a3c50702f50e173505:flex/spkgbuild
+f:cd4eb19dfd4b85d584e7ace41d1ee39a:flex/CHANGELOG
+f:bc2cb8edf0c688f8ffc6650e8af4440b:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:cec64449ba3c6fb8ec03ba068dcd2e5d:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch

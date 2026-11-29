@@ -1,7 +1,7 @@
 # description : Just-in-time compiler and drop-in replacement for Lua 5.1.
 
 name=luajit
-version=20261126101019.g3bfb8fa4ab970b36d42d108ead04e92341c49998
+version=20261128145730.gb82d612fe6d4d9901e63cb9fb9d7ddd201b03180
 release=2
 _name=LuaJIT
 _commit=${version##*.g}

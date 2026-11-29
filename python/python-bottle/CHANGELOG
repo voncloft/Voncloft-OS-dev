@@ -127,3 +127,13 @@ Release=2
 
 Synopsis:
 Upgraded from version 0.13.3 to version 0.13.4
+
+----------------------------------------------------------------
+
+Date: Sun Nov 29 04:38:20 AM EST 2026
+
+Version=0.13.5
+Release=2
+
+Synopsis:
+Changed from version 0.13.4 to version 0.13.5

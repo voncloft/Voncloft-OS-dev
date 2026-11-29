@@ -2467,8 +2467,8 @@ f:3efceb5ff2edf2dc0d88a00d547ae945:python-pafy/CHANGELOG
 f:c699c5c23c67653befa1289814e17352:python-pafy/spkgbuild
 f:61d3945377d7838f9bc144ba7a850e93:python-execnet/CHANGELOG
 f:90b1aaa7fdc872c7a6398267ff235851:python-execnet/spkgbuild
-f:8c31acc13f4df49ffd90e7ef259aed3c:python-statsmodels/CHANGELOG
-f:9605535946795fe9bf5834ff86cab1eb:python-statsmodels/spkgbuild
+f:0c0b20e213ad11f944db9cfcb9727110:python-statsmodels/CHANGELOG
+f:f36a7cf838b295e29858e3caccf9df6b:python-statsmodels/spkgbuild
 f:5338747543fd61824add4bf877d53b38:python-waitress/CHANGELOG
 f:d4ed72b27cea8db80ec351cb442d72f8:python-waitress/spkgbuild
 f:3f80b039cdcd476bce9b0538853f0ac6:python-pytoml/.pkgfiles
@@ -2734,8 +2734,8 @@ f:1c377a9c339502e3c4be011353ea1531:python-oslotest/CHANGELOG
 f:ee5694e2c9f2d00765fe0d5c2fc42894:python-oslotest/spkgbuild
 f:3c18d90c591b973eb9da153c91bd4466:python-cppy/CHANGELOG
 f:8edf50ecf6109e553733c40edeca66a5:python-cppy/spkgbuild
-f:6934987700d0e52a2511f6ab18d92512:python-rope/CHANGELOG
-f:0f015953c5229d047cb1d7e61cd97456:python-rope/spkgbuild
+f:42510baa6c283cc9a188196bfa94cd12:python-rope/CHANGELOG
+f:4f303077cb6321f8127698ed6f8dbd3f:python-rope/spkgbuild
 f:7176f308ee5ff759755e9b282f453082:python-linkify-it-py/CHANGELOG
 f:5f2b49226082a89ce5f27e15e30f22e9:python-linkify-it-py/spkgbuild
 f:7ba3b9a0099eed5b7426ad4ef91f126d:python-marshmallow/CHANGELOG
@@ -2964,8 +2964,8 @@ f:1843359c97fa4ded6d139ffab9d78359:python-passlib/CHANGELOG
 f:1e9d9ebf4af707cec988473b8019dbef:python-passlib/spkgbuild
 f:1e2714245d8be96ce9284f319f630309:python-uritemplate/CHANGELOG
 f:4c3476e3579df789f70a5ba50ce41e68:python-uritemplate/spkgbuild
-f:dc498159c23754e071b5f85ad8cfea19:python-multipart/CHANGELOG
-f:b843591a6b35f4224198b4a1d7c78151:python-multipart/spkgbuild
+f:ab7fa96d750df7993368fc90a78ad710:python-multipart/CHANGELOG
+f:7e54a628413fb59e8ce8402fc8df9230:python-multipart/spkgbuild
 f:3147f7c5c9a547fe9d3ccd5d2a8506eb:python-phpserialize/CHANGELOG
 f:23f1e0e39940ee47b061b51055b79f1f:python-phpserialize/spkgbuild
 f:ecbdc78026109e1a517a389f213ef6f2:python-yarg/CHANGELOG
@@ -4172,8 +4172,8 @@ f:29ae0b36ae6d8bca8e6c7e728cefca39:python-geoip/CHANGELOG
 f:be3d1c8811e1180d8b42ec0e4c283620:python-geoip/spkgbuild
 f:c5f9d447978c016600c080e7de2d690a:python-jsonrpc-server/spkgbuild
 f:abd6e55a5c080eff6bb75b68ae9bf170:python-jsonrpc-server/override
-f:17f5e9ea46ff584e57d19b3622a353d4:python-bottle/CHANGELOG
-f:02eab53463350c1b80a41e6f6a5b5cb8:python-bottle/spkgbuild
+f:bfcbda4b14271e0a5f9cb95a399682d2:python-bottle/CHANGELOG
+f:7d947fb4a4838efb27ade827088bcaa2:python-bottle/spkgbuild
 f:53917fb09b8bf1299353682a2cee9844:python-pygpgme/CHANGELOG
 f:86970206483aa66fa5fa8e33786572d7:python-pygpgme/spkgbuild
 f:daa52cc3a0e94ef17726c34932905048:python-pygpgme/override
@@ -4409,8 +4409,8 @@ f:1f1f9de63257861790c68393a5376c9c:python-cffi/spkgbuild
 f:6dc4fe1e379ebe483b060940e2a3624f:python-cffi/override
 f:b79bc99df66ae761143f2b902a50b133:python-flask-restful/CHANGELOG
 f:11556b2feb731fbd180bfa8c31f762b5:python-flask-restful/spkgbuild
-f:a234fc94a25daae4a2b089e0e6c6aa8c:python-libtmux/CHANGELOG
-f:c1a7c1657e0a7e7f9ae2784926edd73b:python-libtmux/spkgbuild
+f:aa60efb1b4c0831ac801ecdc7e7dedb8:python-libtmux/CHANGELOG
+f:ef7624c435650af67ef2ecf3604ba504:python-libtmux/spkgbuild
 f:c7fb316d6b218bd95cf8def7737519bd:python-podcastparser/CHANGELOG
 f:a0d5d0a398b7dccd5021d77597408236:python-podcastparser/spkgbuild
 f:247b3940b662960e0b04d944d3cf08fa:python-pyscreenshot/CHANGELOG
@@ -4544,8 +4544,8 @@ f:4fba6e62239b6ea402bb3fa2152fea88:python-pymediainfo/spkgbuild
 f:d0ac97b4aabc739d3b09c78ac0f990c5:python-memcached/CHANGELOG
 f:9744f25ae229c0a48e943bc56c14a4fd:python-memcached/spkgbuild
 f:ac6d28e57eced0c73ed8273a3816d63b:python-memcached/override
-f:7361c7c6a267915f77f5912061267d5c:python-hypothesis/CHANGELOG
-f:973574c5a5b540e249569a84a194f4b0:python-hypothesis/spkgbuild
+f:2d705a57eec872b2807b6531b0f68de9:python-hypothesis/CHANGELOG
+f:10daffcb641aca68d39c4c601a214cc6:python-hypothesis/spkgbuild
 f:cc6cc74c6429c92298d62653efbe5eae:python-attrs/CHANGELOG
 f:47308d889e9fcc6c564023e49a1549c3:python-attrs/spkgbuild
 f:48cb205ba14f9d8a9e921f6973e71f52:python-xmlschema/CHANGELOG
