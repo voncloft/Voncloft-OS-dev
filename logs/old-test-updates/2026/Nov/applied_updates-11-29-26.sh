@@ -12,3 +12,5 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=20261128.001\| perl/perl-
 bash /usr/libexec/update-repo/changelog perl/perl-business-isbn-data/spkgbuild Changed\ from\ version\ 20261126.001\ to\ version\ 20261128.001
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.06\| perl/perl-email-address-xs/spkgbuild # update-repo-version 1.05 1.06
 bash /usr/libexec/update-repo/changelog perl/perl-email-address-xs/spkgbuild Changed\ from\ version\ 1.05\ to\ version\ 1.06
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.1.0.git20261129082423.g172cd8b588df84446b7a95d0949355d853a62799\| kde-apps/todolist/spkgbuild # update-repo-version 0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4 0.1.0.git20261129082423.g172cd8b588df84446b7a95d0949355d853a62799
+bash /usr/libexec/update-repo/changelog kde-apps/todolist/spkgbuild Changed\ from\ version\ 0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4\ to\ version\ 0.1.0.git20261129082423.g172cd8b588df84446b7a95d0949355d853a62799
