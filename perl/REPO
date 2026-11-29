@@ -704,8 +704,8 @@ f:1a142889657749714db321f364181483:perl-io-tty/override
 f:b60592423eadbf1985e3317e3feaf741:perl-pod-coverage/CHANGELOG
 f:da9a60df7c89cee355dfdc77a612c556:perl-pod-coverage/spkgbuild
 f:c3bef2b2b032290fe842a839479a5a87:perl-pod-coverage/override
-f:bb71ff7412e144626f6eaa5e19845dd4:perl-business-isbn-data/CHANGELOG
-f:ad085a5f607c96b02e65e3ca90495c07:perl-business-isbn-data/spkgbuild
+f:b9692b6e7d0060854f46a8fa174a4bf4:perl-business-isbn-data/CHANGELOG
+f:13968a43046ea5b3709ff33dbc9962e0:perl-business-isbn-data/spkgbuild
 f:1611f1e223d28ec76386256ea36156a4:perl-business-isbn-data/override
 f:cf30d3fcb6e88730db18d3aee00ff464:perl-role-tiny/.pkgfiles
 f:a586bca3f605d5aa06aede4de748399a:perl-role-tiny/CHANGELOG
@@ -2463,8 +2463,8 @@ f:f6655d991e64e0e232f2269d5dbd2636:perl-compress-bzip2/override
 f:028c3b996bfb3fa1592a89e769f92121:perl-cpanplus/CHANGELOG
 f:98ef842d50c4cd8615aa56ca33f1be7d:perl-cpanplus/spkgbuild
 f:067b1aa92c9d62a3f2c55f8c84ff2614:perl-cpanplus/override
-f:d0c72438ecd1e980b7bc97179560db35:perl-email-address-xs/CHANGELOG
-f:4391e22f599d7286c60462395eb9e99c:perl-email-address-xs/spkgbuild
+f:e40010fa6c707099f7af42547a1d94ad:perl-email-address-xs/CHANGELOG
+f:6e53d5a95b26e8c302d393d185820c08:perl-email-address-xs/spkgbuild
 f:d71436f37f207a0ecefcff8eb7629d3b:perl-email-address-xs/override
 f:3d2e48abdcfa96822c7a18627768810b:perl-set-infinite/CHANGELOG
 f:a4fe3fdbdb32042087fa3e49daa31951:perl-set-infinite/spkgbuild

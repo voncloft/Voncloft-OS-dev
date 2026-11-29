@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-email-address-xs
-version=1.05
+version=1.06
 release=3
 
 _name=Email-Address-XS

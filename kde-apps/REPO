@@ -29,7 +29,6 @@ d:dragon
 d:skladnik
 d:kubrick
 d:cantor
-d:knotes
 d:drawy
 d:kclock
 d:akonadi-calendar
@@ -421,8 +420,6 @@ f:2c2dfade4e1deade531556e0de91912b:kubrick/CHANGELOG
 f:8b375a5175bb4d84712e6564fb691420:kubrick/spkgbuild
 f:5327e514f8c282fdf6563a9e957132ab:cantor/CHANGELOG
 f:47e9f9456b4e60b982859690261b8ac3:cantor/spkgbuild
-f:01ea509efb595f023d662ef967dcc3e7:knotes/CHANGELOG
-f:12405688370c6473a9d989f10b0e0147:knotes/spkgbuild
 f:d55bdbb22b85c4a327699190e29e6c0a:drawy/spkgbuild
 f:5ae41beb1f603603528d387d2aec5a51:kclock/CHANGELOG
 f:18368a0c43ae85f8cdfb9f154f19ce54:kclock/spkgbuild
@@ -721,7 +718,8 @@ f:248109bcc25eca54653af126f7021a03:ktp-call-ui/CHANGELOG
 f:ab82219c2e9cf3c8640f61ec891fe623:ktp-call-ui/spkgbuild
 f:89fa1538b6c3f3ec82f4e541040d684a:umbrello/CHANGELOG
 f:562b9b34e9a349add26a8889c31c4cd0:umbrello/spkgbuild
-f:60bf24cb3938dde5a77c5d4b21bc68a3:marknote/spkgbuild
+f:4228269fc3ab0b65635a2ec708e811d6:marknote/CHANGELOG
+f:db3490dc3536267fe78c543a16a56f55:marknote/spkgbuild
 f:e58d3b24c4859854c9667869f7b20b1e:kaidan/CHANGELOG
 f:d5050cb4772a0ddf5c079acd5a43940e:kaidan/spkgbuild
 f:4469aeb92959f12bd7e66051e15c2f3b:kaidan/override
