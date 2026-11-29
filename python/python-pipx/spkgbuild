@@ -2,7 +2,7 @@
 # depends : python python-userpath python-argcomplete
 
 name=python-pipx
-version=1.19.1
+version=1.19.2
 release=1
 
 _name=${name#python-}

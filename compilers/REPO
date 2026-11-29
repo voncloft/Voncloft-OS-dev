@@ -80,9 +80,9 @@ f:6e4b2778397cdd3d3ceb263f4d6d1795:autoconf-archive/CHANGELOG
 f:99a249a0bbbfe499d4893c107fc27ded:autoconf-archive/spkgbuild
 f:efc0440e5ca259e93bcd80f291c0fe25:rust/spkgbuild.1
 f:29f5be29852ef45a9cc2e52fc3f77df9:rust/0001-bootstrap-Change-libexec-dir.patch
-f:2f6e848396c21d830e7c55ce9634468c:rust/CHANGELOG
+f:407a36055887d47b5471effdf7639422:rust/CHANGELOG
 f:707ef2e3d130fd97ba1769d8a128b008:rust/0001-cargo-Change-libexec-dir.patch
-f:232fa499659814cba24fbbd3adbd751a:rust/spkgbuild
+f:bf97b73d05bfb51520ddb4f7a467a095:rust/spkgbuild
 f:9e2fad33a490d0cfd0d7a21ad752afca:rust/override
 f:17bce39decd9d28762bec45f22cdb2b8:rust/spkgbuild-broken-dontknowwhy
 f:70861d1e87e9b6477b3c0481d6207885:rust/0002-compiler-Change-LLVM-targets.patch

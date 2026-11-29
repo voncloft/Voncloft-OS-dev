@@ -1,0 +1,2 @@
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4\| kde-apps/todolist/spkgbuild # update-repo-version 0.1.0.git20260621.g690599ea27158280995f4b4ef6e9293a33eeb9aa 0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4
+bash /usr/libexec/update-repo/changelog kde-apps/todolist/spkgbuild Changed\ from\ version\ 0.1.0.git20260621.g690599ea27158280995f4b4ef6e9293a33eeb9aa\ to\ version\ 0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4

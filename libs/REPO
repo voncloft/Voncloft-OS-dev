@@ -858,9 +858,9 @@ f:1a78f7ed1d8a424276ff3e3ade246f48:libburn/.pkgfiles
 f:9441b3403d4a75ed1eb60913fb1c5713:libburn/CHANGELOG
 f:57161161e9bb6c74279d3fec1bdb2e88:libburn/spkgbuild
 f:64e7cb299621271393dc53af9d13a21a:tpm2-tss/.pkgfiles
-f:4214d62de0ac81c94bb665fc7d3ee830:tpm2-tss/CHANGELOG
+f:8349bb7e44b671695ee43ac24becb23e:tpm2-tss/CHANGELOG
 f:10486f8a16f3ba55548d900685dff012:tpm2-tss/post-install.sh
-f:61e3bef0db9f1a2392af24bf289be7c8:tpm2-tss/spkgbuild
+f:d4566310a4158346d18ad47ce1cf3fa7:tpm2-tss/spkgbuild
 f:be502060d4e64284e90218be9487d68b:tpm2-tss/override
 f:2884994e6e4d13108f639a791a36e350:libidn/.pkgfiles
 f:b35c91375840c6c805086d6995736c7e:libidn/CHANGELOG

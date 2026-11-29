@@ -550,8 +550,8 @@ f:50b643d18545869686510f2484927ac1:yaml-cpp/spkgbuild
 f:7ac01c464a20b819f83658dc47184430:vte3/fix-W_EXITCODE.patch
 f:4ddfd8a77bd83c73c2ffc1fe133f540c:vte3/CHANGELOG
 f:0d8184845cc70f9bf2524f7e3f6ab38d:vte3/spkgbuild
-f:35fd9dcb22184b5a39719c07fe96cf19:opera/CHANGELOG
-f:313942a5ec198d6506a765c3b7fccc3a:opera/spkgbuild
+f:3db41146e898c27cc27ce41478813f47:opera/CHANGELOG
+f:78891a7be5f353c3b939d830b054c9c6:opera/spkgbuild
 f:7941ba1dbf8fbe35c205ec3ce1c24a67:opera/override
 f:3fdde7725b77b708966b6b9e9ad713bb:midori/spkgbuild
 f:ad898472f7538ffc3ff511c055fee535:jwm/jwm.desktop
@@ -1666,8 +1666,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:383dd4eec4924cd7021353da579c0707:flex/CHANGELOG
-f:47e9cc846b0059bc8659c68a63e00f86:flex/spkgbuild
+f:aa792e2fdf6cd23e49c97ef1ea4df7a3:flex/CHANGELOG
+f:f6cfaa7f8ea1a3a3c50702f50e173505:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:cec64449ba3c6fb8ec03ba068dcd2e5d:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch

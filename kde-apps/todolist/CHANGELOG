@@ -7,3 +7,13 @@ Release=2
 Synopsis:
 Make /usr/bin explicit for the package build and application launcher.
 
+
+----------------------------------------------------------------
+
+Date: Sun Nov 29 03:07:03 AM EST 2026
+
+Version=0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4
+Release=2
+
+Synopsis:
+Changed from version 0.1.0.git20260621.g690599ea27158280995f4b4ef6e9293a33eeb9aa to version 0.1.0.git20261129080618.gd31c6168e6a212cc5ec40a6c571cddf18512fca4

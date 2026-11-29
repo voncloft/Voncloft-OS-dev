@@ -430,8 +430,8 @@ f:a836e71ef2e661f99a699b4c01fe95f2:akonadi-calendar/.pkgfiles
 f:6ef369046ea0dd1232ed09ae83dab60c:akonadi-calendar/CHANGELOG
 f:89dca1b64dc2ef753f5f4f0f644e2902:akonadi-calendar/spkgbuild
 f:ac086ea97d3f96538eddf311ab679e52:todolist/.pkgfiles
-f:6b1003911152a0a715b9eee535ed3bc6:todolist/CHANGELOG
-f:602e3fa0aff0bf4bb42c64fb95356437:todolist/spkgbuild
+f:b571fb1718c05efcaa6f7896915da918:todolist/CHANGELOG
+f:dbbda10c1340c90826f9d33b3cfe70f7:todolist/spkgbuild
 f:6158d0dc5224b53eb8b62efbde204147:todolist/override
 f:73e7ac834d461f74090e5886059a9e76:todolist/.checksums
 f:8526ebfb913489c7ffb498a19bc6883b:kde-updater/.pkgfiles
