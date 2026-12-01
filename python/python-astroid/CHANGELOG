@@ -627,3 +627,13 @@ Release=4
 
 Synopsis:
 Upgraded from version 4.0.0 to version 4.3.4
+
+----------------------------------------------------------------
+
+Date: Tue Dec  1 04:00:08 EST 2026
+
+Version=4.4.0
+Release=4
+
+Synopsis:
+Changed from version 4.3.4 to version 4.4.0

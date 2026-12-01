@@ -1,0 +1,30 @@
+# description : PC/SC smart card library and resource manager
+# homepage : https://pcsclite.apdu.fr/
+# depends : flex meson ninja pkgconf polkit udev
+
+name=pcsclite
+version=2.5.4
+release=1
+
+source="https://pcsclite.apdu.fr/files/pcsc-lite-$version.tar.xz"
+options="!checksum"
+backup="etc/default/pcscd"
+
+build() {
+	cd pcsc-lite-$version
+	meson setup build \
+		--prefix=/usr \
+		--libdir=lib \
+		--sysconfdir=/etc \
+		--localstatedir=/var \
+		--buildtype=release \
+		-Ddefault_library=shared \
+		-Dlibsystemd=false \
+		-Dlibudev=true \
+		-Dpolkit=true
+	ninja -C build
+	DESTDIR="$PKG" ninja -C build install
+	# This repository uses SysV init; upstream installs these unconditionally.
+	rm -rf "$PKG/usr/lib/systemd" "$PKG/usr/sysusers.d"
+	install -Dm644 COPYING "$PKG/usr/share/licenses/$name/COPYING"
+}

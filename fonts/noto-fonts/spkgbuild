@@ -2,7 +2,7 @@
 # depends	: fontconfig
 
 name=noto-fonts
-version=2026.11.01
+version=2026.12.01
 release=phase3
 _name=notofonts.github.io
 source="${name}-${version}.tar.gz::https://codeload.github.com/notofonts/${_name}/tar.gz/refs/tags/noto-monthly-release-$version"

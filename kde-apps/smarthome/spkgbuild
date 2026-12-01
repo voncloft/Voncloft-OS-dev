@@ -2,7 +2,7 @@
 # depends : inetutils kde-deps-installer pulseaudio openssl python-broadlink qt6
 
 name=smarthome
-version=0.2.0.git20261127084138.gcb070b6cc6a5de9f7e4b8575b2264ce900709332
+version=0.2.0.git20261130070154.g6c9f168f6cf258053b0495e68ee09a67e16cba68
 release=1
 _commit=${version##*.g}
 _name=Smarthome

@@ -421,3 +421,13 @@ Vulkan manifests and firmware; preserve libglvnd ownership.
 Removed the obsolete post-install DKMS build and its hidden failures.
 
 ----------------------------------------------------------------
+
+----------------------------------------------------------------
+
+Date: Tue Dec  1 04:00:08 EST 2026
+
+Version=580.196.11
+Release=2
+
+Synopsis:
+Changed from version 580.196.07 to version 580.196.11

@@ -54,8 +54,8 @@ f:6d5813fcedee2e44e924cd8327321126:ruby-rainbow/CHANGELOG
 f:85329c435991daecf4c04f7625ce97c2:ruby-rainbow/spkgbuild
 f:404900da9dee22a89a7d2f0075fe3e6a:ruby-rainbow/override
 f:39ce9880db9590efcacaa1c8510af2bf:ruby-diff-lcs/.pkgfiles
-f:5c47de0c1ad4ddcf873ecece413c72dc:ruby-diff-lcs/CHANGELOG
-f:30dc8463519b7ec99488668ed3675fbe:ruby-diff-lcs/spkgbuild
+f:2b82c525612cc2e4e32428fbddcde7c2:ruby-diff-lcs/CHANGELOG
+f:5d9cf0435321756766ff970009406c5d:ruby-diff-lcs/spkgbuild
 f:268c7a28bb8b6e4569b2e8e86364995f:ruby-diff-lcs/override
 f:247975a49a2150643b319352b50b7301:ruby-rb-fsevent/CHANGELOG
 f:105b6859cce0390d8bc951e9eaaf7809:ruby-rb-fsevent/spkgbuild

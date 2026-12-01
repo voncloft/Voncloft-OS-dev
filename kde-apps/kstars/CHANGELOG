@@ -7,3 +7,13 @@ Release=3
 Synopsis:
 Select OpenCV 5 for rebuilding; upstream already supports its new module names.
 
+
+----------------------------------------------------------------
+
+Date: Tue Dec  1 04:00:08 EST 2026
+
+Version=3.8.6
+Release=3
+
+Synopsis:
+Changed from version 3.8.5 to version 3.8.6

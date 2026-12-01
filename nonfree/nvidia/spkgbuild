@@ -2,7 +2,7 @@
 # depends : gcc binutils make elfutils kmod gtk3 libglvnd libdrm libxcb libvdpau mesa wayland openssl xorg-libraries
 
 name=nvidia
-version=580.196.07
+version=580.196.11
 release=2
 source="https://download.nvidia.com/XFree86/Linux-x86_64/${version}/NVIDIA-Linux-x86_64-${version}.run
         README"

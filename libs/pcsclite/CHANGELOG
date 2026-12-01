@@ -1,0 +1,8 @@
+Date: Mon Nov 30 2026
+
+Version=2.5.4
+Release=1
+
+Synopsis:
+Added the PC/SC library and headers required to build VeraCrypt.
+Build without systemd integration for VonOS/SysV.

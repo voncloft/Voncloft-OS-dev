@@ -51,9 +51,9 @@ f:901281fc384dea63a384ef8af2777efc:samba/.pkgfiles
 f:98abcdacd06a8e4210d34c58b93464d4:samba/samba
 f:c65f2e42ce19954986906299c2b8851f:samba/post-upgrade.sh
 f:67bd17721c463cecde9859bcb091a50a:samba/smb.conf
-f:e962fd8f792482ce622deb86fddcd165:samba/CHANGELOG
+f:1da42a4df8567289535f1267ff34ff6d:samba/CHANGELOG
 f:c3d3a1a2a1520401ce5c91b9b9cf431d:samba/post-install.sh
-f:25e1c443cf56cb43db19647384f5ddd6:samba/spkgbuild
+f:dc569adceba681eaf585ff4a4871e475:samba/spkgbuild
 f:ebc5d4213d353aaa5aaf12fc5a9229f4:plex-media-server/.pkgfiles
 f:9322a10019c0226e3f9b8d1e0a3c22f3:plex-media-server/plexmediaserver.conf.d
 f:561722f0631737ca172ce54ab9413bb3:plex-media-server/plex.tmpfiles
@@ -113,10 +113,10 @@ f:4f96f4854a82cea84fe2b0ce92c795dc:mariadb/override
 f:7b305ff4127525649f08eac0e370e1a8:mariadb/pre-install.sh
 f:21d0ea24068e51fef54c4f51a1f3f37d:blacklist-hosts/.pkgfiles
 f:d36d8c1ca1e0fc10e6bc24714ac963bf:blacklist-hosts/post-upgrade.sh
-f:b82f2c5039382aad97d26c278cbb4695:blacklist-hosts/CHANGELOG
+f:600c1d7d5c41733d9a1e2c6b739b7e92:blacklist-hosts/CHANGELOG
 f:d36d8c1ca1e0fc10e6bc24714ac963bf:blacklist-hosts/post-install.sh
 f:3b365d0e52f2510a3e6f60ae04ec45af:blacklist-hosts/test
-f:5dabc9ef3a6a9921350c8af003d358b2:blacklist-hosts/spkgbuild
+f:5e51c239428e2bb8f5f407c44c397f1e:blacklist-hosts/spkgbuild
 f:915ed49eb11eeccfcc4e8b87a5b9c7e2:httpd/post-upgrade.sh
 f:96e267dcf2b286f0e043887315bdf941:httpd/CHANGELOG
 f:01b882c49d81d4f9a48106834fe88e54:httpd/httpd

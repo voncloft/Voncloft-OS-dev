@@ -2217,8 +2217,8 @@ f:32daade33ec8aa896048d6a6b356c03b:perl-scalar-list-utils/override
 f:bb91df3138642faede8b17fe27096315:perl-bit-vector/CHANGELOG
 f:1651707c5db74e36d95af75b977a3cd4:perl-bit-vector/spkgbuild
 f:3b0b818bc75de7002d8879340b4bc46b:perl-bit-vector/override
-f:f87f105b5d53dc965427441ef2174ed1:perl-xml-parser/CHANGELOG
-f:bcb0a1028e73847dbac92ff7d3866afe:perl-xml-parser/spkgbuild
+f:6a9b6087584fa2923e403cba9af687a9:perl-xml-parser/CHANGELOG
+f:15134f14a944ded9d69db875dee53380:perl-xml-parser/spkgbuild
 f:a2e98af1d43555e71d54571092118f5a:perl-xml-parser/override
 f:f9388612d8c745776a1e6331ac846f01:perl-font-ttf/CHANGELOG
 f:542a9cbe2c0bbd12bcc8c7de4ded5d9f:perl-font-ttf/spkgbuild

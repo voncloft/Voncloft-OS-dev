@@ -2,7 +2,7 @@
 # depends : perl-libwww expat perl-file-sharedir-install perl-file-sharedir
 
 name=perl-xml-parser
-version=2.59
+version=2.61
 release=1
 
 _name=XML-Parser

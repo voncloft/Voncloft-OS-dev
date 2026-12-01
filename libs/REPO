@@ -305,6 +305,7 @@ d:wcslib
 d:libclc
 d:libatomic_ops
 d:libogg
+d:pcsclite
 d:libpciaccess
 d:wayland
 d:guile
@@ -483,8 +484,8 @@ f:fda763f92c60beeb778f621fb07082d7:fdk-aac/override
 f:a8e4649379145aa920e78d8aa8c1a5e0:libnma/.pkgfiles
 f:98df1fce511b9e8afefa008d89c9c99b:libnma/CHANGELOG
 f:a19f670bb73614eb2cce04456d98d8f7:libnma/spkgbuild
-f:f432c5c1a516a74428b88e2d527b6cb2:gsl/CHANGELOG
-f:26253a665bc089e13e200417dd85df26:gsl/spkgbuild
+f:fafa56d9183bf2d091a11c4fdd500177:gsl/CHANGELOG
+f:623bf1cb6596e164f4bc672f9af25cea:gsl/spkgbuild
 f:ad516f88d2cbdf8fe350627639fafa5b:cxx-rust-cssparser/.pkgfiles
 f:a0849089d4c74d5ce427908a4fbf7f07:cxx-rust-cssparser/spkgbuild
 f:f648bdc58dcee6fa44db3eaa7b28a580:zita-resampler-libs/CHANGELOG
@@ -842,7 +843,8 @@ f:c069517d52023ccca39350f69bb91a7f:libxmu/spkgbuild
 f:029e6bfb7b261c234eed859cd5d941ea:libxmu/override
 f:89f656e7ff63bbd5dbf721ce54963c5d:libspiro/CHANGELOG
 f:3fcd47e2f4abc602242a6a89bafe8807:libspiro/spkgbuild
-f:f75cbac113a9a241074a5d8ac0b74bf5:indi/spkgbuild
+f:af2811ed677c29b5a72c068685f949af:indi/CHANGELOG
+f:48418e13ed3a6578e7b457de1a3fa193:indi/spkgbuild
 f:e479d11d0432866f5201e66b88d17a52:c-ares/.pkgfiles
 f:0ba8f404b6f96fad7736c649738e929a:c-ares/CHANGELOG
 f:9540d9e8be5fc9ba96de16d33003006b:c-ares/spkgbuild
@@ -1047,8 +1049,8 @@ f:79c8348562cd62ad0230013525e32448:npth/.pkgfiles
 f:34e7e49bf610c8082348c3f81df72787:npth/CHANGELOG
 f:48e0bfdde7d819a1775ddba25d54ecb6:npth/spkgbuild
 f:46a6338b6eeef51de9977a30dfdab30d:libwacom/.pkgfiles
-f:ca1e3d6fee6df75c4c5c3de1e7661a80:libwacom/CHANGELOG
-f:555b278d401e41c60c661b9905059e73:libwacom/spkgbuild
+f:38801b4ab7343fdc6c8390060c3d7bcb:libwacom/CHANGELOG
+f:5acf40803294779674e380171deef06f:libwacom/spkgbuild
 f:fc1fb69cbe2b6dc0477db8438e443a24:libwacom/override
 f:c3ae70689ce9ba5fefb6055d52fe94fb:libdmx/CHANGELOG
 f:1633f74b099456317ce86cf2fa936fb8:libdmx/spkgbuild
@@ -1098,8 +1100,8 @@ f:6e54d485422fa42d105fbf620505f15a:libzip/spkgbuild
 f:c770e59ff0a87e16af797b578d094a75:kquickimageeditor/.pkgfiles
 f:dde8b5377e58d7c3b403538b40df94a4:kquickimageeditor/spkgbuild
 f:1a005716a0c1a0280af8563c1879ae5d:freerdp/.pkgfiles
-f:7c1bd12d5b1e4dddc2f036c13f0418d8:freerdp/CHANGELOG
-f:af8097cdda0eef589a958952ad83fcb1:freerdp/spkgbuild
+f:b6fc61efdc81fe8f2b3c7249a011a8ac:freerdp/CHANGELOG
+f:e31aff785396467e2d7de6878999a320:freerdp/spkgbuild
 f:da0e79ef8ca25dc6499a74d1b5ff2ee9:freerdp/override
 f:af726e977eed101a30b847d222acd9f6:poppler/.pkgfiles
 f:8877aef84fd4670e61daf8720b8436e3:poppler/CHANGELOG
@@ -1190,6 +1192,10 @@ f:f80ec5a5490a0bfcf386e366873f8d29:libatomic_ops/override
 f:2b3ac26a707703c15e3e859df3246f58:libogg/.pkgfiles
 f:233f821b44996b38558ebc86c520d0e0:libogg/CHANGELOG
 f:448349d710aa6e0ce887dd5ef70176fd:libogg/spkgbuild
+f:c0c38f9f0edf8f620c8b39af79e0f10c:pcsclite/.pkgfiles
+f:900c7fdcf4fe322f85b04adc3f91e35b:pcsclite/CHANGELOG
+f:2269d3be1eed89b1fcdfe54e96df3196:pcsclite/spkgbuild
+f:3814e87f4eb535e5266b34c2091cb578:pcsclite/override
 f:27454e0782aba55eb1463d5ef3cf7c37:libpciaccess/CHANGELOG
 f:c8075758872b12d08fb78a8c595213d6:libpciaccess/spkgbuild
 f:676788257b67427a3e848e8e798bc943:wayland/CHANGELOG
@@ -1224,8 +1230,8 @@ f:b7272269874987518b4fa693bac73314:libsass/CHANGELOG
 f:e9e4ee55250765b8b6054c5cd0302f5a:libsass/spkgbuild
 f:1d9a321f887a05ef27e4582a2c0b215f:libmaxminddb/CHANGELOG
 f:a10f7ca526e80a13a4576e77248621be:libmaxminddb/spkgbuild
-f:c2f428cc7239675dd2778e4cef7d1c68:libxfce4ui/CHANGELOG
-f:22ae1ac2b6626f1f9f5fa2b94ee72809:libxfce4ui/spkgbuild
+f:5de1af21ab63464e1c0dbe0f48750bef:libxfce4ui/CHANGELOG
+f:40303c21869b84c264c06bf60a131dc4:libxfce4ui/spkgbuild
 f:2d4290331c80fe67b9b3717f92403848:libgtop/CHANGELOG
 f:1f58fcc6179601c2f76133d1be2545e5:libgtop/spkgbuild
 f:e3b49a59454c477a6d5d31d669001f32:libmicrohttpd/.pkgfiles
@@ -1315,8 +1321,8 @@ f:8e3029a913755df66933cf6beeb9f597:xwayland/override
 f:2aaee9ea03c7442460479fda1ae5eba3:libxrandr/CHANGELOG
 f:db006280e22e9cd7a1b34bf6e934c0ec:libxrandr/spkgbuild
 f:818c5d9f0f06937be942fee59f6b33c5:libxrandr/override
-f:7c78477f462e96af707404eaae3a6235:sdl3/CHANGELOG
-f:b4dfcd4cbcb45ed7ebc50e41b745a2bc:sdl3/spkgbuild
+f:a0e397ac8ce3aa5d0265847d35bba5f6:sdl3/CHANGELOG
+f:ef1c76d545a53a6253de67d28925425c:sdl3/spkgbuild
 f:028cbdbd57c2ed923108a5f86f424dbf:liblxqt/CHANGELOG
 f:16a7c503c10ed2f0c65203e72e34297c:liblxqt/spkgbuild
 f:8acaf986a40c1ad6d8183862c7671acb:highway/.pkgfiles

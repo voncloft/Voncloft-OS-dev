@@ -1,0 +1,8 @@
+source="https://pcsclite.apdu.fr/files/"
+
+get_generic()
+{
+	unset uversion
+	uversion=$(grep -Eo 'pcsc-lite-[0-9]+(\.[0-9]+)+\.tar\.xz' index.html | sed 's/^pcsc-lite-//; s/\.tar\.xz$//' | sort -Vu | tail -n1)
+	[ -n "$uversion" ]
+}

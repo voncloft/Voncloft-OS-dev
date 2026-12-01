@@ -1,22 +1,24 @@
-# description : disc encryption program
-# depends : lvm2 fuse2 fuse3 libsm wxgtk3 sudo yasm
+# description : Disk encryption with strong security based on TrueCrypt
+# homepage : https://veracrypt.io/
+# depends : lvm2 fuse2 libsm wxwidgets pcsclite sudo yasm pkgconf
 
 name=veracrypt
 version=1.26.31
-release=1
+release=2
 
-source="https://launchpad.net/$name/trunk/$version-update7/+download/VeraCrypt_$version-Update7_Source.tar.bz2
-	no-makeself.patch
-	veracrypt.desktop"
+source="https://github.com/veracrypt/VeraCrypt/releases/download/VeraCrypt_$version/VeraCrypt_${version}_Source.tar.bz2"
 options="!checksum"
 
 build() {
 	cd src
-	patch -Np1 < $SRC/no-makeself.patch
-	make PKG_CONFIG_PATH=/usr/lib/pkgconfig \
-	WX_CONFIG=/usr/bin/wx-config-gtk3
+	make WX_CONFIG=wx-config NOSTRIP=1 \
+		TC_EXTRA_CFLAGS="$CFLAGS $CPPFLAGS" \
+		TC_EXTRA_CXXFLAGS="$CXXFLAGS $CPPFLAGS" \
+		TC_EXTRA_LFLAGS="$LDFLAGS"
 
-	install -Dm 755 Main/$name $PKG/usr/bin/$name
-	install -Dm 644 $SRC/veracrypt.desktop -t $PKG/usr/share/applications
-	install -Dm 644 Resources/Icons/VeraCrypt-256x256.xpm "${PKG}/usr/share/pixmaps/veracrypt.xpm"
+	make WX_CONFIG=wx-config NOSTRIP=1 DESTDIR="$PKG" \
+		INSTALL_UNINSTALLER=0 \
+		INSTALL_APPIMAGE_FILES=0 \
+		INSTALL_LICENSE_DIR="share/licenses/$name" \
+		install
 }

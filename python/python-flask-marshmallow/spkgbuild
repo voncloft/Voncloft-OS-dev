@@ -2,7 +2,7 @@
 # depends : 
 
 name=python-flask-marshmallow
-version=1.5.0
+version=1.6.0
 release=2
 
 _name=flask_marshmallow

@@ -542,8 +542,8 @@ f:8c37ec4dba9c45b3540f990a6c1922c1:linux-pam/other
 f:9a0fd723a540d78f530e51d92bb5a2f1:iucode-tool/.pkgfiles
 f:21210f0d78bb590d4884d8cae9f3ad18:iucode-tool/spkgbuild
 f:0c5385253bb9954a3d344f35918943eb:iucode-tool/override
-f:55e95c1b760d097a6cfd23cfd8669f64:gnustep-base/CHANGELOG
-f:937eb8d298481a1c73ce1e2bf2b93f00:gnustep-base/spkgbuild
+f:26041244993829beb3e24939db11291d:gnustep-base/CHANGELOG
+f:5ed40ab1a3ad15fd7e172c92c0d4ff4a:gnustep-base/spkgbuild
 f:912e5d40ed293e3b8bb79cab7e1a97e8:gnustep-base/override
 f:1fed48c9de708a1cfc1cea23d192ba1a:yaml-cpp/CHANGELOG
 f:50b643d18545869686510f2484927ac1:yaml-cpp/spkgbuild
@@ -765,7 +765,7 @@ f:c71871f16c1686ce8b7da00106df2c69:linux-desktop/spkgbuild-old
 f:00f29470c3ec746265bee580841d9af1:linux-desktop/CHANGELOG
 f:d9fe01a5b35a56270feb14f496eba5c2:linux-desktop/post-install.sh
 f:cd5390e5b0e7cbe86cb692fa06666762:linux-desktop/config
-f:786e776828607fe73453c0d563a13e17:linux-desktop/.config
+f:320eeca6f7c6274a0327b7ee7c643386:linux-desktop/.config
 f:bc5d3f6aa4343673d26a2ed03aedb334:linux-desktop/spkgbuild
 f:c194b530a865ce178217d5166489eabf:linux-desktop/override
 f:677d4471c793b7a46eb9bffac6c38257:log-folders/CHANGELOG
@@ -1006,9 +1006,9 @@ f:133693fab2bd010a5213309f6192fd40:dash/spkgbuild
 f:e180301a32ea424f1eeffd066eaa1df7:iana-etc/.pkgfiles
 f:f20f387259d20577e4ab57239994bfcb:iana-etc/protocols
 f:85bd5b886c1f93353f3a885fa05bbdc3:iana-etc/services
-f:24fcfe109e872daa69f6abebfc8faaba:iana-etc/CHANGELOG
+f:01d4d9cb6012868da9c35a15c9cbde4c:iana-etc/CHANGELOG
 f:d6b011b611df75cfa3b42b933250c1a8:iana-etc/update.sh
-f:a06c71610cd026d3f680100ab7fe6c6d:iana-etc/spkgbuild
+f:e63d0a25f206873967eb924823b44cd1:iana-etc/spkgbuild
 f:7c58c2ddc8d578edfb75f92c103b5428:iana-etc/override
 f:3ed68d1e2536e259ed784b698e558da5:fcron/.pkgfiles
 f:9d68dd3a9dc9b6fa6d16dae91d9bd2e2:fcron/fcron_start
@@ -1035,8 +1035,8 @@ f:7467e2646fd67befffdb2496d03e7267:openssl/.nanorc
 f:ed2d7398d33251bc948c51344facd5e7:openssl/CHANGELOG
 f:3215023ed79222fbf3f6bbb79afc11a9:openssl/spkgbuild
 f:1a5d7823bfa9d2a24c80b14b3ef41bf6:openssl/override
-f:980f710de514f30d68a9d605c9eb28bf:spirv-llvm-translator/CHANGELOG
-f:5e0b768353625e73909e9b1a9097240b:spirv-llvm-translator/spkgbuild
+f:8c614287d8acadd7d187fda1e1fcf535:spirv-llvm-translator/CHANGELOG
+f:e9c56629d3e6e017a4f85943b569d273:spirv-llvm-translator/spkgbuild
 f:1e7af1f8f9a70856382e757f963943e0:spirv-llvm-translator/override
 f:4ba158f1bd915385b813623674932412:cdw/spkgbuild
 f:faa125cf43f0f8f395908f28e630c735:cdw/override
@@ -1381,8 +1381,8 @@ f:e395c32294a0d9c44ac790cf156b7c86:dconf/override
 f:1d74df087174fe619dd324fd4d56ac1f:gegl/.pkgfiles
 f:1f0cd683072ecd37bfdbbac4bb7028f8:gegl/CHANGELOG
 f:6765a5fe506f015eef1dc98d51f0ec6a:gegl/spkgbuild
-f:9ea206f14cbfb968e0394b1b18294b88:mercurial/CHANGELOG
-f:7f2293eeea5f8ed4a7c8a38f118495e8:mercurial/spkgbuild
+f:a51788c96db0243eec45dec996f1f56d:mercurial/CHANGELOG
+f:7246b54c4b29c0e78dd59ba6c83d7228:mercurial/spkgbuild
 f:1446643edbf0d394e471b972e16e2d3d:dbus-glib/.pkgfiles
 f:9fcc5a115c05cc7f4bda105ae8c9bf3b:dbus-glib/CHANGELOG
 f:8116440784e572dfc38c3d612a845359:dbus-glib/spkgbuild
@@ -1666,8 +1666,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:cd4eb19dfd4b85d584e7ace41d1ee39a:flex/CHANGELOG
-f:bc2cb8edf0c688f8ffc6650e8af4440b:flex/spkgbuild
+f:e55c70646186a332cd770560a0457ae1:flex/CHANGELOG
+f:d34e720b32fbcd9825588754a8f0b359:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:cec64449ba3c6fb8ec03ba068dcd2e5d:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1883,8 +1883,8 @@ f:f6493461cd9eecd1e4dc01bcd2d39def:iotop-fukt/override
 f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:305cb250d232e8c11d6669aa598adeb8:faad2/CHANGELOG
 f:9e5e2e5599fbec2fb9c8d54451fedb25:faad2/spkgbuild
-f:353116493188b80fee5eae451890e038:hugo/CHANGELOG
-f:b4f5ef7b055fdc2f7fdd3eff6e45ac21:hugo/spkgbuild
+f:8a9a9e39d3d43f9319cbf1dca9b07cb0:hugo/CHANGELOG
+f:567b630255ec6ea29eee6b68d086de8f:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG

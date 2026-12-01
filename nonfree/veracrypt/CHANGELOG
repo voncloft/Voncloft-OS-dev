@@ -156,3 +156,17 @@ Release=1
 
 Synopsis:
 Changed from version 1.26.30 to version 1.26.31
+
+----------------------------------------------------------------
+
+Date: Mon Nov 30 2026
+
+Version=1.26.31
+Release=2
+
+Synopsis:
+Use the official release source archive and the installed wxwidgets package.
+Declare the pcsclite build dependency and retain upstream encryption self-tests.
+Replace obsolete installer patching with upstream DESTDIR installation.
+Package desktop integration, translations and the license from upstream.
+Fix stable release detection in the version override. Keep checksums disabled.

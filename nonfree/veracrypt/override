@@ -1,12 +1,11 @@
-source="https://github.com/veracrypt/VeraCrypt/"
+# Read the stable-release redirect without using GitHub's API quota.
+source="https://github.com/veracrypt/VeraCrypt/releases/latest"
+url=$source
+update_repo_fetch_kind=headers
 
 get_generic()
 {
-	uversion=$( grep -Eio [0-9a-z.]+.tar.[bgx]z2? index.html \
-                                 | sed "s/.tar.*//g"     \
-                                 | sort -V -r \
-                                 | egrep -o "([0-9]{1,}\.)+[0-9]{1,}" \
-                                 | uniq \
-                                 | head -n1)
-
+	unset uversion
+	uversion=$(sed -nE 's@^[Ll]ocation: https://github\.com/veracrypt/VeraCrypt/releases/tag/VeraCrypt_([0-9]+(\.[0-9]+)+)\r?$@\1@p' index.html | sort -V | tail -n1)
+	[ -n "$uversion" ]
 }

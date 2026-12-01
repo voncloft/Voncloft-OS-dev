@@ -159,7 +159,8 @@ f:be26385ce91be30517d465d00321f829:sane/pre-install.sh
 f:b174e28a0966fb93d576322eee9d1aa6:epson-inkjet-printer-escpr/CHANGELOG
 f:b005f76211b7e91f5b6c5dc4207939e6:epson-inkjet-printer-escpr/spkgbuild
 f:f884fbf6726f9ab103e2d832d8ad27fe:epson-inkjet-printer-escpr/bug_x86_64.patch
-f:124fcccdb40e0b65999b2d80386b6d41:samba/spkgbuild
+f:17391ba657d8fa6d1204e1a5a54d012c:samba/CHANGELOG
+f:c10ec8e8e815a42f76a577eef5d33ad5:samba/spkgbuild
 f:83a73c3503007907b7f1ff45fb3f4b68:maven/.pkgfiles
 f:64f42c51a80d02c2e96f84b6e9f08b70:maven/CHANGELOG
 f:7154d566fc4b7eeb3787ef686ad18479:maven/spkgbuild
@@ -189,8 +190,8 @@ f:c0dd249c01ef3729e2317bd5244c2b9b:openjdk/CHANGELOG
 f:ec42fae2cd9c4afedeab617315cd4f55:openjdk/post-install.sh
 f:2bc6b4a036e1d4285cc61e4c79806f6c:openjdk/spkgbuild
 f:ee6652416ff54d5714d6ac79418ec2c1:openjdk/override
-f:f41bc4908291ba94acab0e2d247b0673:flexget/CHANGELOG
-f:cbae0d32011eb19b753d3bddf400d23c:flexget/spkgbuild
+f:1d9af373805acace1a201d8bed0a54b8:flexget/CHANGELOG
+f:14d8891a2ba41688610b6aa0ba2499d1:flexget/spkgbuild
 f:9a0e38db754c2c694d32d1da60f925a9:chessx/CHANGELOG
 f:f2a11913ac7171735704aee73ea0607e:chessx/spkgbuild
 f:5ace2e28de51f7029e4750af377bded3:chessx/override
@@ -202,7 +203,8 @@ f:7887dc097644ad827caa01673fa9b8f9:wine-gecko/CHANGELOG
 f:5873f3b0a0181bb20c7658a970d984e4:wine-gecko/spkgbuild
 f:9594a7028a08597e2a7fe5decae9bf8d:unixodbc/.pkgfiles
 f:f2496edc4090149e7cf5303a74431a6d:unixodbc/spkgbuild
-f:dc696b0c96d2b0c5c7a73bf5d805c59d:woff2/spkgbuild
+f:365ee73dbd8a719e8bf4b626f2128b3c:woff2/CHANGELOG
+f:dad6b19def8bfff6c806928dec2dc19a:woff2/spkgbuild
 f:21926b318d7ecd15a531ffae0cd7146e:vidtomp3/CHANGELOG
 f:f1739fcafcb78fde77578cc276f1ff06:vidtomp3/vidtomp3
 f:182d294f6367ebed6cc4e144c9695dcb:vidtomp3/spkgbuild
@@ -227,8 +229,8 @@ f:6b54946d53e16a6f2f7daece1c1c6bf7:scid_vs_pc/CHANGELOG
 f:14722c7b828204759e89ab59f6974e5f:scid_vs_pc/spkgbuild
 f:42d81c63296e26e3616676455fba3808:scid_vs_pc/override
 f:f133302d3d8e080cdc76f4634c830b94:nodejs/.pkgfiles
-f:7619f31323cddace44c083beee393430:nodejs/CHANGELOG
-f:fdf885848aac0b0e40d55c92448450c9:nodejs/spkgbuild
+f:f12f42eb89e05d0f48af7e609feeffa4:nodejs/CHANGELOG
+f:87f4996de44fec7b815e222c7fd0546a:nodejs/spkgbuild
 f:924dd0eaf8881f954403942d117c55cb:nodejs/override
 f:20ce5c111d109d15137c951709b5f6c9:r/CHANGELOG
 f:054a7029d1f517d31f65a76de5918874:r/spkgbuild

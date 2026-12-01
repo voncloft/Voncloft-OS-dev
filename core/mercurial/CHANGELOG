@@ -497,3 +497,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 7.0.1 to version 7.2.4
+
+----------------------------------------------------------------
+
+Date: Tue Dec  1 04:00:08 EST 2026
+
+Version=7.2.5
+Release=1
+
+Synopsis:
+Changed from version 7.2.4 to version 7.2.5
