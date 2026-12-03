@@ -4,7 +4,7 @@
 # Their bundled files belong to qemu; neither is a separate Scratch package here.
 
 name=qemu
-version=11.1.3
+version=11.1.4
 release=2
 source=" https://download.qemu.org/${name}-${version}.tar.xz"
 options="!checksum"

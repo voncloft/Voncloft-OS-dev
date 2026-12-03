@@ -2,7 +2,7 @@
 # depends : python python-cffi python-setuptools libffi openssl pkgconf rust
 
 name=python-cryptography
-version=50.0.2
+version=51.0.0
 release=1
 _name=cryptography
 source="https://files.pythonhosted.org/packages/source/c/${_name}/${_name}-${version}.tar.gz"

@@ -2024,8 +2024,8 @@ f:7659d27bb2fc00449e5050d7a3b8e226:perl-text-patch/spkgbuild
 f:23f7338aea871cc87a48b6811a47e923:perl-text-patch/override
 f:e457c3ec06db383f95f3eadaf0343b35:perl-cpan-meta-requirements/spkgbuild
 f:a59ee4f15121a00599b923a2e37c55b5:perl-cpan-meta-requirements/override
-f:311783607a951c7e0f9d4753a29d047a:perl-date-manip/CHANGELOG
-f:6a0f41f74574ae9e9a380e41d8d56897:perl-date-manip/spkgbuild
+f:df8cf191388c94ae8a5eb3c692d0fdc9:perl-date-manip/CHANGELOG
+f:d73a4b89c2ebbae169f39c82e846ef19:perl-date-manip/spkgbuild
 f:895521c3e3856afb5b5510e2ea0f4c2c:perl-date-manip/override
 f:c4d72ae1f95648285f45cc7b6bd809a7:perl-module-pluggable/CHANGELOG
 f:15a317b39525925882a05c7f37e545b7:perl-module-pluggable/spkgbuild
@@ -2368,8 +2368,8 @@ f:1504225f2031a7c8acfdfbc58c58111a:perl-crypt-openssl-random/override
 f:0bd3b398620c8b7dcc0570421fbb1868:perl-cgi-session/CHANGELOG
 f:e7b485d16bd37fbb071789b92da1c1e1:perl-cgi-session/spkgbuild
 f:3e7aebc0e4e76226cea404d7f73580eb:perl-cgi-session/override
-f:dc96bef62b9459ad18b71d6482d6e230:perl-locale-codes/CHANGELOG
-f:c4e7e94efd63d4cb8449474dd2edaac7:perl-locale-codes/spkgbuild
+f:0d6249cd95c859b4145fdbf3a2be4d98:perl-locale-codes/CHANGELOG
+f:3041e62227b6e2df36fa087cdde8a761:perl-locale-codes/spkgbuild
 f:b83506ae4bc98a11b97b64150aa42e04:perl-locale-codes/override
 f:9062bc92550fb6b5b2453e619a6686b6:perl-alien-libxml2/CHANGELOG
 f:c9a99efbf40161e4317456178043b02f:perl-alien-libxml2/spkgbuild

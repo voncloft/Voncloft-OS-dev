@@ -2,7 +2,7 @@
 # depends : gcc-libs glibc python zlib
 
 name=python-xapian
-version=2.1.0
+version=2.2.0
 release=1
 
 _name=xapian-bindings

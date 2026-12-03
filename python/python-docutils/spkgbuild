@@ -2,7 +2,7 @@
 # depends : python python-flit
 
 name=python-docutils
-version=0.23
+version=0.23.1
 release=1
 _name=docutils
 source="https://files.pythonhosted.org/packages/source/d/${_name}/${_name}-${version}.tar.gz"

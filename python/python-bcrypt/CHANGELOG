@@ -147,3 +147,13 @@ Release=3
 
 Synopsis:
 Upgraded from version 4.3.0 to version 5.0.0
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=5.1.0
+Release=3
+
+Synopsis:
+Changed from version 5.0.0 to version 5.1.0

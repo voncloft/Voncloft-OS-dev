@@ -2,7 +2,7 @@
 # depends : python openssl python-setuptools python-cryptography python-six
 
 name=python-pyopenssl
-version=26.4.0
+version=26.5.1
 release=1
 
 _name=${name#python-}

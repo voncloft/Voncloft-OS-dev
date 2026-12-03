@@ -2,7 +2,7 @@
 # depends : python
 
 name=python-harparser
-version=0.4
+version=0.5.1
 release=6
 
 _name=${name#python-}

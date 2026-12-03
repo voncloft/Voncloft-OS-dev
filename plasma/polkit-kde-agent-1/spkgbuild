@@ -2,7 +2,7 @@
 # depends : extra-cmake-modules kcoreaddons kcrash kdbusaddons kde-deps-installer ki18n kirigami knotifications kwindowsystem polkit-qt qt6
 
 name=polkit-kde-agent-1
-version=6.8.3
+version=6.8.4
 release=2
 
 # pre-upgrade.sh retires the obsolete polkit-kde-agent package name.

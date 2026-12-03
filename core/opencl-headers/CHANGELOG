@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 20181101.g03490c3f8cb3b8667942b084a3151de20649f57a to version 20261022202016.g82f60316cc142e7b21dc1d8983b26de18858fbd9
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=20261201152520.g669be0b6da0d23988025586045d9514d5a893bcd
+Release=1
+
+Synopsis:
+Changed from version 20261022202016.g82f60316cc142e7b21dc1d8983b26de18858fbd9 to version 20261201152520.g669be0b6da0d23988025586045d9514d5a893bcd

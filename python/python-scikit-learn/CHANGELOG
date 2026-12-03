@@ -257,3 +257,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 1.7.0 to version 1.9.1
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=1.10.0
+Release=1
+
+Synopsis:
+Changed from version 1.9.1 to version 1.10.0

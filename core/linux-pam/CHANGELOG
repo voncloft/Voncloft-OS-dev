@@ -76,3 +76,13 @@ Release=2
 
 Synopsis:
 Upgraded from version 1.7.1 to version 1.7.3
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=1.7.4
+Release=4
+
+Synopsis:
+Changed from version 1.7.3 to version 1.7.4

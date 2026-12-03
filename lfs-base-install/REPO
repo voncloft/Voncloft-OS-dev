@@ -203,8 +203,8 @@ f:9798a083973d704179806c81266e370f:blfs-book-updater/spkgbuild
 f:bc0eb9536e58d3d6fe6343eb194ede82:blfs-book-updater/override
 f:fe07c432c464e42b023caa057cafb410:openssl/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:openssl/.nanorc
-f:1a4f21a6d1ea3d5338969bea2bf09287:openssl/CHANGELOG
-f:9cfa2c053129cfc7a12682b894245ca3:openssl/spkgbuild
+f:b08379ef9307830896d3ce2e758e54d8:openssl/CHANGELOG
+f:dda5c25a4a6c734cd1cae72ad616ee5a:openssl/spkgbuild
 f:e7b84ac5857e5b84e3d64d79b4743427:bc/.pkgfiles
 f:df120c588351629af5e0d20cae6a1a01:bc/CHANGELOG
 f:6d0c28533629974feba5ae88bf8567c2:bc/spkgbuild
@@ -299,8 +299,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:5b45e2d71e6ab4239d31b35b49eab8e3:flex/CHANGELOG
-f:ed79c22bb04b49d9ccb6300bdcbcb941:flex/spkgbuild
+f:3d1726a3a145de3ef7b6c70ebdeb320b:flex/CHANGELOG
+f:d636403e3e1e5ccf40e2c80dce472329:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild

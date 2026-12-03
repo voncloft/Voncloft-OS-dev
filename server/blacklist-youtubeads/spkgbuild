@@ -2,7 +2,7 @@
 # depends : dnsmasq
 
 name=blacklist-youtubeads
-version=1.0.git20261129013117.g626fc18315d342e1d133c245b9dad6b0a25c0ab6
+version=1.0.git20261202161325.g4f8a5ea6b1fdffe65ac51cbcb0cb2463f9d643cf
 release=2
 
 _commit=${version##*.g}

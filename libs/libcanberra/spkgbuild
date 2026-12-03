@@ -2,7 +2,7 @@
 # depends	: libvorbis alsa-lib gstreamer gtk3
 
 name=libcanberra
-version=0.30
+version=0.30+r2+gc0620e4
 release=1
 source="http://0pointer.de/lennart/projects/$name/$name-$version.tar.xz
 	https://www.linuxfromscratch.org/patches/blfs/svn/${name}-$version-wayland-1.patch"

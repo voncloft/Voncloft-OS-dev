@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 401 to version 412
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=413
+Release=2
+
+Synopsis:
+Changed from version 412 to version 413

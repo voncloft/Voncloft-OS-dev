@@ -134,8 +134,8 @@ f:8574692cf5d06f9fafdb1f08697b0bd8:ki18n/spkgbuild
 f:8e4be9fb43fcf215438449e29b010caa:plasma-framework/CHANGELOG
 f:31815c9c0d9f82ee1068e64f35fd8eb7:plasma-framework/spkgbuild
 f:8ad1f00807738f3f6e8bef9a34895bb8:kwayland/.pkgfiles
-f:5e5cd73d2926b1f5f8ec5709f272f279:kwayland/CHANGELOG
-f:e75babbf51c9f16461a217b70122c1b4:kwayland/spkgbuild
+f:cf48d9ef8663a3792cfeb6a65e0b1e9b:kwayland/CHANGELOG
+f:b7a70e8ea84a8d8144f37b2381c5a165:kwayland/spkgbuild
 f:9e6fbc42cdcb59d6c525d37650ef4dac:kpackage/.pkgfiles
 f:55456ec1a7b4dc026226e647553c6951:kpackage/CHANGELOG
 f:2371fc9a1d6d4aa82f67f248de1709c4:kpackage/spkgbuild

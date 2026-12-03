@@ -1,0 +1,9 @@
+Date: Wed Dec  2 03:45:16 EST 2026
+
+libcanberra
+Version=0.30+r2+gc0620e4
+Release=1
+
+Synopsis:
+Added Changelog to package
+Changed from version 0.30 to version 0.30+r2+gc0620e4

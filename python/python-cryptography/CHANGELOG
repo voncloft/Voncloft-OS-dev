@@ -99,3 +99,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 36.0.1 to version 40.0.2
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=51.0.0
+Release=1
+
+Synopsis:
+Changed from version 50.0.2 to version 51.0.0

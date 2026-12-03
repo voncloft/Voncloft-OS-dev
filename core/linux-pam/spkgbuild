@@ -3,7 +3,7 @@
 # depends : libnsl libtirpc rpcsvc-proto meson ninja
 
 name=linux-pam
-version=1.7.3
+version=1.7.4
 release=4
 
 source="https://github.com/linux-pam/${name}/releases/download/v$version/Linux-PAM-$version.tar.xz"

@@ -2,7 +2,7 @@
 # depends : make openssl pkgconf tcl zlib
 
 name=sqlcipher
-version=4.20.0
+version=4.21.0
 release=2
 options="!checksum"
 source="${name}-${version}.tar.gz::https://github.com/sqlcipher/${name}/archive/refs/tags/v${version}.tar.gz"

@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-date-manip
-version=7.00
+version=7.01
 release=1
 
 _name=Date-Manip

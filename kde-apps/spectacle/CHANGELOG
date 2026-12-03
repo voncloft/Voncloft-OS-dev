@@ -542,3 +542,13 @@ Honor an existing absolute TESSDATA_PREFIX and retain the selected path when
 changing languages. Reject missing or relative data directories without
 blocking screenshots. Prevent startup scans of the working directory when
 Tesseract has no compiled-in data prefix.
+
+----------------------------------------------------------------
+
+Date: Wed Dec  2 03:45:16 EST 2026
+
+Version=6.8.4
+Release=2
+
+Synopsis:
+Changed from version 6.8.3 to version 6.8.4

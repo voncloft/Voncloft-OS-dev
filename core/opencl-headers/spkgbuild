@@ -2,7 +2,7 @@
 # depends	: python
 
 name=opencl-headers
-version=20261022202016.g82f60316cc142e7b21dc1d8983b26de18858fbd9
+version=20261201152520.g669be0b6da0d23988025586045d9514d5a893bcd
 release=1
 _commit=${version##*.g}
 _commit2=a807dcf0f8623d40dc5ce9d1eb00ffd0e46150c7

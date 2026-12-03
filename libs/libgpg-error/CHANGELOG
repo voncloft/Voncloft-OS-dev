@@ -77,3 +77,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 1.55 to version 1.61
+
+----------------------------------------------------------------
+
+Date: Thu Dec  3 12:43:14 AM EST 2026
+
+Version=1.62
+Release=3
+
+Synopsis:
+Changed from version 1.61 to version 1.62

@@ -277,3 +277,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 4.15.0 to version 4.15.1
+
+----------------------------------------------------------------
+
+Date: Thu Dec  3 12:43:14 AM EST 2026
+
+Version=4.15.2
+Release=1
+
+Synopsis:
+Changed from version 4.15.1 to version 4.15.2
