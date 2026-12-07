@@ -390,8 +390,8 @@ f:a2741d27efee6fbd85f6904ddff42d23:kfind/CHANGELOG
 f:60f43c78bb29db1c2eea5e1da77d0b85:kfind/spkgbuild
 f:c64b71f465f51f29985af9a197dcb100:kapman/CHANGELOG
 f:43e467999504f46c87347a5620d369be:kapman/spkgbuild
-f:cf4f76ea0274575bfe0515d2c9977fab:kst/CHANGELOG
-f:f3a91ac844beb86ef9c7f6ca83ae743f:kst/spkgbuild
+f:84b9223ae88974f9360852faa5b522b9:kst/CHANGELOG
+f:6e2b5464046c0bc6475dd95ff3cc4eae:kst/spkgbuild
 f:7463e1e4c80a972055a985cc9e352665:kst/override
 f:8847126fca537e9a0be0ad1f0f5999d8:kolourpaint/.pkgfiles
 f:385ff57abd8861187f54a2f59b00047f:kolourpaint/CHANGELOG
@@ -420,7 +420,8 @@ f:2c2dfade4e1deade531556e0de91912b:kubrick/CHANGELOG
 f:8b375a5175bb4d84712e6564fb691420:kubrick/spkgbuild
 f:5327e514f8c282fdf6563a9e957132ab:cantor/CHANGELOG
 f:47e9f9456b4e60b982859690261b8ac3:cantor/spkgbuild
-f:d55bdbb22b85c4a327699190e29e6c0a:drawy/spkgbuild
+f:61ad1275186025ae2184e4c86cc6dcca:drawy/CHANGELOG
+f:d5408f4230ec4868bbc34e55ad407f81:drawy/spkgbuild
 f:5ae41beb1f603603528d387d2aec5a51:kclock/CHANGELOG
 f:18368a0c43ae85f8cdfb9f154f19ce54:kclock/spkgbuild
 f:a836e71ef2e661f99a699b4c01fe95f2:akonadi-calendar/.pkgfiles
@@ -953,7 +954,8 @@ f:3a9df9577b45e4ac54ccd5677db93f71:kde-monitor-default/.checksums
 f:1dc4334a57ede730e966aff93580b155:messagelib/.pkgfiles
 f:e9a0ab39b338f92b37a608c6aadda6c0:messagelib/CHANGELOG
 f:c1ce3de99d57f2f280afe7849ae1f459:messagelib/spkgbuild
-f:f95bfc168b98a1acb05035dc6f28c929:kodaskanna/spkgbuild
+f:9791d33eddeb1ba6ae658bde4e73843e:kodaskanna/CHANGELOG
+f:ed255c6045758295d7dfe3c0734cfbcf:kodaskanna/spkgbuild
 f:ad4c4adecd66bd0ae4f989a1afcdd6cc:kodaskanna/override
 f:9df30e3748ae60ab1ed9a80e756e91bd:kturtle/CHANGELOG
 f:b2a6d5acabb55a07fbd35b7d9fdf9276:kturtle/spkgbuild

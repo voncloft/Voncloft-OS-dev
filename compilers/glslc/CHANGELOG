@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 2025.3 to version 2026.4
+
+----------------------------------------------------------------
+
+Date: Fri Dec  4 03:45:22 EST 2026
+
+Version=2026.5
+Release=1
+
+Synopsis:
+Changed from version 2026.4 to version 2026.5

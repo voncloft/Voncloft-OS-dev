@@ -41,9 +41,9 @@ f:0c4212893556a750d024596d74e4e95d:wireguard/spkgbuild
 f:81ef5394b527e1897e785cb0e188ced5:wireguard/override
 f:e60137753879f141f627014084ab9ab2:blacklist-youtubeads/.pkgfiles
 f:47e741bec7fa4412bbb73a39cf9af748:blacklist-youtubeads/post-upgrade.sh
-f:69cc697165bbbd2a1fbc500e0ab52b87:blacklist-youtubeads/CHANGELOG
+f:4858953eb0df11d857456408e015bb2a:blacklist-youtubeads/CHANGELOG
 f:47e741bec7fa4412bbb73a39cf9af748:blacklist-youtubeads/post-install.sh
-f:8a59db88a9622cd41ae0f514c0aacdbd:blacklist-youtubeads/spkgbuild
+f:9be90346f8ed6888ca5458fd785768aa:blacklist-youtubeads/spkgbuild
 f:0052656249624a2d46d93d9fff153693:blacklist-youtubeads/override
 f:1cae51e1108910489cafb279307c3fd6:homeassistant/CHANGELOG
 f:aa99fbfdaa1abd33888e93c5e196c9fc:homeassistant/spkgbuild
@@ -131,12 +131,12 @@ f:2198e71661171aba95734cf94ffb58fe:php/post-install.sh
 f:899921e0fb02d57e451c7d64f278873c:php/spkgbuild
 f:ccee3b154facffac0d200a451f231f92:php/override
 f:cdbf9b3e951732f764bfbdbbf72f1fc9:radicale/post-upgrade.sh
-f:48af7b10d01bf3aca4653d2b243ddc41:radicale/CHANGELOG
+f:0e7902fbd6b8cd1b26a46da42660a30e:radicale/CHANGELOG
 f:1f6f6181709e035e9125a442d859c556:radicale/radicale
 f:cdbf9b3e951732f764bfbdbbf72f1fc9:radicale/post-install.sh
 f:ba45b98ad6a1419b38d5218c76b1ba50:radicale/config
 f:f6410ce9ac9b667a5150d4893eb55ff6:radicale/users
-f:92b44c908d5aa7e91e1b8e71289cfe3e:radicale/spkgbuild
+f:537898853cecfadf4a3161419f3997f8:radicale/spkgbuild
 f:0b43eedc7a0ffa23312207c8196ab128:httpup/CHANGELOG
 f:8753ed845027fab72a271de72c2f4285:httpup/spkgbuild
 f:5aef4007b5b0aee86a7bc3e89e43d365:httpup/override

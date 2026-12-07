@@ -97,8 +97,8 @@ f:f91049239b4340e5eecf3e133a9a8674:nasm/.pkgfiles
 f:015116c8bb6008d22362bbf6a96b46fe:nasm/CHANGELOG
 f:a5722920050a673a0957de9f57fcb382:nasm/spkgbuild
 f:34a907a9794dafc4bb7975aca12d5334:glslc/.pkgfiles
-f:e5e7dde740b1e4fce65e4720f79ce7b8:glslc/CHANGELOG
-f:623ee92630df5033740268884a53bd32:glslc/spkgbuild
+f:7a4fd7618699dc3d7591bac8b05ee6bf:glslc/CHANGELOG
+f:b2cc65e232e61fa263a8c65071c3818e:glslc/spkgbuild
 f:baabc6b4d28b5a0399a7a2d38ff9b4d3:glslc/override
 f:fa45acf2ac5d223dee45f26d60b35fbc:gcc-fortran/CHANGELOG
 f:a842a75f8457b079f1a0b7f415e9bcd1:gcc-fortran/spkgbuild

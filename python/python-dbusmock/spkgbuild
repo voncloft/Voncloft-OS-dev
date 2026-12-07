@@ -2,7 +2,7 @@
 # depends : python-dbus python-gobject
 
 name=python-dbusmock
-version=0.38.1
+version=0.38.2
 release=1
 
 _name=python_dbusmock

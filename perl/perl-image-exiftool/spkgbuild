@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-image-exiftool
-version=13.55
+version=13.66
 release=1
 
 _name=Image-ExifTool

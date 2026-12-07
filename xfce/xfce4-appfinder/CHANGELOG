@@ -107,3 +107,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 4.21.0 to version 4.21.1
+
+----------------------------------------------------------------
+
+Date: Fri Dec  4 03:45:22 EST 2026
+
+Version=4.21.2
+Release=1
+
+Synopsis:
+Changed from version 4.21.1 to version 4.21.2

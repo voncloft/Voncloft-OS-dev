@@ -259,8 +259,8 @@ f:c5a3d1794a6eeddd846ea05e0c5533ba:iceauth/.pkgfiles
 f:5c8699e15b19991d45605ad0ceee7bce:iceauth/CHANGELOG
 f:cbf9ae57d9d44210648b2df1d1c53719:iceauth/spkgbuild
 f:ef8d7ffd117afa3e07533df594a7eb40:xterm/.pkgfiles
-f:bf9c24c70c0ee3e3739b58be29d5dd76:xterm/CHANGELOG
-f:21eff3db698e6cb8929702dc4adf388f:xterm/spkgbuild
+f:787f675821e5b5b25ce4f2d68fd26d7d:xterm/CHANGELOG
+f:7b311ebb00e7789d6733ec5e1cee1730:xterm/spkgbuild
 f:d4d6bdb46d9f0dfd4d84d25a3b7a3fbd:xterm/override
 f:ed92152532bcbb53b35b7ce889ece4eb:xorg/.pkgfiles
 f:f7beffc4a88aa59be2c97436c597820d:xorg/spkgbuild

@@ -2,7 +2,7 @@
 # depends : perl-io-string
 
 name=perl-font-ttf
-version=1.06
+version=1.07
 release=4
 
 _name=Font-TTF

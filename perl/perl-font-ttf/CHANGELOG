@@ -7,3 +7,13 @@ release=4
 Synopsis:
 Added Changelog to package
 Fixed URL
+
+----------------------------------------------------------------
+
+Date: Fri Dec  4 03:45:22 EST 2026
+
+Version=1.07
+Release=4
+
+Synopsis:
+Changed from version 1.06 to version 1.07

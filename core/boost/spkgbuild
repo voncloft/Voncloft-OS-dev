@@ -2,7 +2,7 @@
 # depends	: icu python-numpy which
 
 name=boost
-version=1.92.0
+version=1.93.0
 release=2
 
 source="https://github.com/boostorg/${name}/releases/download/${name}-$version/${name}-$version-b2-nodocs.tar.xz"

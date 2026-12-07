@@ -107,3 +107,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 1.11.2 to version 1.11.3
+
+----------------------------------------------------------------
+
+Date: Fri Dec  4 03:45:22 EST 2026
+
+Version=1.11.4
+Release=1
+
+Synopsis:
+Changed from version 1.11.3 to version 1.11.4

@@ -2,7 +2,7 @@
 # depends : python-docopt python-yarg
 
 name=python-pipreqs
-version=0.5.0
+version=0.6.0
 release=3
 
 _name=${name#python-}

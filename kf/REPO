@@ -254,8 +254,8 @@ f:c488112cf814eb5529b293096c5a4605:syndication/.pkgfiles
 f:9d8b03f865fef3e5728d3fb45a438c2e:syndication/CHANGELOG
 f:5d39d9d5db56d108d5cefc8e0ff85723:syndication/spkgbuild
 f:710807e3af2dc9f4b3c9c6b297f5c782:kirigami-addons/.pkgfiles
-f:b806ee23ddfece109abf7050e6d5eeb1:kirigami-addons/CHANGELOG
-f:5848697a6190e852377bfae59af621a5:kirigami-addons/spkgbuild
+f:d77041e5e8323039f7dcc529ead200ec:kirigami-addons/CHANGELOG
+f:88fb5fa38ee9b7dfe15f04edab644d60:kirigami-addons/spkgbuild
 f:d3bca2b6721e81049bc0c031a6dfe880:kactivities/CHANGELOG
 f:5887ba4f042186f2d547f8d2abbe2e4e:kactivities/spkgbuild
 f:6dfd94d58d9197b937a2149201a3074d:kactivities-stats/CHANGELOG

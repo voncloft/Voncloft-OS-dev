@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-mozilla-ca
-version=20261105
+version=20261204
 release=3
 
 _name=Mozilla-CA

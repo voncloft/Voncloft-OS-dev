@@ -47,3 +47,23 @@ Release=1
 
 Synopsis:
 Upgraded from version 12.30 to version 13.55
+
+----------------------------------------------------------------
+
+Date: Fri Dec  4 03:45:22 EST 2026
+
+Version=13.65
+Release=1
+
+Synopsis:
+Changed from version 13.55 to version 13.65
+
+----------------------------------------------------------------
+
+Date: Mon Dec  7 03:47:52 EST 2026
+
+Version=13.66
+Release=1
+
+Synopsis:
+Changed from version 13.65 to version 13.66

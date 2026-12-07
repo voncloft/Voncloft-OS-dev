@@ -107,3 +107,13 @@ Release=3
 
 Synopsis:
 Upgraded from version 0.4.13 to version 0.5.0
+
+----------------------------------------------------------------
+
+Date: Sat Dec  5 03:45:39 EST 2026
+
+Version=0.6.0
+Release=3
+
+Synopsis:
+Changed from version 0.5.0 to version 0.6.0

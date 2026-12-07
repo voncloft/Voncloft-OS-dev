@@ -34,9 +34,9 @@ f:6a195189fd1ef09641c34e6ee43cd5f5:veracrypt/CHANGELOG
 f:8ffd41278185f358f934435ad6d72ffa:veracrypt/spkgbuild
 f:1bf572c10e5012159ad528f38ece74cc:veracrypt/override
 f:245bc9b7b3c504d8962e417a2eb8d56d:firefox-bin/.pkgfiles
-f:c52388babbf6d78c16e2b71c657bc926:firefox-bin/CHANGELOG
+f:b75bfdb6b18faa109af848ebaa2d5f57:firefox-bin/CHANGELOG
 f:4752384683559bd2f99eeffadd562fd8:firefox-bin/firefox.sh
-f:00337b4cb46826d628efafc4cf48daac:firefox-bin/spkgbuild
+f:70600c502f43eecb298762989e475e81:firefox-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:firefox-bin/test.sh
 f:264f0a8917320c778e970b9fde7ebc32:firefox-bin/override
 f:7f63cf72653d9333387424148067a4a9:firefox-bin/firefox.desktop
@@ -87,8 +87,8 @@ f:0cd132121d49f59b13b6c0e31f356950:virtualbox-extpack/spkgbuild
 f:c4f42c28ce27f98b4dc9b32e21657882:virtualbox-extpack/override
 f:3b71d64afb426ccbefd0d66d06279c4a:virtualbox-extpack/pre-install.sh
 f:76e5fb76ed1bb9e020a82fe5cbe3ba97:discord/.pkgfiles
-f:e6ed612c6d2e1ae90cf05df89795cc26:discord/CHANGELOG
-f:e027c96d58d08a029ce926d5f9892ce9:discord/spkgbuild
+f:bdf80fa2c4a7718c7dbd6ceaa4b0cdc1:discord/CHANGELOG
+f:6fa61feb52666130352efe0dad0609c3:discord/spkgbuild
 f:9a4184349c8a0766d970edd695eebc78:discord/override
 f:05c708d759c1059ebec598477e4bf2b3:virtualbox-guest-utils/CHANGELOG
 f:9710904e9e86ec3da272cbe9fe48dbf8:virtualbox-guest-utils/60-vboxguest.rules
@@ -113,9 +113,9 @@ f:22ddedc71b0342aca887499b5789c416:virtualbox-guest-modules/override
 f:501ab7b371ea0ac9bbebc886be9f3027:virtualbox-guest-modules/vboxvideo-upstream.conf
 f:91891835ddaa34a41d7020775b14ede6:iridium/spkgbuild
 f:04aef81e9ba3f11efd4297bac65ef249:iridium/override
-f:ac2512ec5212842b5f3b4122b82bea39:telegram-desktop-bin/CHANGELOG
+f:247fdb128ed9827d2db94178e4a09756:telegram-desktop-bin/CHANGELOG
 f:fa93a0c669b5f0cd8b9be4c8eecf5cdd:telegram-desktop-bin/telegram-desktop-bin.desktop
-f:474740c99e3330cd65bd59e26c341042:telegram-desktop-bin/spkgbuild
+f:968d775ad107298397352edc57e0fa92:telegram-desktop-bin/spkgbuild
 f:2a9ba90f79c0467d2e20c12555555345:telegram-desktop-bin/override
 f:fd276e6e7f51042ee7802de8f8ea8310:steam/.pkgfiles
 f:ec7e1b906b3f93bd8a58e964a09dff84:steam/CHANGELOG
@@ -136,8 +136,8 @@ f:f1cbcac961f006f8442e698de30f32bc:webtorrent-desktop-bin/spkgbuild
 f:aa18de49bc5722d70ff79518c951d1ca:webtorrent-desktop-bin/webtorrent-desktop.desktop
 f:245bc9b7b3c504d8962e417a2eb8d56d:thunderbird-bin/.pkgfiles
 f:d37290df93e059605b7c699918494d51:thunderbird-bin/thunderbird.sh
-f:195e770fbe793340d0e42a12ebbd8da8:thunderbird-bin/CHANGELOG
-f:fab8764b34cdc0b0104c2f0420bb207c:thunderbird-bin/spkgbuild
+f:94066c8e374e5a26985d7fcc7de9e220:thunderbird-bin/CHANGELOG
+f:836ab1e26c65c9ac0f10fd65623ef583:thunderbird-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:thunderbird-bin/test.sh
 f:f01b732a1fd84881006e7771f28911c1:thunderbird-bin/override
 f:1d10560b4fa80518df3c516a6c0b7156:thunderbird-bin/thunderbird.desktop

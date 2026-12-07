@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 1.88.0 to version 1.92.0
+
+----------------------------------------------------------------
+
+Date: Fri Dec  4 03:45:22 EST 2026
+
+Version=1.93.0
+Release=2
+
+Synopsis:
+Changed from version 1.92.0 to version 1.93.0

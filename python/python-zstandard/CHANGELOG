@@ -147,3 +147,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 0.23.0 to version 0.25.0
+
+----------------------------------------------------------------
+
+Date: Sat Dec  5 03:45:39 EST 2026
+
+Version=0.26.0
+Release=1
+
+Synopsis:
+Changed from version 0.25.0 to version 0.26.0

@@ -55,8 +55,8 @@ f:a324fad7faa86c49cdac1f921bc962d6:thunar/CHANGELOG
 f:f5c7b0b4e037a74c14e9f32b37fa18f5:thunar/spkgbuild
 f:d16deaaaffcc74d5e1904fa47901fe19:xfce4-netload-plugin/CHANGELOG
 f:c149fd42bd154f4412857201c648f127:xfce4-netload-plugin/spkgbuild
-f:1978ba788ab95ecfc4c8120121f9ea92:xfce4-screenshooter/CHANGELOG
-f:819d52bf917d49460471bcb043200298:xfce4-screenshooter/spkgbuild
+f:59d5f8a4ced1f570b76508771a4fc975:xfce4-screenshooter/CHANGELOG
+f:5705fe7526518c899ebbf184a724f770:xfce4-screenshooter/spkgbuild
 f:df94c37464714e10219af29f375e8004:xfdesktop/CHANGELOG
 f:ee4b5584cccba4cd1bc3878d6b5da76a:xfdesktop/spkgbuild
 f:c41113962c373f93c4df843108569581:xfce4-terminal/CHANGELOG
@@ -113,8 +113,8 @@ f:07a9a03e5cb2e281a966d6b7f16582af:xfce4-notifyd/CHANGELOG
 f:6b99df4b9467695eb995ea4b7b3900f6:xfce4-notifyd/spkgbuild
 f:0e983d70b97beacf99ac6927d25ec0a1:xfce4-weather-plugin/CHANGELOG
 f:c6a8dc91ab683ca4f0dce1e0839ec98d:xfce4-weather-plugin/spkgbuild
-f:63a613fc3978c45e4111ca001cf2bb67:xfce4-appfinder/CHANGELOG
-f:600c1f5f263cad4f588db0a6d6d122cb:xfce4-appfinder/spkgbuild
+f:a8acf85148ca7408ccec21e1ca083ae2:xfce4-appfinder/CHANGELOG
+f:adbb6d5f05f8c1b0bccdaa37e08ce67a:xfce4-appfinder/spkgbuild
 f:d9425022d193dd44b80a41121dac68b9:exo/CHANGELOG
 f:41c9a36c295e28b8fa2dac3aa68d648f:exo/spkgbuild
 f:c96b15249f7a8be6a3cae0a953aec3f1:parole/CHANGELOG

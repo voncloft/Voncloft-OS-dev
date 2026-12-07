@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-scalar-list-utils
-version=1.70
+version=1.71
 release=1
 
 _name=Scalar-List-Utils

@@ -2,7 +2,7 @@
 # depends	: libxft fontconfig freetype2 libxext libxaw libxmu libxinerama libxpm libice libxt libx11 ncurses 
 
 name=xterm
-version=413
+version=414
 release=2
 source="https://invisible-mirror.net/archives/${name}/${name}-${version}.tgz"
 	

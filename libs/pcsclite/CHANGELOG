@@ -6,3 +6,13 @@ Release=1
 Synopsis:
 Added the PC/SC library and headers required to build VeraCrypt.
 Build without systemd integration for VonOS/SysV.
+
+----------------------------------------------------------------
+
+Date: Mon Dec  7 03:47:52 EST 2026
+
+Version=2.5.5
+Release=1
+
+Synopsis:
+Changed from version 2.5.4 to version 2.5.5

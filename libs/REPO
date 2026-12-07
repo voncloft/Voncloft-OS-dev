@@ -388,8 +388,8 @@ f:168869c230e1f7e51ee563c0e305cc7c:libpgm/override
 f:0f3ece8ecd6129524f127bad87a9e664:imath/spkgbuild
 f:6c74487c73843190f62ca8e4c7850248:imath/override
 f:19f69ef0b6810f899b0f3b5711f93b22:pango/.pkgfiles
-f:3e39cd523317b8e940201c4b7e456851:pango/CHANGELOG
-f:762587becd3f1ac262e7f2face138345:pango/spkgbuild
+f:fccca8bb2411ce2f11f34aa69dcece6c:pango/CHANGELOG
+f:5ccc4485f8d870c90c2c4c63c7de2bd8:pango/spkgbuild
 f:201d43acb87f99f0670efa679a06ea04:pango/override
 f:0c8a0ba4d7f3f84b39066f4de5728db4:futuresql/spkgbuild
 f:f7398cabc929c13b760e04226df2b1f3:libvorbis/.pkgfiles
@@ -1107,8 +1107,8 @@ f:da0e79ef8ca25dc6499a74d1b5ff2ee9:freerdp/override
 f:af726e977eed101a30b847d222acd9f6:poppler/.pkgfiles
 f:ffe7902a6ded56c15f1d3c5171123593:poppler/CHANGELOG
 f:a10cc2221ff4b34f16bb08816bcaf582:poppler/spkgbuild
-f:995ea1c20092666247ed5590ee3aa583:libffi/CHANGELOG
-f:1883feefaac3f0b138011a3576254c17:libffi/spkgbuild
+f:3105a233b4dc57cd455afa603c742a6d:libffi/CHANGELOG
+f:13897714e3d8044f5344fef4179caac5:libffi/spkgbuild
 f:d4f481733e9ad80b1581b89cfdd168d5:libffi/override
 f:3c7e822fb697b201384d4c562a8096ac:libnotify/.pkgfiles
 f:a64ae8c87f04c1c3fd6818022befa897:libnotify/CHANGELOG
@@ -1194,8 +1194,8 @@ f:2b3ac26a707703c15e3e859df3246f58:libogg/.pkgfiles
 f:233f821b44996b38558ebc86c520d0e0:libogg/CHANGELOG
 f:448349d710aa6e0ce887dd5ef70176fd:libogg/spkgbuild
 f:c0c38f9f0edf8f620c8b39af79e0f10c:pcsclite/.pkgfiles
-f:900c7fdcf4fe322f85b04adc3f91e35b:pcsclite/CHANGELOG
-f:2269d3be1eed89b1fcdfe54e96df3196:pcsclite/spkgbuild
+f:da182606f8431ec3def4dfc923cdc747:pcsclite/CHANGELOG
+f:975408f47cb98408b7f9a68e35d27d00:pcsclite/spkgbuild
 f:3814e87f4eb535e5266b34c2091cb578:pcsclite/override
 f:27454e0782aba55eb1463d5ef3cf7c37:libpciaccess/CHANGELOG
 f:c8075758872b12d08fb78a8c595213d6:libpciaccess/spkgbuild

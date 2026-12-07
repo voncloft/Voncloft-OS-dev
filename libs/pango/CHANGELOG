@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Changed from version 1.56.4 to version 1.50.14
+
+----------------------------------------------------------------
+
+Date: Sat Dec  5 03:45:39 EST 2026
+
+Version=1.58.3
+Release=1
+
+Synopsis:
+Changed from version 1.58.2 to version 1.58.3

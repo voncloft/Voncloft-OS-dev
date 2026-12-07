@@ -66,3 +66,5 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.16.135\| server/blackli
 bash /usr/libexec/update-repo/changelog server/blacklist-hosts/spkgbuild Changed\ from\ version\ 3.16.134\ to\ version\ 3.16.135
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.0.git20261202161325.g4f8a5ea6b1fdffe65ac51cbcb0cb2463f9d643cf\| server/blacklist-youtubeads/spkgbuild # update-repo-version 1.0.git20261202011006.gbb6fc81aec259fc773ceb3ad860e616bbf638d9f 1.0.git20261202161325.g4f8a5ea6b1fdffe65ac51cbcb0cb2463f9d643cf
 bash /usr/libexec/update-repo/changelog server/blacklist-youtubeads/spkgbuild Changed\ from\ version\ 1.0.git20261202011006.gbb6fc81aec259fc773ceb3ad860e616bbf638d9f\ to\ version\ 1.0.git20261202161325.g4f8a5ea6b1fdffe65ac51cbcb0cb2463f9d643cf
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2026.12.4\| python/python-pipenv/spkgbuild # update-repo-version 2026.12.3 2026.12.4
+bash /usr/libexec/update-repo/changelog python/python-pipenv/spkgbuild Changed\ from\ version\ 2026.12.3\ to\ version\ 2026.12.4

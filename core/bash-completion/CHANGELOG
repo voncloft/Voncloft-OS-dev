@@ -37,3 +37,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 2.11 to version 2.11.0
+
+----------------------------------------------------------------
+
+Date: Sun Dec  6 03:42:24 EST 2026
+
+Version=2.19.0
+Release=4
+
+Synopsis:
+Changed from version 2.18.0 to version 2.19.0

@@ -2,7 +2,7 @@
 # depends : extra-cmake-modules kconfigwidgets kcoreaddons kcrash kde-deps-installer ki18n kio kwidgetsaddons kxmlgui purpose qt6 zxing-cpp
 
 name=kodaskanna
-version=0.2.3
+version=0.2.4
 release=2
 options="!checksum"
 source="${name}-${version}.tar.gz::https://invent.kde.org/graphics/${name}/-/archive/v${version}/${name}-v${version}.tar.gz"

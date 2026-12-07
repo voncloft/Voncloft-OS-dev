@@ -131,8 +131,8 @@ f:605599846be3fc39fe1b9735f1d7b841:gperf/.pkgfiles
 f:edc94f971a9f756b8862dec28dba72fb:gperf/CHANGELOG
 f:bdbaa6761aa51330d59a60b922fb8a22:gperf/spkgbuild
 f:de24e9887d39798e6e5aaca2876c4fbd:xz/.pkgfiles
-f:ca09400630edda77306eca783633eafa:xz/CHANGELOG
-f:5675dc2144a76e3d0da9d6fa337b3c42:xz/spkgbuild
+f:cf7aa178cf3d7f8ec9f5ea7c945f11eb:xz/CHANGELOG
+f:648c690c6f5bca038a060e0e285ebd7d:xz/spkgbuild
 f:a8e658c10425a343946d098f99a245b5:linux-desktop/.pkgfiles
 f:d9fe01a5b35a56270feb14f496eba5c2:linux-desktop/post-install.no
 f:8bc83aa05179429d031aec0c45013f5b:linux-desktop/extract.sh
@@ -299,8 +299,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:3d1726a3a145de3ef7b6c70ebdeb320b:flex/CHANGELOG
-f:d636403e3e1e5ccf40e2c80dce472329:flex/spkgbuild
+f:535b4ede22bca47612f67995cba65f43:flex/CHANGELOG
+f:b086bd29e028ac4876484adb15d9266f:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild

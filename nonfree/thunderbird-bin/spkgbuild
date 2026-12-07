@@ -3,7 +3,7 @@
 
 name=thunderbird-bin
 # Include the build ID so daily Nightlies are distinct package/cache versions.
-version=163.0a1.20261202110018
+version=164.0a1.20261206094459
 release=2
 _name=${name%-bin}
 _version=${version%.*}
