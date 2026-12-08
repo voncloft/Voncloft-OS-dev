@@ -3,10 +3,10 @@
     # depends : python
 
 name=python-u-msgpack
-version=5.0.1
+version=2.9.0
 release=1
 
-_name=u-msgpack-python
+_name=u_msgpack_python
 source="https://files.pythonhosted.org/packages/source/u/${_name}/${_name}-${version}.tar.gz"
 options="!checksum"
 

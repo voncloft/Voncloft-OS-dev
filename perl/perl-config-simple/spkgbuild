@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-config-simple
-version=4.59
+version=4.58
 release=12
 
 _name=Config-Simple

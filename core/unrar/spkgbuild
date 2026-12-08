@@ -1,7 +1,7 @@
 # description	: Extraction utility used for extracting files from RAR archives
 
 name=unrar
-version=6.2.7
+version=7.3.2
 release=1
 _name=unrarsrc
 source="https://www.rarlab.com/rar/${_name}-${version}.tar.gz"

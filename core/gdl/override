@@ -1,0 +1,30 @@
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://download.gnome.org/sources/gdl/cache.json
+url=$source
+
+get_generic()
+{
+    local detected
+    unset uversion
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+for version, files in json.loads(text)[1]['gdl'].items():
+    if re.fullmatch(r'[0-9]+(?:\.[0-9]+)+', version):
+        parts = key(version)
+        if parts[0] < 40 and parts[1] % 2:
+            continue
+        if any(ext in files for ext in ('tar.xz', 'tar.bz2', 'tar.gz')):
+            versions.append(version)
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
+    ) || return 1
+    [ -n "$detected" ] || return 1
+    uversion=$detected
+}

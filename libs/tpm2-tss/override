@@ -1,42 +1,73 @@
-# Only report uversion; update-repo owns the version= edit.
-# Signed-tag-only releases can lack the tarball used by the recipe.
-source="https://api.github.com/repos/tpm2-software/tpm2-tss/releases?per_page=100"
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://github.com/tpm2-software/tpm2-tss.git
 url=$source
+update_repo_fetch_kind=git-tags
 
 get_generic()
 {
     local detected
     unset uversion
-    detected=$(python3 - <<'PY'
-import json
-import pathlib
-import re
-import sys
-
-try:
-    releases = json.loads(pathlib.Path('index.html').read_text())
-    if not isinstance(releases, list):
-        raise ValueError('expected GitHub release list')
-    versions = []
-    for release in releases:
-        if release.get('draft') is not False or release.get('prerelease') is not False:
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+from urllib.parse import unquote, urlsplit
+repo = 'tpm2-software/tpm2-tss'
+pattern = '([0-9]+(?:\\.[0-9]+)*)'
+candidates = []
+for line in text.splitlines():
+    fields = line.split()
+    if len(fields) != 2 or not re.fullmatch(r'[0-9a-f]{40,64}', fields[0]):
+        continue
+    if not fields[1].startswith('refs/tags/'):
+        continue
+    tag = fields[1][len('refs/tags/'):]
+    match = re.fullmatch(pattern, tag)
+    if match:
+        candidates.append((match[1], tag))
+asset_pattern = 'tpm2-tss-([0-9]+(?:\\.[0-9]+)*)\\.tar\\.gz'
+import subprocess
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+class Assets(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            for name, value in attrs:
+                if name == 'href' and value:
+                    links.append(value)
+def has_archive(tag, version):
+    global links
+    links = []
+    result = subprocess.run(['curl', '-fLsS', '--max-time', '20',
+        'https://github.com/' + repo + '/releases/expanded_assets/' + tag],
+        capture_output=True, text=True)
+    if result.returncode:
+        raise SystemExit('Unable to verify upstream release assets: ' + result.stderr.strip())
+    Assets().feed(result.stdout)
+    for href in links:
+        location = urlsplit(href)
+        if location.netloc not in ('', 'github.com'):
             continue
-        version = release.get('tag_name', '')
-        if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)+', version):
+        prefix = '/' + repo + '/releases/download/' + tag + '/'
+        path = unquote(location.path)
+        if not path.startswith(prefix):
             continue
-        archive = f'tpm2-tss-{version}.tar.gz'
-        expected = f'https://github.com/tpm2-software/tpm2-tss/releases/download/{version}/{archive}'
-        if any(asset.get('name') == archive and asset.get('browser_download_url') == expected
-               for asset in release.get('assets', [])):
-            versions.append(version)
-    if not versions:
-        raise ValueError('no stable release with the expected source tarball')
-    print(max(versions, key=lambda value: tuple(map(int, value.split('.')))))
-except (OSError, ValueError, TypeError, AttributeError) as error:
-    print(f'ERROR: Unable to read TPM2-TSS version: {error}', file=sys.stderr)
-    sys.exit(1)
-PY
+        match = re.fullmatch(asset_pattern, path[len(prefix):])
+        if match and match[1] == version:
+            return True
+    return False
+for value, tag in sorted(candidates, key=lambda item: key(item[0]), reverse=True):
+    if has_archive(tag, value):
+        versions.append(value)
+        break
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
     ) || return 1
+    [ -n "$detected" ] || return 1
     uversion=$detected
-    [ -n "$uversion" ]
 }

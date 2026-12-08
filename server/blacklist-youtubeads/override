@@ -1,42 +1,36 @@
-# Only report uversion; update-repo owns the version= edit.
-# Fetch upstream data as data; never source downloaded shell code.
-source='https://api.github.com/repos/kboghdady/youTube_ads_4_pi-hole/commits?path=youtubelist.txt&per_page=1'
+# Read upstream commit history without consuming the GitHub API quota.
+# Only report uversion; the recipe derives its source commit from the version.
+source=https://github.com/kboghdady/youTube_ads_4_pi-hole/commits/master/youtubelist.txt.atom
 url=$source
 
 get_generic()
 {
-    local detected recipe
-    local -a fields
-    unset uversion update_repo_review_reason
-    recipe="${ppath%/*}/spkgbuild"
-    detected=$(python3 - "$recipe" "$version" <<'PYRELEASE'
-from pathlib import Path
-import datetime, hashlib, json, re, subprocess, sys
-recipe=Path(sys.argv[1])
-current=sys.argv[2]
-try:
-    obj=json.loads(Path('index.html').read_text())
-    review='-'
-    commit=obj[0]
-    sha=commit['sha']
-    if not re.fullmatch(r'[a-f0-9]{40}',sha): raise ValueError('invalid Git commit')
-    date=datetime.datetime.fromisoformat(commit['commit']['committer']['date'].replace('Z','+00:00'))
-    stamp=date.astimezone(datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
-    base=current.split('.git',1)[0]
-    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)*',base): raise ValueError('invalid local version base')
-    version=base+'.git'+stamp
-    version=version+'.g'+sha
-    print(version)
-    print(review)
-
-except (OSError,ValueError,KeyError,IndexError,StopIteration,TypeError,subprocess.SubprocessError) as error:
-    sys.exit('ERROR: Invalid upstream release metadata: '+str(error))
-PYRELEASE
+    local detected
+    unset uversion
+    detected=$(python3 - "$version" <<'PYVERSION'
+import datetime, pathlib, re, sys, xml.etree.ElementTree as ET
+current = sys.argv[1]
+ns = {'a': 'http://www.w3.org/2005/Atom'}
+feed = ET.fromstring(pathlib.Path('index.html').read_text())
+entry = feed.find('a:entry', ns)
+if entry is None:
+    raise SystemExit('No upstream commit in Atom feed')
+identity = entry.findtext('a:id', '', ns)
+match = re.fullmatch(r'tag:github.com,2008:Grit::Commit/([0-9a-f]{40})', identity)
+if not match:
+    raise SystemExit('Invalid upstream commit identity')
+sha = match[1]
+expected = 'https://github.com/kboghdady/youTube_ads_4_pi-hole/commit/' + sha
+if not any(link.get('href') == expected for link in entry.findall('a:link', ns)):
+    raise SystemExit('Upstream repository identity mismatch')
+date = datetime.datetime.fromisoformat(entry.findtext('a:updated', '', ns).replace('Z', '+00:00'))
+stamp = date.astimezone(datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
+prefix = current.split(".git", 1)[0] + ".git"
+if prefix and not re.fullmatch(r'[0-9]+(?:\.[0-9]+)*\.git', prefix):
+    raise SystemExit('Invalid local version base')
+print(prefix + stamp + '.g' + sha)
+PYVERSION
     ) || return 1
-    mapfile -t fields <<< "$detected"
-    uversion=${fields[0]}
-    if [ "${fields[1]:--}" != - ]; then
-        update_repo_review_reason=${fields[1]}
-    fi
-    [ -n "$uversion" ]
+    [ -n "$detected" ] || return 1
+    uversion=$detected
 }

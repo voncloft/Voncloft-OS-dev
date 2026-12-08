@@ -31,7 +31,8 @@ f:9730cf704f4a4296c5f86092ea96e2f6:elogind/spkgbuild
 f:262d394f8168379d8779d1c9b14d6559:cogl/spkgbuild
 f:8d5cc34a20a9ffbd6c2996e39baac8c9:rest/spkgbuild
 f:6056fef57e2500011c6e61a35efbb4ac:system-config-printer/CHANGELOG
-f:9c0d2f4a2724ebe48bb43594e5b81793:system-config-printer/spkgbuild
+f:0c7a4b57158eae300b466f2f2896ed0e:system-config-printer/spkgbuild
+f:8a79092dd3b3e3ac81e26484efa1f741:system-config-printer/override
 f:8a85fdd343dedf0a243ec8d5d2ea8cf3:nm-connection-editor/CHANGELOG
 f:aefb029f786b0016dbaaf264955d1ebf:nm-connection-editor/spkgbuild
 f:457d71ebb7e7d055e4a86eefc66431b2:nm-connection-editor/override

@@ -1,0 +1,31 @@
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://pypi.org/pypi/validators/json
+url=$source
+
+get_generic()
+{
+    local detected
+    unset uversion
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+data = json.loads(text)
+normalize = lambda value: re.sub(r'[-_.]+', '-', value).lower()
+if normalize(data['info']['name']) != normalize('validators'):
+    raise SystemExit('PyPI project identity mismatch')
+for version, files in data['releases'].items():
+    if re.fullmatch(r'[0-9]+(?:\.[0-9]+)*', version) and any(
+            item['packagetype'] == 'sdist' and not item.get('yanked') for item in files):
+        versions.append(version)
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
+    ) || return 1
+    [ -n "$detected" ] || return 1
+    uversion=$detected
+}

@@ -2,10 +2,10 @@
 # depends : gtk3 libnotify pycairo python-dbus python-gobject3 python-pycups python-pycurl python-requests libsecret python-pysmbc desktop-file-utils docbook-xsl intltool xmlto
 
 name=system-config-printer
-version=21.15.8
+version=1.5.18
 release=1
 
-source="https://github.com/OpenPrinting/$name/archive/refs/tags/v$version.tar.gz"
+source="https://github.com/OpenPrinting/$name/releases/download/v$version/$name-$version.tar.xz"
 options="!checksum"
 
 build() {

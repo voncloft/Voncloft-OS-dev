@@ -90,7 +90,8 @@ f:e62108960bcecff3b8fc193d414d832e:mate-session-manager/spkgbuild
 f:6935fee4d0434a6f396638f97a1789ca:mate-control-center/CHANGELOG
 f:047c4a79f6683a891f63a07ec36bffb0:mate-control-center/spkgbuild
 f:c7dd3c2f475a2cb31f424e6fc0664847:mate-themes/CHANGELOG
-f:f50b1eab2b965a8f339ce5a391a54883:mate-themes/spkgbuild
+f:b2adf0e22ad59d8387085cf0c61f044d:mate-themes/spkgbuild
+f:3af00e5a2cc1fed8eaca3cbc48e109ea:mate-themes/override
 f:8248e61bb3e6b6f19c4dd9d87b691117:mate-icon-theme/CHANGELOG
 f:5c3eb27f18278f1261bf887f9f508bb7:mate-icon-theme/spkgbuild
 f:297bd061b9a633cd8812ac41c077b2a0:mate-panel/CHANGELOG

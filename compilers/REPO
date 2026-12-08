@@ -62,8 +62,9 @@ f:2b339b8029b83874f9f181bee2a8a083:lld/spkgbuild.save
 f:604a42316c23625b7d6b61d3e5944a53:gcc/.pkgfiles
 f:da96f545b863e57c6ab2598c1ea9a740:gcc/c99
 f:3d333df77302ed89e06a4a8539943b7d:gcc/c89
-f:3a1292193e3657288db8896780f365a3:gcc/CHANGELOG
-f:228abb98261752cfa509d2dd71fc87fc:gcc/spkgbuild
+f:3f3f80b05e6e826b70c2baeb01eda435:gcc/CHANGELOG
+f:12d1f82ddf84479c2c267385a00fd85e:gcc/spkgbuild
+f:0cc195266279132220fe86be1302e24e:gcc/override
 f:f220f0337914010336a396c277f55a31:cargo-c/.pkgfiles
 f:1274d746f7eb335f68161177d1a241c4:cargo-c/CHANGELOG
 f:ffb54bd5c669258c21419a1e0fc31218:cargo-c/spkgbuild
@@ -110,6 +111,7 @@ f:43ad58e10cd9197d555ca44341091298:apache-ant/override
 f:62c0709a5f05274657662ff9dd3fd3b6:autoconf/.pkgfiles
 f:1010b011eb07ab59fae7738cd25ecf1a:autoconf/CHANGELOG
 f:e7ffc09c9a8446b948c12e6f7b9498b1:autoconf/spkgbuild
+f:79e9dafa948dcc6edf27ee5c69bc9bd1:autoconf/override
 f:15df9c269cbb53fdafeeb2835a43973b:iasl/CHANGELOG
 f:19c3fcc752ca552f22cba6b495fbedc9:iasl/spkgbuild
 f:457f8f9f0760c139a5e532e288e60e91:iasl/override
@@ -121,6 +123,7 @@ f:14f85ae383e4200af2132682e33ab6ff:ccache/ccache.conf
 f:168a474af7ca2e0b08d990552c4879ba:automake/.pkgfiles
 f:8ace17af17ea4bba59c69d616c0319c8:automake/CHANGELOG
 f:5685d46b96bfd64121fad31152bb5b4e:automake/spkgbuild
+f:ea5da686b6900b091e339d75b056d48c:automake/override
 f:e976867c08a51955dbcf2a3a808290dc:cmake/.pkgfiles
 f:3a99e34f519bd0817b2c50195ef7b794:cmake/CHANGELOG
 f:8ba3c9f07f4f88b451083053325a1552:cmake/override-old

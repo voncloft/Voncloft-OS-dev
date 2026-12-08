@@ -268,8 +268,9 @@ f:0440136f7335ecd0f611a73cf26e2ad5:mailcap/CHANGELOG
 f:48c359362747cd9b4495ee93166e73e8:mailcap/spkgbuild
 f:61e643d9d1719a5ccfe6b41449d01dc9:mailcap/override
 f:2bfb8016120e579046afb5f716b3d795:freecell-solver/.pkgfiles
-f:b0b88e9b4cf6859458c3e29b1b4313ff:freecell-solver/CHANGELOG
-f:181793607096ef124734a3921ccbd94f:freecell-solver/spkgbuild
+f:b736c9eb67ce731241afbd80c17c4d49:freecell-solver/CHANGELOG
+f:0eee12ed57b32a0b6debcb161011b8ac:freecell-solver/spkgbuild
+f:a69793fcc8b2b459b53fdd7d0933b1f6:freecell-solver/override
 f:8d8de9c23747e3b1a4ebb801f629da3b:dbi-drivers/spkgbuild
 f:f2f5f9417cf953062fcaef72b0065f51:dbi-drivers/override
 f:ec18c78a460dee89fd119ab1747c2310:incrontab/CHANGELOG

@@ -2,9 +2,9 @@
 # depends	: 
 
 name=nano
-version=8.7.1
+version=9.3
 release=1
-source="https://www.nano-editor.org/dist/v${version%%.*}/$name-$version.tar.xz
+source="https://ftp.gnu.org/gnu/nano/$name-$version.tar.xz
 	.nanorc"
 options="!checksum"
 build() {

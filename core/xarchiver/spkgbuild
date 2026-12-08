@@ -2,9 +2,9 @@
 # depends	: gtk3
 
 name=xarchiver
-version=0.5.4.21
+version=0.5.4.27
 release=1
-source="https://downloads.sourceforge.net/$name/$name-$version.tar.bz2"
+source="$name-$version.tar.gz::https://github.com/ib/$name/archive/refs/tags/$version.tar.gz"
 
 build() {
 	cd $name-$version

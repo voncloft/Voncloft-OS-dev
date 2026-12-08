@@ -2,8 +2,9 @@ d:lightdm-gtk-greeter
 d:lightdm
 d:sddm
 d:lightdm-gtk-greeter-settings
-f:7b936f06dc2a3243380bc7c18adefefd:lightdm-gtk-greeter/CHANGELOG
-f:87052239324d32404a7b1504fa82978a:lightdm-gtk-greeter/spkgbuild
+f:e9d05099b463a5217036d7617d953f08:lightdm-gtk-greeter/CHANGELOG
+f:803f95e0b5eadc7c4fa6dbdb7b26cc52:lightdm-gtk-greeter/spkgbuild
+f:6b38dc70987bad91729caad8c1527dac:lightdm-gtk-greeter/override
 f:4a4f56b1e3d8f8c39fce635de206688b:lightdm/Xsession
 f:3f11c7f5ad31b7b6e13b2e622527e3b7:lightdm/lightdm.pam
 f:af6bd6cd7a179fd7116f81c6ca1ba038:lightdm/lightdm-autologin.pam

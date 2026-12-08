@@ -1,33 +1,74 @@
-# Read the latest stable release, not GitHub's nightly tags page.
-source="https://api.github.com/repos/clementine-player/Clementine/releases/latest"
-# update-repo sources this again immediately before fetching index.html.
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://github.com/clementine-player/Clementine/releases/latest
 url=$source
+update_repo_fetch_kind=headers
 
 get_generic()
 {
+    local detected
     unset uversion
-    uversion=$(python3 - <<'PYRELEASE'
-import json
-import pathlib
-import re
-import sys
-
-try:
-    release = json.loads(pathlib.Path("index.html").read_text())
-    version = release["tag_name"]
-    if release.get("draft") or release.get("prerelease"):
-        raise ValueError("expected a stable release")
-    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", version):
-        raise ValueError("invalid release version")
-    archive = f"clementine-{version}.tar.xz"
-    if not any(asset.get("name") == archive for asset in release["assets"]):
-        raise ValueError("release source archive is missing")
-    print(version)
-except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
-    print(f"ERROR: Clementine release lookup failed: {error}", file=sys.stderr)
-    sys.exit(1)
-PYRELEASE
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+from urllib.parse import unquote, urlsplit
+repo = 'clementine-player/Clementine'
+pattern = '([0-9]+(?:\\.[0-9]+)*)'
+candidates = []
+for line in text.splitlines():
+    if not line.lower().startswith('location:'):
+        continue
+    location = urlsplit(line.split(':', 1)[1].strip())
+    prefix = '/' + repo + '/releases/tag/'
+    if location.scheme != 'https' or location.netloc != 'github.com' or not location.path.startswith(prefix):
+        continue
+    tag = unquote(location.path[len(prefix):])
+    match = re.fullmatch(pattern, tag)
+    if match:
+        candidates.append((match[1].replace('.', '.'), tag))
+asset_pattern = 'clementine-([0-9]+(?:\\.[0-9]+)*)\\.tar\\.xz'
+import subprocess
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+class Assets(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            for name, value in attrs:
+                if name == 'href' and value:
+                    links.append(value)
+def has_archive(tag, version):
+    global links
+    links = []
+    result = subprocess.run(['curl', '-fLsS', '--max-time', '20',
+        'https://github.com/' + repo + '/releases/expanded_assets/' + tag],
+        capture_output=True, text=True)
+    if result.returncode:
+        raise SystemExit('Unable to verify upstream release assets: ' + result.stderr.strip())
+    Assets().feed(result.stdout)
+    for href in links:
+        location = urlsplit(href)
+        if location.netloc not in ('', 'github.com'):
+            continue
+        prefix = '/' + repo + '/releases/download/' + tag + '/'
+        path = unquote(location.path)
+        if not path.startswith(prefix):
+            continue
+        match = re.fullmatch(asset_pattern, path[len(prefix):])
+        if match and match[1] == version:
+            return True
+    return False
+for value, tag in sorted(candidates, key=lambda item: key(item[0]), reverse=True):
+    if has_archive(tag, value):
+        versions.append(value)
+        break
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
     ) || return 1
-    # Only report the version; update-repo owns any version= edit.
-    [ -n "$uversion" ]
+    [ -n "$detected" ] || return 1
+    uversion=$detected
 }

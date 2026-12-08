@@ -45,7 +45,7 @@ f:92053460f7f00e87d65921327fd12ba0:networkmanager-qt/CHANGELOG
 f:1212f58aa9f9cbc973785f1c69b87d3b:networkmanager-qt/spkgbuild
 f:7edd679b0424916ef5e3f8447ed5cf5b:libdbusmenu-qt/CHANGELOG
 f:130acfe0063a090de7b600c7cea67dd1:libdbusmenu-qt/spkgbuild
-f:b82135218e38585467f627bc8f9e3302:libdbusmenu-qt/override
+f:1e3693dd3d205d96d5671eaf1e62c496:libdbusmenu-qt/override
 f:3cf61cac6170341f86e00d7e3bd980bd:qtcreator/.pkgfiles
 f:11a77cfc83cfb4e245cfc6ad74ce77f3:qtcreator/spkgbuild
 f:0bed9b50a54f05729fb72cce6c2f9d5f:pavucontrol-qt/CHANGELOG
@@ -124,7 +124,7 @@ f:171cb1b3ba6a2c87f4cde2453c01c6b7:packagekit-qt/spkgbuild
 f:cf657e78267e08eb2db240c1d07e79c7:qtkeychain/.pkgfiles
 f:8f9286346ddcf9b5ebf117267ce824e4:qtkeychain/CHANGELOG
 f:2ad91aafe9567184bd753045d75f420f:qtkeychain/spkgbuild
-f:e152f8345851d61f973e958fe563bc4f:qtkeychain/override
+f:26a72080800ad4cc64df68e401305854:qtkeychain/override
 f:6e41513f2d8f9dc6b8c0b1f80e5f5129:qterminal/CHANGELOG
 f:7dbd2df68a0e7aa7749d218d3161ea67:qterminal/spkgbuild
 f:ffadca1c224dfdf18f759814bb2d8409:polkit-qt/.pkgfiles
@@ -133,7 +133,7 @@ f:b7d3cc782675bb7ee4889bb811f29862:polkit-qt/override
 f:1e4026d97fdb35c9f2802421d6b7aeda:qcoro/.pkgfiles
 f:f7ad44750c288cfffb214a19239390c5:qcoro/CHANGELOG
 f:a2ebddef74bf27d41abfc1c9a4142ad3:qcoro/spkgbuild
-f:d2a469bcd23f97f763877e22abddd81b:qcoro/override
+f:11cf792ea8a92b092cb53abc9f9a3116:qcoro/override
 f:d45cb57ce61769a6f66d3d9f5af37622:.httpup-repo.current
 f:b42c9a7dd8088b9bfd220837cffa0ebb:modemmanager-qt/.pkgfiles
 f:b539021d003ce941d4186a2a8577f6c4:modemmanager-qt/CHANGELOG

@@ -2,9 +2,9 @@
 # depends	: ncurses python
 
 name=htop
-version=3.2.2
+version=3.5.3
 release=1
-source="http://hisham.hm/${name}/releases/$version/${name}-$version.tar.gz"
+source="https://github.com/htop-dev/${name}/releases/download/$version/${name}-$version.tar.xz"
 
 build() {
 	cd $name-$version

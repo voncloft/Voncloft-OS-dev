@@ -2,7 +2,7 @@
 # depends : libsoup python-gobject python-idna python-precis_i18n
 
 name=python-nbxmpp
-version=4.2.2
+version=7.5.0
 release=3
 
 source="https://dev.gajim.org/gajim/${name}/-/archive/${version}/${name}-${version}.tar.gz"

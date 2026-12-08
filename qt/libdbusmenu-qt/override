@@ -1,6 +1,6 @@
 # Only report uversion; update-repo owns the version= edit.
 # Detect the upstream version from package-specific release metadata.
-source=https://archive.ubuntu.com/ubuntu/pool/main/libd/libdbusmenu-qt/
+source=https://mirrors.edge.kernel.org/ubuntu/pool/main/libd/libdbusmenu-qt/
 # update-repo sources this again immediately before fetching index.html.
 url=$source
 
@@ -10,7 +10,7 @@ get_generic()
     local -a fields
     unset uversion
     recipe="${ppath%/*}/spkgbuild"
-    detected=$(python3 - '{"mode":"listing","url":"https://archive.ubuntu.com/ubuntu/pool/main/libd/libdbusmenu-qt/","pattern":"libdbusmenu-qt_([0-9.]+\\+[0-9.]+)\\.orig\\.tar\\.gz"}' "$recipe" "$version" <<'PYUPSTREAM'
+    detected=$(python3 - '{"mode":"listing","url":"https://mirrors.edge.kernel.org/ubuntu/pool/main/libd/libdbusmenu-qt/","pattern":"libdbusmenu-qt_([0-9.]+\\+[0-9.]+)\\.orig\\.tar\\.gz"}' "$recipe" "$version" <<'PYUPSTREAM'
 import datetime,gzip,json,pathlib,re,subprocess,sys,urllib.parse,xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 

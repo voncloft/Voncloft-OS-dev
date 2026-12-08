@@ -1,12 +1,12 @@
 # description : Python bindings to zopfli
-# depends : python
+# depends : python python-setuptools python-setuptools-scm
 
 name=python-zopfli
-version=6.0
+version=0.4.3
 release=3
 
 _name=${name#python-}
-source="https://files.pythonhosted.org/packages/source/z/${_name}/${_name}-${version}.zip"
+source="https://files.pythonhosted.org/packages/source/z/${_name}/${_name}-${version}.tar.gz"
 options="!checksum"
 
 build() {

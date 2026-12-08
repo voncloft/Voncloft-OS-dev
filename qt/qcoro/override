@@ -1,21 +1,40 @@
-# Track the upstream-designated stable release, excluding prereleases.
-source="https://api.github.com/repos/qcoro/qcoro/releases/latest"
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://github.com/qcoro/qcoro/releases/latest
 url=$source
+update_repo_fetch_kind=headers
 
 get_generic()
 {
     local detected
     unset uversion
-    detected=$(python3 - <<'PYUPSTREAM'
-import json,pathlib,re
-release=json.loads(pathlib.Path('index.html').read_text())
-if release.get('draft') or release.get('prerelease'):
-    raise SystemExit('Upstream response is not a stable release')
-match=re.fullmatch('v([0-9]+(?:\\.[0-9]+)*)',release.get('tag_name',''))
-if not match: raise SystemExit('No matching stable release tag found')
-print(match[1].replace('.','.'))
-PYUPSTREAM
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+from urllib.parse import unquote, urlsplit
+repo = 'qcoro/qcoro'
+pattern = 'v([0-9]+(?:\\.[0-9]+)*)'
+candidates = []
+for line in text.splitlines():
+    if not line.lower().startswith('location:'):
+        continue
+    location = urlsplit(line.split(':', 1)[1].strip())
+    prefix = '/' + repo + '/releases/tag/'
+    if location.scheme != 'https' or location.netloc != 'github.com' or not location.path.startswith(prefix):
+        continue
+    tag = unquote(location.path[len(prefix):])
+    match = re.fullmatch(pattern, tag)
+    if match:
+        candidates.append((match[1].replace('.', '.'), tag))
+versions = [value for value, tag in candidates]
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
     ) || return 1
+    [ -n "$detected" ] || return 1
     uversion=$detected
-    [ -n "$uversion" ]
 }

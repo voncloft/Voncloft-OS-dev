@@ -2,10 +2,13 @@
 # depends : libmnl libnfnetlink
 
 name=libnetfilter_conntrack
-version=1.0.9
+version=1.1.1
 release=1
 
-source="https://netfilter.org/projects/$name/files/$name-$version.tar.xz"
+# Upstream switched source archives from bzip2 to xz at 1.1.0.
+_archive_ext=xz
+case "$version" in 0.*|1.0.*) _archive_ext=bz2 ;; esac
+source="https://www.netfilter.org/pub/$name/$name-$version.tar.$_archive_ext"
 options="!checksum"
 build()
 {

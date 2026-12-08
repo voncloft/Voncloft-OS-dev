@@ -2,9 +2,9 @@
 # depends	: zlib lzo xz lz4 zstd
 
 name=squashfs-tools
-version=4.6.1
+version=4.7.5
 release=2
-source="https://downloads.sourceforge.net/squashfs/$name-$version.tar.gz
+source="$name-$version.tar.gz::https://github.com/plougher/$name/archive/refs/tags/$version.tar.gz
 	fix-glibc-2.28.patch"
 
 build() {

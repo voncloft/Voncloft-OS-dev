@@ -225,6 +225,7 @@ f:bc0eb9536e58d3d6fe6343eb194ede82:lfs-base/override
 f:664b2c752dd6a57663aa6a11e9b01614:groff/.pkgfiles
 f:7facf687440497ef625f6ed56e72213f:groff/CHANGELOG
 f:432b86c8a84a5079cd4c5e6fea8b33f0:groff/spkgbuild
+f:7c9612331149bdb26bb9611e97239867:groff/override
 f:375f8aba31a5949b2d2e60acfed6dcc7:tzdata/.pkgfiles
 f:a707f184330350d68c11438b3bd65159:tzdata/CHANGELOG
 f:8b5b635cde63cbf8e75453bd0cbb9dfa:tzdata/spkgbuild
@@ -394,8 +395,9 @@ f:5b82614a442b93fd8172e0283947f168:tar/CHANGELOG
 f:378b5d97c2968850d206f172ededc09c:tar/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:nano/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:nano/.nanorc
-f:f4091c0252d3d82bfe56e64a9e9009ea:nano/CHANGELOG
-f:68d2b4303e8800ec5e11177bc9639be2:nano/spkgbuild
+f:5af43f44dcc056361a7646410bdb5d13:nano/CHANGELOG
+f:9f7f5b008e02dba835cbd4f11ee508f1:nano/spkgbuild
+f:444462f933cb590a9b806c0188c8a562:nano/override
 f:5f02f7a74624cb351ba2027b8dfd9ed9:less/.pkgfiles
 f:21056887f5856ad1a9c9a9fc6fc58622:less/CHANGELOG
 f:feb86e42ed98e3c62f2f749fb679cbee:less/spkgbuild

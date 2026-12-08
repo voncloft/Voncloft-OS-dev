@@ -2,7 +2,7 @@
 # depends : perl fuse2
 
 name=perl-fuse
-version=0.16.1
+version=0.16
 release=11
 
 _name=Fuse

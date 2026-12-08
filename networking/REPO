@@ -43,9 +43,10 @@ f:0d88c27a77c3a2f2909333215c98739f:wireshark/CHANGELOG
 f:637f48a357c8ef597d4c1d81ad73a54e:wireshark/spkgbuild
 f:1f314102f6de5698a25681d1a290db2c:wireshark/override
 f:6736b07aea5c8a1239a964908036ff95:wireshark/pre-install.sh
-f:1fca42c1c928a44394016fd19fc6a870:nftables/CHANGELOG
-f:7bf1a0a0c073e9717666d54451df8ac0:nftables/spkgbuild
+f:837ec239d83abfd2ed4d5cfc78245026:nftables/CHANGELOG
+f:24fc9f01480f0b31b50d10d60b125677:nftables/spkgbuild
 f:bea51ee7d8aec45d56a25ad8aa62a9e0:nftables/nftables.conf
+f:1cf242ca6de0b861fcc3fcdbcb330748:nftables/override
 f:f2ac6dbec1b92404bdf2249736f686a7:hostapd/hostapd
 f:d4a47a01969d64563c5773e4a68a6121:hostapd/post-upgrade.sh
 f:cd086f4659810f3c161455ee61cf29d1:hostapd/CHANGELOG
@@ -100,8 +101,9 @@ f:1aa7d5950aaec60e6ef3d7cd7341af2b:bind/spkgbuild
 f:15337d7f22033ef0b202e71be64e8960:bind/override
 f:05cc26def44480c59e62f87a78868977:tcpdump/CHANGELOG
 f:94a18eebd3b29fdcdfa96c729c16b7dd:tcpdump/spkgbuild
-f:0bbc5253bf46baa2e90e2c327d11621e:libnetfilter_conntrack/CHANGELOG
-f:e57e5ffbb4985af5f43b941128ec7e4a:libnetfilter_conntrack/spkgbuild
+f:71bf73700b890f8c8942c6ff002cf818:libnetfilter_conntrack/CHANGELOG
+f:ac8fadff4c2c68e0019afe48db6b9d29:libnetfilter_conntrack/spkgbuild
+f:66318ec432ad6ef81046852e83e7619d:libnetfilter_conntrack/override
 f:39d95d0122309f031bed97d6dbd5f1c1:nmap/.pkgfiles
 f:dc00443d5cb09c752d11034a0b26e7e6:nmap/CHANGELOG
 f:a758152335a641ef8ea425372a41c05d:nmap/spkgbuild

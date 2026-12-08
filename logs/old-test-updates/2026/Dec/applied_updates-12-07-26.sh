@@ -40,3 +40,37 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.7.0\| python/python-typ
 bash /usr/libexec/update-repo/changelog python/python-typeguard/spkgbuild Changed\ from\ version\ 4.6.1\ to\ version\ 4.7.0
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=414\| xorg/xterm/spkgbuild # update-repo-version 413 414
 bash /usr/libexec/update-repo/changelog xorg/xterm/spkgbuild Changed\ from\ version\ 413\ to\ version\ 414
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=16.2.0\| compilers/gcc/spkgbuild # update-repo-version 13.2.0 16.2.0
+bash /usr/libexec/update-repo/changelog compilers/gcc/spkgbuild Changed\ from\ version\ 13.2.0\ to\ version\ 16.2.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.11.4\| core/faad2/spkgbuild # update-repo-version 2.10.1 2.11.4
+bash /usr/libexec/update-repo/changelog core/faad2/spkgbuild Changed\ from\ version\ 2.10.1\ to\ version\ 2.11.4
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.27.4\| core/go/spkgbuild # update-repo-version 1.20.4 1.27.4
+bash /usr/libexec/update-repo/changelog core/go/spkgbuild Changed\ from\ version\ 1.20.4\ to\ version\ 1.27.4
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.5.3\| core/htop/spkgbuild # update-repo-version 3.2.2 3.5.3
+bash /usr/libexec/update-repo/changelog core/htop/spkgbuild Changed\ from\ version\ 3.2.2\ to\ version\ 3.5.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.45.1\| core/newsboat/spkgbuild # update-repo-version 2.31 2.45.1
+bash /usr/libexec/update-repo/changelog core/newsboat/spkgbuild Changed\ from\ version\ 2.31\ to\ version\ 2.45.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2026.11.30\| core/ntfs-3g/spkgbuild # update-repo-version 2022.10.3 2026.11.30
+bash /usr/libexec/update-repo/changelog core/ntfs-3g/spkgbuild Changed\ from\ version\ 2022.10.3\ to\ version\ 2026.11.30
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.7.5\| core/squashfs-tools/spkgbuild # update-repo-version 4.6.1 4.7.5
+bash /usr/libexec/update-repo/changelog core/squashfs-tools/spkgbuild Changed\ from\ version\ 4.6.1\ to\ version\ 4.7.5
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=7.3.2\| core/unrar/spkgbuild # update-repo-version 6.2.7 7.3.2
+bash /usr/libexec/update-repo/changelog core/unrar/spkgbuild Changed\ from\ version\ 6.2.7\ to\ version\ 7.3.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.5.4.27\| core/xarchiver/spkgbuild # update-repo-version 0.5.4.21 0.5.4.27
+bash /usr/libexec/update-repo/changelog core/xarchiver/spkgbuild Changed\ from\ version\ 0.5.4.21\ to\ version\ 0.5.4.27
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.0.9\| displaym/lightdm-gtk-greeter/spkgbuild # update-repo-version 2.0.8 2.0.9
+bash /usr/libexec/update-repo/changelog displaym/lightdm-gtk-greeter/spkgbuild Changed\ from\ version\ 2.0.8\ to\ version\ 2.0.9
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=6.16.0\| extra/freecell-solver/spkgbuild # update-repo-version 6.8.0 6.16.0
+bash /usr/libexec/update-repo/changelog extra/freecell-solver/spkgbuild Changed\ from\ version\ 6.8.0\ to\ version\ 6.16.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=9.3\| lfs-base-install/nano/spkgbuild # update-repo-version 8.7.1 9.3
+bash /usr/libexec/update-repo/changelog lfs-base-install/nano/spkgbuild Changed\ from\ version\ 8.7.1\ to\ version\ 9.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.13.3\| libs/libxkbcommon/spkgbuild # update-repo-version 1.13.2 1.13.3
+bash /usr/libexec/update-repo/changelog libs/libxkbcommon/spkgbuild Changed\ from\ version\ 1.13.2\ to\ version\ 1.13.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.1.1\| networking/libnetfilter_conntrack/spkgbuild # update-repo-version 1.0.9 1.1.1
+bash /usr/libexec/update-repo/changelog networking/libnetfilter_conntrack/spkgbuild Changed\ from\ version\ 1.0.9\ to\ version\ 1.1.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.1.7\| networking/nftables/spkgbuild # update-repo-version 1.0.7 1.1.7
+bash /usr/libexec/update-repo/changelog networking/nftables/spkgbuild Changed\ from\ version\ 1.0.7\ to\ version\ 1.1.7
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=7.5.0\| python/python-nbxmpp/spkgbuild # update-repo-version 4.2.2 7.5.0
+bash /usr/libexec/update-repo/changelog python/python-nbxmpp/spkgbuild Changed\ from\ version\ 4.2.2\ to\ version\ 7.5.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.12.4\| python/python-ytmusicapi/spkgbuild # update-repo-version 1.12.2 1.12.4
+bash /usr/libexec/update-repo/changelog python/python-ytmusicapi/spkgbuild Changed\ from\ version\ 1.12.2\ to\ version\ 1.12.4

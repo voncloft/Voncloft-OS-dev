@@ -170,7 +170,7 @@ f:c17897d896ad9c2a3a25d96757e05fd5:setxkbmap/spkgbuild
 f:88c1a427574a1e1a8339cdfdfd032bc8:xdg-desktop-portal/.pkgfiles
 f:2a16dc2a630b9c6d7f56da2b75be2ef3:xdg-desktop-portal/CHANGELOG
 f:e354153cca842caad7b6ee663c2470a5:xdg-desktop-portal/spkgbuild
-f:5ff9749046c17de6227fbad759915b67:xdg-desktop-portal/override
+f:0fc1e80b1a275fe4b82e1bb5e00347db:xdg-desktop-portal/override
 f:f70be43fc0cf5cd7ddc2d43d8735ee01:xcb-utilities/.pkgfiles
 f:34798c154169e99f3a2b29188040b5b0:xcb-utilities/CHANGELOG
 f:ce21d956220264fd3aafb0f3ae01e844:xcb-utilities/spkgbuild
@@ -200,7 +200,7 @@ f:ed30ef01340f9cd132cef0aa507e1849:xdg-dbus-proxy/.pkgfiles
 f:36856acc35f8802d0cba6fbfd3e3f56a:xdg-dbus-proxy/musl.patch
 f:ea9d9242a6702be8fe23e3e480150fff:xdg-dbus-proxy/CHANGELOG
 f:dca945269f32e7034a114d7067650a29:xdg-dbus-proxy/spkgbuild
-f:e461a6eb0d0cc8e084aab13431f0ee60:xdg-dbus-proxy/override
+f:77cfa6b92fe5d90d5e7571baf58ff6d2:xdg-dbus-proxy/override
 f:37692806dba49d866da15025dc2e98cb:xcursor-themes/.pkgfiles
 f:0a8633e4aab98fc804db8f35b16151c2:xcursor-themes/CHANGELOG
 f:1c618628fe4243f0a350d5a946bf14b7:xcursor-themes/spkgbuild

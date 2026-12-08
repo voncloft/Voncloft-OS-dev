@@ -2,7 +2,7 @@
 # depends : perl-object-multitype
 
 name=perl-xml-smart
-version=1.79
+version=1.78
 release=7
 
 _name=XML-Smart

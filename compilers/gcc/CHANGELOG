@@ -7,3 +7,13 @@ version=11.2.0
 Synopsis:
 Added Changelog to package
 Upgraded from version 11.1.0 to version 11.2.0
+
+----------------------------------------------------------------
+
+Date: Mon Dec  7 07:48:11 PM EST 2026
+
+Version=16.2.0
+Release=1
+
+Synopsis:
+Changed from version 13.2.0 to version 16.2.0

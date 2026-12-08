@@ -1,0 +1,27 @@
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source='https://go.dev/dl/?mode=json'
+url=$source
+
+get_generic()
+{
+    local detected
+    unset uversion
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+for release in json.loads(text):
+    match = re.fullmatch(r'go([0-9]+(?:\.[0-9]+)+)', release['version'])
+    if match and release.get('stable') and any(item['kind'] == 'source' for item in release['files']):
+        versions.append(match[1])
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
+    ) || return 1
+    [ -n "$detected" ] || return 1
+    uversion=$detected
+}

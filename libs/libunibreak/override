@@ -1,125 +1,74 @@
-# Only report uversion; update-repo owns the version= edit.
-# Read the upstream release metadata; do not scrape versions from unrelated text.
-source='https://api.github.com/repos/adah1972/libunibreak/releases?per_page=100'
-# update-repo sources this again immediately before fetching index.html.
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://github.com/adah1972/libunibreak/releases/latest
 url=$source
+update_repo_fetch_kind=headers
 
 get_generic()
 {
-    local detected recipe
+    local detected
     unset uversion
-    recipe="${ppath%/*}/spkgbuild"
-    detected=$(python3 - '{"mode":"github_releases","url":"https://api.github.com/repos/adah1972/libunibreak/releases?per_page=100","pattern":"libunibreak\\-([0-9]+(?:\\.[0-9]+)*)\\.tar\\.(?:gz|bz2|xz)"}' "$recipe" "$version" <<'PY'
-# Embedded in each override so recipes do not depend on another repository file.
-import json
-import pathlib
-import re
-import sys
-import urllib.parse
-import xml.etree.ElementTree as ET
-from html.parser import HTMLParser
-
-cfg = json.loads(sys.argv[1])
-recipe = pathlib.Path(sys.argv[2])
-current = sys.argv[3]
-
-def numeric(value):
-    return bool(re.fullmatch(r'[0-9]+(?:\.[0-9]+)*', value))
-
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
 def key(value):
     return tuple(map(int, value.split('.')))
-
-try:
-    text = pathlib.Path('index.html').read_text(encoding='utf-8')
-    matches = []
-    if cfg['mode'] == 'pypi':
-        obj = json.loads(text)
-        normalize = lambda s: re.sub(r'[-_.]+', '-', s).lower()
-        if normalize(obj['info']['name']) != normalize(cfg['project']):
-            raise ValueError('PyPI project identity mismatch')
-        latest = obj['info']['version']
-        if not numeric(latest):
-            raise ValueError('latest release is not a stable numeric version')
-        files = [f for f in obj['urls'] if f['packagetype'] == 'sdist' and not f.get('yanked')]
-        if len(files) != 1 or urllib.parse.urlsplit(files[0]['url']).hostname != 'files.pythonhosted.org':
-            raise ValueError('no unique non-yanked PyPI source archive')
-        matches.append((latest, files[0]['url']))
-    elif cfg['mode'] == 'github_releases':
-        for release in json.loads(text):
-            if release.get('draft') or release.get('prerelease'):
-                continue
-            for asset in release.get('assets', []):
-                match = re.fullmatch(cfg['pattern'], asset['name'])
-                if match:
-                    matches.append((match[1], asset['browser_download_url']))
-    elif cfg['mode'] == 'metacpan':
-        release = json.loads(text)
-        if release['distribution'] != cfg['project'] or release.get('maturity') != 'released':
-            raise ValueError('CPAN distribution identity or release maturity mismatch')
-        version = str(release['version'])
-        if numeric(version):
-            matches.append((version, release['download_url']))
-    elif cfg['mode'] == 'rss':
-        for item in ET.fromstring(text).iter('item'):
-            link = item.findtext('link') or ''
-            path = urllib.parse.urlsplit(link).path.removesuffix('/download')
-            match = re.fullmatch(cfg['pattern'], urllib.parse.unquote(path.rsplit('/', 1)[-1]))
-            if match:
-                location = re.fullmatch(r'/projects/([^/]+)/files/(.+)', path)
-                if location:
-                    archive = 'https://downloads.sourceforge.net/project/' + location[1] + '/' + location[2]
-                    matches.append((match[1], archive))
-    elif cfg['mode'] == 'tags':
-        for row in json.loads(text):
-            match = re.fullmatch(cfg['pattern'], row['name'])
-            if match:
-                matches.append((match[1], cfg['archive'].replace('@VERSION@', match[1])))
-    elif cfg['mode'] == 'gnome':
-        releases = json.loads(text)[1][cfg['project']]
-        for version, files in releases.items():
-            if not numeric(version):
-                continue
-            if not version.startswith(cfg.get('series', '')):
-                continue
-            parts = key(version)
-            if cfg['project'] in ('gtk', 'gtkmm') and len(parts) > 1 and parts[1] >= 90:
-                continue  # GTK uses these series to preview the next major ABI.
-            # GNOME's older projects use even minor numbers for stable releases.
-            if cfg['project'] not in ('libxml2', 'libxslt') and parts[0] < 40 and len(parts) > 1 and parts[1] % 2:
-                continue
-            for extension in ('tar.xz', 'tar.bz2', 'tar.gz'):
-                if extension in files:
-                    matches.append((version, urllib.parse.urljoin(cfg['url'], files[extension])))
-                    break
-    elif cfg['mode'] == 'listing':
-        class Listing(HTMLParser):
-            def handle_starttag(self, tag, attrs):
-                if tag != 'a':
-                    return
-                for name, value in attrs:
-                    if name != 'href' or not value:
-                        continue
-                    filename = urllib.parse.unquote(urllib.parse.urlsplit(value).path.rsplit('/', 1)[-1])
-                    match = re.fullmatch(cfg['pattern'], filename)
-                    if match:
-                        if 'www.x.org/' in cfg['url'] and '99' in match[1].split('.'):
-                            continue  # Xorg's .99 series are development snapshots.
-                        matches.append((match[1], urllib.parse.urljoin(cfg['url'], value)))
-        Listing().feed(text)
-    else:
-        raise ValueError('unknown upstream format')
-    if not matches:
-        raise ValueError('no matching stable upstream source release')
-    latest, archive = max(matches, key=lambda item: key(item[0]))
-    # Metadata is data, never shell code. Reject unexpected URL characters.
-    if not re.fullmatch(r'https?://[A-Za-z0-9_./:%+?=&~#-]+', archive):
-        raise ValueError('invalid upstream archive URL')
-    print(latest)
-except (OSError, ValueError, KeyError, IndexError, TypeError, ET.ParseError) as error:
-    print(f'ERROR: Unable to read upstream version: {error}', file=sys.stderr)
-    sys.exit(1)
-PY
+from urllib.parse import unquote, urlsplit
+repo = 'adah1972/libunibreak'
+pattern = 'libunibreak_([0-9]+(?:_[0-9]+)*)'
+candidates = []
+for line in text.splitlines():
+    if not line.lower().startswith('location:'):
+        continue
+    location = urlsplit(line.split(':', 1)[1].strip())
+    prefix = '/' + repo + '/releases/tag/'
+    if location.scheme != 'https' or location.netloc != 'github.com' or not location.path.startswith(prefix):
+        continue
+    tag = unquote(location.path[len(prefix):])
+    match = re.fullmatch(pattern, tag)
+    if match:
+        candidates.append((match[1].replace('_', '.'), tag))
+asset_pattern = 'libunibreak-([0-9]+(?:\\.[0-9]+)*)\\.tar\\.gz'
+import subprocess
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+class Assets(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            for name, value in attrs:
+                if name == 'href' and value:
+                    links.append(value)
+def has_archive(tag, version):
+    global links
+    links = []
+    result = subprocess.run(['curl', '-fLsS', '--max-time', '20',
+        'https://github.com/' + repo + '/releases/expanded_assets/' + tag],
+        capture_output=True, text=True)
+    if result.returncode:
+        raise SystemExit('Unable to verify upstream release assets: ' + result.stderr.strip())
+    Assets().feed(result.stdout)
+    for href in links:
+        location = urlsplit(href)
+        if location.netloc not in ('', 'github.com'):
+            continue
+        prefix = '/' + repo + '/releases/download/' + tag + '/'
+        path = unquote(location.path)
+        if not path.startswith(prefix):
+            continue
+        match = re.fullmatch(asset_pattern, path[len(prefix):])
+        if match and match[1] == version:
+            return True
+    return False
+for value, tag in sorted(candidates, key=lambda item: key(item[0]), reverse=True):
+    if has_archive(tag, value):
+        versions.append(value)
+        break
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
     ) || return 1
+    [ -n "$detected" ] || return 1
     uversion=$detected
-    [ -n "$uversion" ]
 }

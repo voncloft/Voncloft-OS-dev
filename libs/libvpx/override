@@ -1,21 +1,39 @@
-# Stable source tags; prerelease and unrelated tag names do not match.
-source="https://api.github.com/repos/webmproject/libvpx/git/matching-refs/tags/"
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://github.com/webmproject/libvpx.git
 url=$source
+update_repo_fetch_kind=git-tags
 
 get_generic()
 {
     local detected
     unset uversion
-    detected=$(python3 - <<'PYUPSTREAM'
-import json,pathlib,re
-versions=[]
-for entry in json.loads(pathlib.Path('index.html').read_text()):
-    match=re.fullmatch('refs/tags/v([0-9]+(?:\\.[0-9]+)+)',entry.get('ref',''))
-    if match: versions.append(match[1])
-if not versions: raise SystemExit('No stable source tags found')
-print(max(versions,key=lambda v:tuple(map(int,v.split('.')))))
-PYUPSTREAM
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+from urllib.parse import unquote, urlsplit
+repo = 'webmproject/libvpx'
+pattern = 'v([0-9]+(?:\\.[0-9]+)*)'
+candidates = []
+for line in text.splitlines():
+    fields = line.split()
+    if len(fields) != 2 or not re.fullmatch(r'[0-9a-f]{40,64}', fields[0]):
+        continue
+    if not fields[1].startswith('refs/tags/'):
+        continue
+    tag = fields[1][len('refs/tags/'):]
+    match = re.fullmatch(pattern, tag)
+    if match:
+        candidates.append((match[1], tag))
+versions = [value for value, tag in candidates]
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
     ) || return 1
+    [ -n "$detected" ] || return 1
     uversion=$detected
-    [ -n "$uversion" ]
 }

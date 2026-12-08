@@ -1,0 +1,38 @@
+# Only report uversion; never edit or pin the spkgbuild from an override.
+# Read package-specific upstream data; failed lookups leave no version.
+source=https://www.intra2net.com/en/developer/libftdi/download.php
+url=$source
+
+get_generic()
+{
+    local detected
+    unset uversion
+    detected=$(python3 - <<'PYVERSION'
+import json, pathlib, re, sys
+text = pathlib.Path('index.html').read_text()
+versions = []
+def key(value):
+    return tuple(map(int, value.split('.')))
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+pattern = 'libftdi1-([0-9]+(?:\\.[0-9]+)*)\\.tar\\.bz2'
+class Listing(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag != 'a':
+            return
+        for name, value in attrs:
+            if name != 'href' or not value:
+                continue
+            filename = unquote(urlsplit(value).path.rstrip('/').rsplit('/', 1)[-1])
+            match = re.fullmatch(pattern, filename)
+            if match:
+                versions.append(match[1])
+Listing().feed(text)
+if not versions:
+    raise SystemExit('No matching stable upstream source release')
+print(max(versions, key=key))
+PYVERSION
+    ) || return 1
+    [ -n "$detected" ] || return 1
+    uversion=$detected
+}

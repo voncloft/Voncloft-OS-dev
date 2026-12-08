@@ -718,7 +718,7 @@ f:127dfbc053b5135f2e45abc5e593058b:perl-convert-uulib/CHANGELOG
 f:a8f2e072e0a81d8a138251dbc31719af:perl-convert-uulib/spkgbuild
 f:e32eac2739e2968232fd2b3451a6f42a:perl-convert-uulib/override
 f:361ed074044940feeec48300cf89cf6a:perl-crypt-ssleay/CHANGELOG
-f:f726e3ddadd53be195bd6442ee97468f:perl-crypt-ssleay/spkgbuild
+f:b1accedd3b9850ee006297671ea0a753:perl-crypt-ssleay/spkgbuild
 f:6a449a166c8f44f6c4a11394d4094b3d:perl-crypt-ssleay/override
 f:88a52a53e8fc450e40c97ea6635fae28:perl-term-readline-gnu/CHANGELOG
 f:254f5dffd64a0a251f45bf387eb0717a:perl-term-readline-gnu/spkgbuild
@@ -935,7 +935,7 @@ f:de128e7df48a33b715ffb9eaa5d7541d:perl-inline-filters/CHANGELOG
 f:c486297953cfd5d594cce66e439f3284:perl-inline-filters/spkgbuild
 f:fbac5a60b376bd41bd0a65bf15dd433d:perl-inline-filters/override
 f:b77ba58c263d69cd388f08fa4a1abf24:perl-finance-quote/CHANGELOG
-f:1905dc640f2bd11d0e165b7fed84f64b:perl-finance-quote/spkgbuild
+f:6ed51c3b48407417d448331891059ad6:perl-finance-quote/spkgbuild
 f:c57a1032123c97d9226afe6b2afe840d:perl-finance-quote/override
 f:d997c86c28dfa3d945629807a3056c80:perl-json-any/CHANGELOG
 f:c80d5dc48a1e5fa57ac5a6761aca6b11:perl-json-any/spkgbuild
@@ -1551,7 +1551,7 @@ f:0f354c46444084dc8b496cebbfb0c33a:perl-test-exit/CHANGELOG
 f:d1c0a8b108810761eb4225bf0c2a23de:perl-test-exit/spkgbuild
 f:a8dc5fc553ffa721cd3c91e7882afb14:perl-test-exit/override
 f:869d4374df4f04f6b27c0891956988aa:perl-xml-smart/CHANGELOG
-f:d853fdd5bdded815337b461be8589235:perl-xml-smart/spkgbuild
+f:8e24ba2f2d7ffa7c009b4215e9acfeb9:perl-xml-smart/spkgbuild
 f:4d2bfa8135396adb7e4fbb85260df717:perl-xml-smart/override
 f:61ef20cafcda60610fc0c192391d359e:perl-module-build/.pkgfiles
 f:7ef0d0c52d7ae5e1993e299569a6d8ff:perl-module-build/CHANGELOG
@@ -1918,7 +1918,7 @@ f:b974c091fdd67b3bc81efa2c72de5f79:perl-file-remove/CHANGELOG
 f:0e74d31f0b7ac05e5e97a5b1b44b9d07:perl-file-remove/spkgbuild
 f:eb3658062e3009521c1524ec60a33b1a:perl-file-remove/override
 f:4c5c3460380af2eac2ef52b8b20b85ab:perl-fuse/CHANGELOG
-f:43b98f0b8c3a2e6f4ec029d8bd9a9cf7:perl-fuse/spkgbuild
+f:c084f6b87a214fcf482be18cefbc4839:perl-fuse/spkgbuild
 f:fa00e1c75349982dc4b7801008ef2ce8:perl-fuse/override
 f:db0ba93ad14701f717d44e985bbda559:perl-mail-box/CHANGELOG
 f:a20d455c89900c4cdb018585db29ca39:perl-mail-box/spkgbuild
@@ -2147,7 +2147,7 @@ f:b4b4aeb49993b72a517262001ec90a0f:perl-perl-minimumversion/CHANGELOG
 f:baff5b0927a6690b15a07c55bfe93311:perl-perl-minimumversion/spkgbuild
 f:749cbb7ef776f0bd029f6e8931647128:perl-perl-minimumversion/override
 f:75b6184172913eaa8166a76edb4628a6:perl-config-simple/CHANGELOG
-f:3fa82887cc0ae0b4f74f82316aad33a9:perl-config-simple/spkgbuild
+f:bc8ff62bfa9e151c8dbb6a4b851c1f26:perl-config-simple/spkgbuild
 f:861e70d3d976f92779fd43f3c18f6648:perl-config-simple/override
 f:ba9aaa236b7ae117d644786b37833671:perl-dbd-odbc/CHANGELOG
 f:773a0981224901f146a86297e84b03b2:perl-dbd-odbc/spkgbuild

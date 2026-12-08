@@ -2493,6 +2493,7 @@ f:24be5631e691a71d97f181f8432c484b:python-toolz/CHANGELOG
 f:71aaf7fbd03834f40aeea395c2c713d5:python-toolz/spkgbuild
 f:35579e896f5a440d4fc25d611ca8996c:python-flit-core/CHANGELOG
 f:9770c1c446f770121861d1608e6196eb:python-flit-core/spkgbuild
+f:c6f1932d566f67124acc61b160fba158:python-flit-core/override
 f:fbaa43d19502a2201af56a54814d6153:python-flask-gravatar/CHANGELOG
 f:a4e8f08beadcb0960337c02b92967eb7:python-flask-gravatar/spkgbuild
 f:9f063ed8cde41fddcfd9333c71cf6f1b:python-csscompressor/CHANGELOG
@@ -2667,8 +2668,9 @@ f:dcfd3d84378de895348bf260fb80cb7e:python-structlog/spkgbuild
 f:a0d7b77780b3d0b12620bbf7576c2601:python-pyqtwebengine/CHANGELOG
 f:2dcd8b5b864aada95483c161e1d7952d:python-pyqtwebengine/spkgbuild
 f:5787a1618a231629a03c992921db79ca:python-pyqtwebengine/override
-f:7888eb1188cecd55c9fd8bfbac6e2511:python-ytmusicapi/CHANGELOG
-f:9e14e20bbc4333927efb22a2c77b881f:python-ytmusicapi/spkgbuild
+f:20ad79ed1d3ef2d246b5439cb35d1176:python-ytmusicapi/CHANGELOG
+f:66c8773c499ae27254abf3dace42fce2:python-ytmusicapi/spkgbuild
+f:45ef0421aedf48b741785b7bbd5c6ce0:python-ytmusicapi/override
 f:6ecdb8d06de1797645a67d6555b5744e:python-regex/CHANGELOG
 f:bc69251d96fa88313328ce314e750e4a:python-regex/spkgbuild
 f:8acbdbf51774c7a7b888c87f94f006ea:python-browserid/CHANGELOG
@@ -2932,7 +2934,8 @@ f:a3102861adfa1651c82b67b9f02549be:python-authheaders/spkgbuild
 f:ca06b193ccff25ad609c3975735ca116:python-cachy/CHANGELOG
 f:af8e35b324587603462fb4098a66bc2e:python-cachy/spkgbuild
 f:9618ded721a3c896ee389ca67e769d7f:python-flake8-black/CHANGELOG
-f:e2359acd0d1148bac8ea26fad7a38059:python-flake8-black/spkgbuild
+f:9341d286ac3e50eed94c53238de3f19f:python-flake8-black/spkgbuild
+f:f63afa90c9312c8b73450c7a7e0542c6:python-flake8-black/override
 f:ad1b8cb69e0bc4892f3fbb7ff5b2990b:python-importlib-metadata/CHANGELOG
 f:b144255320567168dbdc1cc23022fd3a:python-importlib-metadata/spkgbuild
 f:5358e5a48b6485af672f736c35770364:python-unittest-xml-reporting/CHANGELOG
@@ -3645,8 +3648,9 @@ f:ffff0cbda4996dbfa095b3c1c9b740e8:python-into-dbus/spkgbuild
 f:b95e3c71f7475bd70688d336079f43a4:python-dockerpty/CHANGELOG
 f:e1a4beabe77d94bd8fbf9425722b1fb5:python-dockerpty/spkgbuild
 f:2baf1d3761144335c056bc8bcb9e70a4:python-dockerpty/override
-f:3ff22dfc54dad0b949210550c6c0432b:python-nbxmpp/CHANGELOG
-f:6035e43a4b3e05f7cb8c56498252c056:python-nbxmpp/spkgbuild
+f:d2cf0601df89608acef372d2920bf804:python-nbxmpp/CHANGELOG
+f:87d00de011d1af8e594fc57d1c1a78aa:python-nbxmpp/spkgbuild
+f:739e2dbf8f5e46143fa53a8910fed72b:python-nbxmpp/override
 f:b8bf30917b6673cdd9eafe8cd3bf5a49:python-pymongo/CHANGELOG
 f:cc0bf1eeca5f144f0966e340f28ee2ac:python-pymongo/spkgbuild
 f:071dc3362976f244825dea1ca11fce11:python-pytddmon/CHANGELOG
@@ -4233,7 +4237,8 @@ f:c969670674beaa86a5885aa3aecb16b0:python-setproctitle/spkgbuild
 f:c25dbc3ff89f7f28e3605fe0980a5f5c:python-zope-exceptions/CHANGELOG
 f:d79344c72df8b90f5ea78db7d2bd4967:python-zope-exceptions/spkgbuild
 f:ca48fd2f35c5554e935c74a6c11dbb93:python-validators/CHANGELOG
-f:8a87613f3196146dd0dc04a6e37c6e13:python-validators/spkgbuild
+f:cf391253a21767969cb8ab4e91ea8f60:python-validators/spkgbuild
+f:f0d216e2d17d1634ab4abcc0281e2539:python-validators/override
 f:97dfd6b16038bf0ec8a28c335ebab149:python-json-logger/CHANGELOG
 f:8bbdd249018abfd40ec174171b06023d:python-json-logger/spkgbuild
 f:1e5b55663eb499971f28f5ab4814c40d:python-func-timeout/CHANGELOG
@@ -4241,7 +4246,8 @@ f:3d10da950ac0ec924ff7818f671c2b89:python-func-timeout/spkgbuild
 f:6aa494a0a5329e78f720e3292c2b99e9:python-virtualenv/CHANGELOG
 f:71134f48bcdead1e425055d1fefe406d:python-virtualenv/spkgbuild
 f:0de26b26e361252934eaf9e645add621:python-u-msgpack/CHANGELOG
-f:337cd2fe7b70d63a924b68edd58ce598:python-u-msgpack/spkgbuild
+f:22b4938f7d306d53a2a6a1d01f5f40bc:python-u-msgpack/spkgbuild
+f:eb86ac889f9e7ad292d89843ca8a2f54:python-u-msgpack/override
 f:17e5765d90aeb213d0dfe71be93b0c50:python-moto/CHANGELOG
 f:644aff65327540f1bfa3a51c83be2635:python-moto/spkgbuild
 f:76ec4052eaa14be0d7a684fe5b94d494:python-levenshtein/CHANGELOG
@@ -4517,7 +4523,8 @@ f:390ccd69c14c71cd7a08b8bb59b3cd55:python-dephell-argparse/override
 f:16265cd1f7b4bb52c698ba26d9c6ce37:python-pychm/CHANGELOG
 f:90346afa7479f684d53f013a4be24003:python-pychm/spkgbuild
 f:3ac95ce88ccc59d4c95f7574cb835967:python-zopfli/CHANGELOG
-f:4d2492e09bffacf586e837ac71d1f375:python-zopfli/spkgbuild
+f:4f1c51d6adf1178737bcea866fcf9d71:python-zopfli/spkgbuild
+f:bc766ed4cdfb3086917f3cc0bf9dcc4a:python-zopfli/override
 f:3aec96bd102247c576b293653aaee2c5:python-tensorboard_plugin_wit/CHANGELOG
 f:85214d0b58a75045f5c1440952db2f11:python-tensorboard_plugin_wit/spkgbuild
 f:0dd242e7c4fe80248a692a3140c32375:python-tensorboard_plugin_wit/override

@@ -2,10 +2,10 @@
 # depends	: gtk3 lightdm exo glib intltool
 
 name=lightdm-gtk-greeter
-version=2.0.8
+version=2.0.9
 release=1
 backup="etc/lightdm/lightdm-gtk-greeter.conf"
-source="https://launchpad.net/$name/${version%.*}/$version/+download/$name-$version.tar.gz"
+source="https://github.com/Xubuntu/$name/releases/download/$name-$version/$name-$version.tar.gz"
 
 build() {
 	cd $name-$version

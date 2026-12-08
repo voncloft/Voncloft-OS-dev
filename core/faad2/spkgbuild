@@ -1,15 +1,24 @@
 # description	: Decoder for a lossy sound compression scheme specified in MPEG-2 Part 7 and MPEG-4 Part 3 standards
+# depends : autoconf automake libtool cmake
 
 name=faad2
-version=2.10.1
+version=2.11.4
 release=1
-source="https://downloads.sourceforge.net/faac/$name-$version.tar.gz"
+source="$name-$version.tar.gz::https://github.com/knik0/$name/archive/refs/tags/$version.tar.gz"
 
 build() {
 	cd $name-$version
 
-	./configure --prefix=/usr --disable-static
-	make
-	make DESTDIR=$PKG install
+	if [ -f CMakeLists.txt ]; then
+		cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr \
+			-DCMAKE_INSTALL_LIBDIR=lib64 -DBUILD_SHARED_LIBS=ON
+		cmake --build build
+		DESTDIR="$PKG" cmake --install build
+	else
+		[ -f configure ] || sh bootstrap
+		./configure --prefix=/usr --disable-static
+		make
+		make DESTDIR=$PKG install
+	fi
 }
 

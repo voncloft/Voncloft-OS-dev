@@ -29,7 +29,8 @@ f:364c0301934db61d92d3e7df858935f0:x11vnc/CHANGELOG
 f:2ca50a7e71ce2f39e1ea8c2ec733070c:x11vnc/spkgbuild
 f:61c2fc2c226251bc827e7e9a7ecda095:.httpup-urlinfo
 f:edd8e93b6389f369099c8dabc5a94e3c:kwin-effects-cube/CHANGELOG
-f:9b50fc882db7624a6cb7a234a5229212:kwin-effects-cube/spkgbuild
+f:e3bb477aa2156679d8ee3c02b4902863:kwin-effects-cube/spkgbuild
+f:00f01e9daf234e34f8640db3e6866efa:kwin-effects-cube/override
 f:7e0165b9b08a176870f431b382041347:jellyfin-web-bin/CHANGELOG
 f:19dbc290385b31a37ca8b4d96c73e3a1:jellyfin-web-bin/spkgbuild
 f:f759a8cc52a83983e97647765bd70274:jellyfin-web-bin/override
@@ -54,7 +55,8 @@ f:7ff084677614b02915fa8e05e8817cfe:cups-old/run
 f:fe92fe73e29dd55d3f4d0bf55264be65:cups-old/spkgbuild
 f:485892b0c31bacd1d8f96e8d2d470a86:cups-old/pre-install.sh
 f:4b98bb5298da1372b544fa95e592d6c9:ansible-core/CHANGELOG
-f:ae78160717d349a1e83290d2d20e69e6:ansible-core/spkgbuild
+f:fd8692a4e6a78d6ace4ad7ce636832cb:ansible-core/spkgbuild
+f:53c5119ec070febac1de25277335f136:ansible-core/override
 f:0b1cca0c63bb5f782c0cb096867457f9:ansible/CHANGELOG
 f:53f26bbe2ad1b29c52db03e18627248c:ansible/spkgbuild
 f:1d49537e83959b4d7120bb94589e2a37:.httpup-repo.current

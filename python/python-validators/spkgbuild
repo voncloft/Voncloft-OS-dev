@@ -1,8 +1,8 @@
 # description : Python Data Validation for Humans
-# depends : python-decorator python-six
+# depends : python python-setuptools python-wheel
 
 name=python-validators
-version=6.8.1
+version=0.36.0
 release=3
 
 _name=${name#python-}
@@ -11,6 +11,6 @@ options="!checksum"
 
 build() {
    cd *
-   python setup.py build
-   python setup.py install --optimize=1 --root=$PKG
+   python3 -m pip wheel --no-deps --no-build-isolation --no-cache-dir --wheel-dir dist .
+   python3 -m pip install --no-deps --no-index --ignore-installed --root="$PKG" --prefix=/usr dist/*.whl
  }

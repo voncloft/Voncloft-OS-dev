@@ -2,7 +2,7 @@
 # depends : perl-html-tree perl-html-tableextract perl-crypt-ssleay
 
 name=perl-finance-quote
-version=1.5400
+version=1.72
 release=3
 
 _name=Finance-Quote

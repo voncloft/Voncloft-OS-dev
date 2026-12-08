@@ -372,16 +372,16 @@ f:ca79046b1cc56d4dd53fde32a3b73366:libisofs/CHANGELOG
 f:460cdb8cafbf98df88fe476cd20e7611:libisofs/spkgbuild
 f:3936625aeca3420f84c6ee65cca313ad:libindicator/spkgbuild
 f:65f032350521a3ed1ae305f179fa09e3:libxkbcommon/.pkgfiles
-f:6b98d780711320238d24425f5af0cea7:libxkbcommon/CHANGELOG
-f:ca649a886f63c67df20d4a5215b302c4:libxkbcommon/spkgbuild
-f:a0e6efc1a5c71be28a585d7b77fa82f2:libxkbcommon/override
+f:32ef649cba1fa1000a1d63909c06875e:libxkbcommon/CHANGELOG
+f:3db8b275870e7df9589b9da5c6620527:libxkbcommon/spkgbuild
+f:9fc40c0e212211b204db461403f37e42:libxkbcommon/override
 f:b4a7dd4ca51e36ca8a1c6dca9be5b7aa:libx11/CHANGELOG
 f:ea89cd732696793293dcb327187e6ed5:libx11/spkgbuild
 f:da5757663d3e7a92cb5fa953bc71b809:libx11/override
 f:b85754471ef9b23c59c65eb752b05268:tesseract/.pkgfiles
 f:31cccbb9805e4e09796e4c5be8482036:tesseract/CHANGELOG
 f:ef38b9608ddfa112d273c44d124316ea:tesseract/spkgbuild
-f:7504d4116624f57cf07351931f17874f:tesseract/override
+f:4ab928c09d4990dc30b5fe79813c61da:tesseract/override
 f:91fcf99fbe327b32a871b947b2135d2d:libpgm/CHANGELOG
 f:b9e34d9ac441b86f4b52d74dff6e3e3a:libpgm/spkgbuild
 f:168869c230e1f7e51ee563c0e305cc7c:libpgm/override
@@ -499,7 +499,7 @@ f:81a6c6c2cfa799b0fbb2d933d3bbdc8f:libspectre/CHANGELOG
 f:18eecc4cc02f7a3726ad96ca97d967dc:libspectre/spkgbuild
 f:3bf3eab7102bddd9ad5f452afe875553:simdutf/CHANGELOG
 f:ad878e8f1541a211bdfc790f9941b42a:simdutf/spkgbuild
-f:108cb593931ee01349654b1e802f64f9:simdutf/override
+f:ab5490fc41ec6d5a0fc62e9c2197e29a:simdutf/override
 f:546b98da6946f7c38ea2107f381a7c16:libspnav/spkgbuild
 f:927af33215eff1be7ee372da43e3342f:libspnav/override
 f:3554ee64ddf915d6d9ec4f3cc607216b:libxscrnsaver/CHANGELOG
@@ -531,7 +531,7 @@ f:9985d9a202e634eb27a0d5685939e558:libxcomposite/override
 f:aae899517bd1d50e4c9e282fa8a68658:libvpx/.pkgfiles
 f:3ef29e8c351cbde36d95044d8293adc7:libvpx/CHANGELOG
 f:409bf28ce3f633250e20571e35790398:libvpx/spkgbuild
-f:4e91b3323a31c24e873edbea7d9b00df:libvpx/override
+f:a62b8a238662fd05bcb5f59f5e68ca1a:libvpx/override
 f:f73bc2555810b4587344ad7fb325fef7:libev/spkgbuild
 f:7b885ed4044274869094621585b75786:libical/.pkgfiles
 f:ceae7ead5b7f815260d74dffa6c7b328:libical/CHANGELOG
@@ -578,7 +578,8 @@ f:120ef06c68dcda6c016e42f2a38323ec:glib/spkgbuild
 f:386f5c3e1bd2afff268c61a34fa65ef8:glib/override
 f:a221652c98575179869f27ae19231dfa:libcanberra/.pkgfiles
 f:caca0514904fac7d3d5ceacf4884a8a3:libcanberra/CHANGELOG
-f:d5c222f4c47ff54d23d53a1f28def4e5:libcanberra/spkgbuild
+f:7456078fb359cea04a3fc28fca534406:libcanberra/spkgbuild
+f:398af7443e93edfad8483a9e96b96080:libcanberra/override
 f:d81141e1a7317737ca6eb424f17980e0:opencv/cuda-probe.cu
 f:130284edb6bc17fddf7fb9625682cc80:opencv/CHANGELOG
 f:42396530be02f0be2ddc094288b186ac:opencv/freetype-harfbuzz-namespace.patch
@@ -597,7 +598,7 @@ f:33ef4e07b90301e42e2b38acdaa44a68:libusb/.pkgfiles
 f:f0fb51a74f33c100012792481ac54fc0:libusb/readme
 f:45fe7fbb099f37df08c674d3ea24147a:libusb/CHANGELOG
 f:c66e2845246a5c9923a5da849630e35b:libusb/spkgbuild
-f:5bebb91867c4189eb7be2202c71c9401:libusb/override
+f:c728b46ea34862f19dd406841d7f0d10:libusb/override
 f:ebf4fbc3e667e697c3fe6965ff210793:libcap/.pkgfiles
 f:70df413d001933fda5d6acc740720b95:libcap/CHANGELOG
 f:17707d226c234fd5bebe7f6a6f4e0b0e:libcap/spkgbuild
@@ -646,6 +647,7 @@ f:b94a891f188b2c48e780f466df488074:libjxl/CHANGELOG
 f:997e6b509bb0a85e47afe0a41bafc73c:libjxl/spkgbuild
 f:dc6880c0b1a8cc2917717e29c9c46151:libjxl/override
 f:079f9c832f587f45f9504e4d3c41a4d3:libftdi/spkgbuild
+f:b3f2ad853b201ea3ea3784cd7f63d816:libftdi/override
 f:50cacb42f957cd6318f3c271563bf258:libxpm/CHANGELOG
 f:1fe5a9cb3e10dd8dfac7ca7fd0314190:libxpm/spkgbuild
 f:e7c3fe2585c4cd55ec90836f96f3d9a6:libxpm/override
@@ -661,8 +663,8 @@ f:84bceebd3a57187c8c9d806363ca3cf7:libraw/CHANGELOG
 f:9b3febe3433cdbee5ca6cb327d0070dc:libraw/spkgbuild
 f:e71decfa6d11751e470a5f8ef2daf6d0:libraw/override
 f:72bcc501dc74ba00362b97723ff2e78b:libunibreak/CHANGELOG
-f:a339a7b619eabe5483f8c90572aedcc3:libunibreak/spkgbuild
-f:dffc59afc3efe5fa92b551ed73b792a7:libunibreak/override
+f:96ba7c8ed71d5bb00b24b79cc541c823:libunibreak/spkgbuild
+f:237590160cf8d4841434244e82d090cc:libunibreak/override
 f:09ccc0ed63d89ed5991f34efddac9328:libtheora/.pkgfiles
 f:50dd75ef6e2075bb47c1ff9985f28412:libtheora/CHANGELOG
 f:b7d9cd47d195c4ed85a52d1137d84e03:libtheora/spkgbuild
@@ -672,6 +674,7 @@ f:5a8ecc46a0ecfe335d2ad63fc3ab7764:icu/spkgbuild
 f:936c4587662e4dd62068f1cddc257cce:icu/override
 f:122a47de46adae971ade61076184e69c:libatasmart/.pkgfiles
 f:bc61156b5ee14a4837d07584911eb457:libatasmart/spkgbuild
+f:2b5f86ecb7e21a459e297b81ff31015a:libatasmart/override
 f:c0b041b0132fa980a98d756e75575a2c:libxdamage/CHANGELOG
 f:236e4595210f27023129eb7216170aa9:libxdamage/spkgbuild
 f:de81792597596d22befe0f230d289165:libxdamage/override
@@ -730,6 +733,7 @@ f:acfa74aa64a4539c09fe7eeb558c3770:libqtxdg/spkgbuild
 f:3a3453d57f37e2d47c188e8c177799ce:libmnl/.pkgfiles
 f:b0ab235df86a56c10e7c700faf092467:libmnl/CHANGELOG
 f:dd7788795837d5357b40e240113e5eb4:libmnl/spkgbuild
+f:63d854703e87415d4e9d147c9fecc40d:libmnl/override
 f:431f7a5576e500fd73027d28df600108:xxhash/.pkgfiles
 f:910b5d91ea857f18c38cf6782909b5e7:xxhash/spkgbuild
 f:391e414495358e069607738acb1f916e:libisoburn/.pkgfiles
@@ -808,7 +812,7 @@ f:6e84987008e2872e81ebe4681eec4800:libxslt/override
 f:72ba03c9156218f5f93d52f6a84cafde:libxcrypt/.pkgfiles
 f:0b18fb669f47d1d343957f6389b31a6c:libxcrypt/CHANGELOG
 f:7072309543ce6a143cb1b2efb1ffaf9e:libxcrypt/spkgbuild
-f:945316a47b109f0b00403f91cc80a67c:libxcrypt/override
+f:a9083e2cbfc1c71e6b60f08c1e093be9:libxcrypt/override
 f:7b800ce13f32cad53f4ab00ca895acd0:libevdev/.pkgfiles
 f:a7cccf7f4fafba1e0b0c4f127b2823ea:libevdev/readme
 f:26ab063b6c42b65938b0604c00d0a4a1:libevdev/CHANGELOG
@@ -833,7 +837,7 @@ f:36090880af4ea0a101200e1e1e26cbe6:liba52/override
 f:e7d874f1fcb850dd9056225848dc1907:libnova/spkgbuild
 f:5ec619c3f11c3b477568ea5ba0fbc541:libuninameslist/CHANGELOG
 f:e2e32e5634e95eb48710ac400a5be470:libuninameslist/spkgbuild
-f:a390929b746dd36fdbb46bf4468ca884:libuninameslist/override
+f:637605565f7d1e5e594e88128a2bd50c:libuninameslist/override
 f:8ff548794589737544e25fac9e51c0a9:libice/spkgbuild
 f:a003b2e98ca5583538dfabee4c1dade3:libice/override
 f:c2c64723db48684886ba04cfbd1f6765:fftw/CHANGELOG
@@ -864,7 +868,7 @@ f:64e7cb299621271393dc53af9d13a21a:tpm2-tss/.pkgfiles
 f:8349bb7e44b671695ee43ac24becb23e:tpm2-tss/CHANGELOG
 f:10486f8a16f3ba55548d900685dff012:tpm2-tss/post-install.sh
 f:d4566310a4158346d18ad47ce1cf3fa7:tpm2-tss/spkgbuild
-f:be502060d4e64284e90218be9487d68b:tpm2-tss/override
+f:40005f3bda76659945a3ed2b8897e823:tpm2-tss/override
 f:2884994e6e4d13108f639a791a36e350:libidn/.pkgfiles
 f:b35c91375840c6c805086d6995736c7e:libidn/CHANGELOG
 f:6f31df29d609b31832dfcdd155814df2:libidn/spkgbuild
@@ -874,6 +878,7 @@ f:55c78121308f892eb945792b61d9c9fc:libassuan/spkgbuild
 f:3c138d697f6a965f8b16bb2682ce7238:sbc/.pkgfiles
 f:0d1538844a34f8ad915cbfdb3d4e1f57:sbc/CHANGELOG
 f:a3be8995dc3909f89a5980a6004a2de1:sbc/spkgbuild
+f:13b97b8711f917df93addb720d6edb30:sbc/override
 f:1b569466d56928eb759fac1b4599dcb8:libreplaygain/spkgbuild
 f:2946f14ec01c95e20986014f9b9254ff:libreplaygain/override
 f:467392283cf37cd16096c2a14f943182:libtool/CHANGELOG
@@ -912,7 +917,7 @@ f:3dfc6578a9d5c7d4e12336401ae0867e:libnsl/spkgbuild
 f:e9a9b860e1410986d18f94c3bdef99ef:openexr/.pkgfiles
 f:5b614590f062834c0b12a6bf1ac51247:openexr/CHANGELOG
 f:cba47345f13a88c42e316c5e1a4b9601:openexr/spkgbuild
-f:856de5e5c68e73813398468b65f9cfc6:openexr/override
+f:2fd58c92f04f6816470a2433e971c3ae:openexr/override
 f:ac064aa02db6d8c0b41230dca7fa53f7:aqbanking/CHANGELOG
 f:f5a0cdecb643149ebe78cacdd9a60b6a:aqbanking/spkgbuild
 f:602aeb432d81470f49d753bdabb99fe8:aqbanking/override
@@ -1017,7 +1022,7 @@ f:a5e878b8eadbfe9be4350cffa917f858:gcem/spkgbuild
 f:20e65cc9a8f2b5c7260b77d2a2d45a08:ostree/.pkgfiles
 f:6bb54ad29203613adf4579d12b98d693:ostree/CHANGELOG
 f:e62776c90b2fb0008bc67ecb207998af:ostree/spkgbuild
-f:6d0fc50e6cc7011f44d035c8f1199ac1:ostree/override
+f:711c9976593a2bf2ad19fa261821898c:ostree/override
 f:931611e0a05874fb05a248ba8673b047:libtorrent/CHANGELOG
 f:e4ea060a5287b6dc181f43ab2f69d503:libtorrent/fix-build-with-boost-1.72.0.patch
 f:0c508d18a72790337a9c6e6523b48d14:libtorrent/spkgbuild
@@ -1036,7 +1041,7 @@ f:c35ef84ed6d7d30a72906ab6780f7962:libtommath/spkgbuild
 f:a1afdf6311f4ac9a015c7e19a4718423:nng/.pkgfiles
 f:69d3c0cb4f5aba868154ca85d1579e37:nng/CHANGELOG
 f:9f00b1ded0f73e3bcdc552214fe77069:nng/spkgbuild
-f:ea8537aa61eef3ae7d6cae3035a49a32:nng/override
+f:5b3aea7eb69a6555251b0e714f7b383c:nng/override
 f:e58c034da322ff1e9bca9ede536d6803:libinput/.pkgfiles
 f:99a4217bce7d873395de2846207ab55d:libinput/CHANGELOG
 f:5a898c0c3afbb0dfce1cb8ed806a7c90:libinput/spkgbuild
@@ -1052,12 +1057,12 @@ f:48e0bfdde7d819a1775ddba25d54ecb6:npth/spkgbuild
 f:46a6338b6eeef51de9977a30dfdab30d:libwacom/.pkgfiles
 f:38801b4ab7343fdc6c8390060c3d7bcb:libwacom/CHANGELOG
 f:5acf40803294779674e380171deef06f:libwacom/spkgbuild
-f:fc1fb69cbe2b6dc0477db8438e443a24:libwacom/override
+f:497c02120d9bd6421258ba463200a959:libwacom/override
 f:c3ae70689ce9ba5fefb6055d52fe94fb:libdmx/CHANGELOG
 f:1633f74b099456317ce86cf2fa936fb8:libdmx/spkgbuild
 f:b5fa484f9acc9de4607434d2e24fa6f9:libva/CHANGELOG
 f:067d6d7b2a17cd1852cbb8227f62939a:libva/spkgbuild
-f:ba38b21b8c6c67f54782b1619f7eabcd:libva/override
+f:e68cfc01ab2bf16331d1e2b98cf5500a:libva/override
 f:db03b2ebd0922e07729fe469d87fd4e3:libqmi/.pkgfiles
 f:a1f7108c7196742f3086f6ce7857d26c:libqmi/CHANGELOG
 f:308f855826ee76d0acbc1258ce4b51b1:libqmi/spkgbuild
@@ -1066,6 +1071,7 @@ f:0e7b266dd8e46e7c5968111bbba9d241:libphonenumber/CHANGELOG
 f:24d1068bf429b845bbc7bf22401c1f9c:libphonenumber/spkgbuild
 f:3e01f08dfc3a235949690d53fb837a0f:libftdi-compat/.pkgfiles
 f:0a005deb5d7707d70f7d87dab1f45096:libftdi-compat/spkgbuild
+f:3f9af71d5c186d58a5707adacd98517d:libftdi-compat/override
 f:0600b63769b5ee80602f06a8fed45a9a:libbsd/spkgbuild
 f:0621033fcbfa87dc84684a9eb89e6c78:libbsd/override
 f:37701e97555e368e4db9799f14f07013:libdisplay-info/.pkgfiles
@@ -1183,6 +1189,7 @@ f:77f8b2fc90e0d345d29b9ace29f2e686:libdbusmenu/spkgbuild
 f:b58b78da790204a012a0e4e6da79bffe:glibmm/CHANGELOG
 f:e8c1d60ed2f65aa700841ea2d505af91:glibmm/spkgbuild
 f:a33b004442d5b76d0a4cd05ef844e86c:wcslib/spkgbuild
+f:974d952a666db34d6659c7383b43d343:wcslib/override
 f:2867a9538b0fe10bcbb77a87acc8a597:libclc/CHANGELOG
 f:15692414bfd90867a8b71a75fa2db540:libclc/spkgbuild
 f:2d8e81a615d624176ed3dd3cfafd2159:libclc/override
@@ -1244,7 +1251,7 @@ f:0d2e48e32a453e090eb37e1b2f3fddf1:sqlcipher/spkgbuild
 f:e3a06aabfce88b33e1105500a508d960:wxwidgets/.pkgfiles
 f:6038419020914bff81a5e3fc5ae322d6:wxwidgets/CHANGELOG
 f:cab0b75ce49147219b0a4c5a1b8b8529:wxwidgets/spkgbuild
-f:77a34c94bc7b60237b52e00122ed2940:wxwidgets/override
+f:2d44e77e1ec0b9977f56af250be9cd2c:wxwidgets/override
 f:2fb61ce301118091a5a299a740f24cc1:cairo/CHANGELOG
 f:9d56301502d4f35d98c6f011a7b9db20:cairo/spkgbuild
 f:2bb65c4686ad142292d28af65dc763b9:libaom/.pkgfiles
@@ -1267,7 +1274,7 @@ f:2ad0b59997a7e777f021e9c34b9ed7ef:libfs/override
 f:01fba4f5dcd8108dad26cea80e4bfd07:spdlog/.pkgfiles
 f:0d29d083ad303bae230c1ce4629ca810:spdlog/CHANGELOG
 f:578be4fc9c5d14e9173eb6d8c240bd57:spdlog/spkgbuild
-f:359e65ba3c167e4fa2efb23e7f2fb7d5:spdlog/override
+f:cd42b196cf6ee6eefd36914e9dee00c8:spdlog/override
 f:f29f9185bc0357d9543b03209a43c3e1:cfitsio/spkgbuild
 f:2c471ee26836f90e083f20ce59b7d2e8:atkmm/CHANGELOG
 f:9c462c9b371f09f35fcbdcc9135b4f95:atkmm/spkgbuild
