@@ -2,7 +2,7 @@
 # depends     : bzip2 expat gdbm libffi ncurses openssl readline sqlite xz zlib pkgconf
 
 name=python
-version=3.15.2
+version=3.15.3
 release=2
 backup="etc/pip.conf"
 _name=Python

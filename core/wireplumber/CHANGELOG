@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Changed from version 0.5.18 to version 0.5.19
+
+----------------------------------------------------------------
+
+Date: Tue Dec  8 11:07:03 PM EST 2026
+
+Version=0.5.20
+Release=1
+
+Synopsis:
+Changed from version 0.5.19 to version 0.5.20

@@ -2,7 +2,7 @@
 # depends     : expat libx11 libsm libice meson ninja pkgconf
 
 name=dbus
-version=1.16.4
+version=1.16.6
 release=3
 source="https://dbus.freedesktop.org/releases/$name/$name-$version.tar.xz"
 

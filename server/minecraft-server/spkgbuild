@@ -2,7 +2,7 @@
 # depends : java-headless python
 
 name=minecraft-server
-version=26.3
+version=26.4
 release=2
 
 source="${name}-${version}-manifest.json::https://piston-meta.mojang.com/mc/game/version_manifest_v2.json

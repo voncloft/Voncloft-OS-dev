@@ -2,7 +2,7 @@
 # depends	: gnutls libusb linux-pam dbus colord xdg-utils
 
 name=cups
-version=2.4.20
+version=2.4.21
 release=2
 source="https://github.com/OpenPrinting/${name}/releases/download/v$version/${name}-$version-source.tar.gz
 	cupsd.conf"

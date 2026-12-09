@@ -2,7 +2,7 @@
 # depends : python-dateutil python-jmespath python-docutils python-urllib3
 
 name=python-botocore
-version=1.44.20
+version=1.44.21
 release=1
 
 _name=${name#python-}

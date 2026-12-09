@@ -107,3 +107,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 2.4.12 to version 2.4.20
+
+----------------------------------------------------------------
+
+Date: Tue Dec  8 11:07:03 PM EST 2026
+
+Version=2.4.21
+Release=2
+
+Synopsis:
+Changed from version 2.4.20 to version 2.4.21

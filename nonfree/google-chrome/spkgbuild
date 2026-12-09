@@ -2,7 +2,7 @@
 # depends	: alsa-lib gconf gtk3 libxtst nss cups libarchive
 
 name=google-chrome
-version=158.0.8127.107
+version=159.0.8154.58
 release=1
 options="!strip !checksum"
 _channel=stable

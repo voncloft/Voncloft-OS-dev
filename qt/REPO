@@ -56,8 +56,8 @@ f:8755f2a406e302969bc19568cef0865c:signon-ui/.pkgfiles
 f:2a07f27ef80215bbd270a7d8da71a898:signon-ui/CHANGELOG
 f:c694e5e44ad71b3d3aaba25bfd0715d3:signon-ui/spkgbuild
 f:73bd644476a2299e2567c325479f9e18:signon-ui/override
-f:fade4b13fb269b2e7f401ff621d05309:transmission-qt/CHANGELOG
-f:6c1dfb2312dbc680dea6fc3b9ca342d7:transmission-qt/spkgbuild
+f:165b29c8718f99e565b8a601b025595f:transmission-qt/CHANGELOG
+f:f17832e00378cd7b53a3c5ff05c490c0:transmission-qt/spkgbuild
 f:e332ca2a618a00eb159e1dfb38bc271e:transmission-qt/override
 f:d7ab1c9c4c7a1ab0284b2dab3ac81cac:signond/.pkgfiles
 f:4f27b8d1b2ca30382fc15e17f37f8ffb:signond/signond-qt6.patch

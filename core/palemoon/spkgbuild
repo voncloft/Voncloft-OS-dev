@@ -2,7 +2,7 @@
 # depends	: git python autoconf2.13 gtk2 yasm gconf alsa-lib dbus-glib
 
 name=palemoon
-version=35.0.3
+version=35.1.0
 release=2
 _name=Pale-Moon
 source="mozconfig"
