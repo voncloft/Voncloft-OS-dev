@@ -651,8 +651,8 @@ f:5b30bbc6eba9fa833a00f5b02c0bb2cd:perl-gtk2-ex-formfactory/override
 f:6fd4ada3704950a5fc3aaeb65602f4d0:perl-number-bytes-human/CHANGELOG
 f:9f071be8e4450752070613ee4f7be021:perl-number-bytes-human/spkgbuild
 f:8e2ecf0d915127174203b4536720e6eb:perl-number-bytes-human/override
-f:467b75b1f19e1642effd37326914c32e:perl-gd/CHANGELOG
-f:7dac2c8a413805922e8a0de4e30344cc:perl-gd/spkgbuild
+f:5ed815568ecea33cbcc1d78d807b7a23:perl-gd/CHANGELOG
+f:d36e7c8134e52b1da6b57f56840f43fd:perl-gd/spkgbuild
 f:888f4e39235e6e8fbaeec86dece03558:perl-gd/override
 f:e52e117cc572b6e2c780b5faec26e018:perl-data-munge/CHANGELOG
 f:a1eb7d1f163a687c7f5e881e7ee54fcc:perl-data-munge/spkgbuild
@@ -2131,8 +2131,8 @@ f:af630e5629e7ccd01eaca374bc19d52a:perl-html-scrubber/override
 f:a07008291726b8400f78b0d052a76dc6:perl-cwd-guard/CHANGELOG
 f:7f6acd890f65cdb53404318e40dada2d:perl-cwd-guard/spkgbuild
 f:266bfcde162f5fe15e7fb70b1aa8de7e:perl-cwd-guard/override
-f:b463a60566cbc28ea736fe4bf8b8f851:perl-json/CHANGELOG
-f:38a04bdd3476423975ac1e2c742be77b:perl-json/spkgbuild
+f:4cc88f126c6d3fc8c7e833398474ef7e:perl-json/CHANGELOG
+f:0b7a881c01e004c424422357bc763bf5:perl-json/spkgbuild
 f:23c98d192a34c2dfe2ec71795c4e8e5b:perl-json/override
 f:41e48fa0b6d58affa671fda5144082e3:perl-yaml-tiny/CHANGELOG
 f:f3b137e344224fd7ef4419c87661824f:perl-yaml-tiny/spkgbuild
@@ -2140,8 +2140,8 @@ f:4a2f575c466df0921f6b1157c41b85e3:perl-yaml-tiny/override
 f:b2014f6e890e1e256f864abda5e31190:perl-test-utf8/CHANGELOG
 f:72fc70f3d03373f174123de97db8727f:perl-test-utf8/spkgbuild
 f:06dea2e9741067b7a3e85d5ac019ae02:perl-test-utf8/override
-f:7b4ebe86b8c645aaf77f916a0465d52c:perl-sys-virt/CHANGELOG
-f:96979589d6c59626c267ec74c0c460a3:perl-sys-virt/spkgbuild
+f:dfa9cc657538dffca43cf93c00b8f8be:perl-sys-virt/CHANGELOG
+f:3bbc9aa75cc161d6adbe9b43147f68b9:perl-sys-virt/spkgbuild
 f:e37b64e2637619dff66c8fea2a17cd3d:perl-sys-virt/override
 f:b4b4aeb49993b72a517262001ec90a0f:perl-perl-minimumversion/CHANGELOG
 f:baff5b0927a6690b15a07c55bfe93311:perl-perl-minimumversion/spkgbuild
@@ -2229,8 +2229,8 @@ f:9eae2035176b666596fced8d5e2b8e00:perl-net-openssh/override
 f:d31ab78ffda851c71e74a364eb54a11e:perl-net-jabber/CHANGELOG
 f:1943d3af3d9e35dde055165538173c84:perl-net-jabber/spkgbuild
 f:f264bb45c93200c06bd782b837d6d914:perl-net-jabber/override
-f:a7d98d4117d6de7e3a163d791d9902d3:perl-b-keywords/CHANGELOG
-f:a115200e89292984ccd13335d6aac15b:perl-b-keywords/spkgbuild
+f:0caeaab09c2d17f6132af40083cee3a3:perl-b-keywords/CHANGELOG
+f:14757e23400082f406b27404145b9b1f:perl-b-keywords/spkgbuild
 f:07d91c2b02c2502fed026ce465099832:perl-b-keywords/override
 f:e6705e717819bed2abb74ab52d858e42:perl-io-captureoutput/CHANGELOG
 f:90727a8e5d0c0c332e78d0fc2720faa5:perl-io-captureoutput/spkgbuild

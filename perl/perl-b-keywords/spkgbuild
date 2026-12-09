@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-b-keywords
-version=1.29
+version=1.30
 release=2
 
 _name=B-Keywords

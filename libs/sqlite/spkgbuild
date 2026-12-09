@@ -2,7 +2,7 @@
 # depends	: zlib readline ncurses tcl
 
 name=sqlite
-version=3540100
+version=3550000
 release=1
 _upstream_version="$((version / 1000000)).$((version / 10000 % 100)).$((version / 100 % 100))"
 source="${name}-${version}.tar.gz::https://sqlite.org/src/tarball/${name}-${version}.tar.gz?r=version-${_upstream_version}"

@@ -45,8 +45,8 @@ f:4858953eb0df11d857456408e015bb2a:blacklist-youtubeads/CHANGELOG
 f:47e741bec7fa4412bbb73a39cf9af748:blacklist-youtubeads/post-install.sh
 f:9be90346f8ed6888ca5458fd785768aa:blacklist-youtubeads/spkgbuild
 f:0fb720bfd93b1500ff8f819b4699c383:blacklist-youtubeads/override
-f:1cae51e1108910489cafb279307c3fd6:homeassistant/CHANGELOG
-f:aa99fbfdaa1abd33888e93c5e196c9fc:homeassistant/spkgbuild
+f:514c8cbd09237a1ab576d6832d20f63d:homeassistant/CHANGELOG
+f:b7412459e14d4be1490b8b0984ba69c2:homeassistant/spkgbuild
 f:901281fc384dea63a384ef8af2777efc:samba/.pkgfiles
 f:98abcdacd06a8e4210d34c58b93464d4:samba/samba
 f:c65f2e42ce19954986906299c2b8851f:samba/post-upgrade.sh

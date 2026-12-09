@@ -2,7 +2,7 @@
 # depends     : libgpg-error
 
 name=libgcrypt
-version=1.12.4
+version=1.12.5
 release=3
 source="https://gnupg.org/ftp/gcrypt/${name}/${name}-$version.tar.bz2"
 options="!checksum"

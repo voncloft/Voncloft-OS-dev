@@ -49,9 +49,9 @@ f:bea51ee7d8aec45d56a25ad8aa62a9e0:nftables/nftables.conf
 f:1cf242ca6de0b861fcc3fcdbcb330748:nftables/override
 f:f2ac6dbec1b92404bdf2249736f686a7:hostapd/hostapd
 f:d4a47a01969d64563c5773e4a68a6121:hostapd/post-upgrade.sh
-f:cd086f4659810f3c161455ee61cf29d1:hostapd/CHANGELOG
+f:b110ad42206c9e7b39cd3b5a46444ad1:hostapd/CHANGELOG
 f:489b8e09d60ddcefa2a9b0fc530ffc9b:hostapd/post-install.sh
-f:757cd9150edd3c8095e5273a80d3d2cb:hostapd/spkgbuild
+f:34e041a07e0768a20b6086e086ea326d:hostapd/spkgbuild
 f:d7b09dd0c095f65256dbf44af7e68169:hostapd/hostapd.conf
 f:d5408bc6f515d2cf2ba4bf541216f1e9:wireless_tools/spkgbuild
 f:a0fc27f86c924b0cb5a9978a879c8a55:wireless_tools/override
@@ -126,7 +126,7 @@ f:9f0dc9ae6e2a51775b12a204e7066740:libnftnl/spkgbuild
 f:64d22c68fd52aaea378dde9d844872a2:wpa_supplicant/conf
 f:0cdf14159e784730f33488e2e80fe565:wpa_supplicant/readme
 f:dace26d9323391e9bc9f647964536f4a:wpa_supplicant/wpa_supplicant.conf
-f:1bbe5866e74cb4cafe6e5e90105a601a:wpa_supplicant/CHANGELOG
+f:22845e4435e71f4cb0fb4117c69e9a30:wpa_supplicant/CHANGELOG
 f:6d4f130ffb0b4840eb6b8d890e2be7c0:wpa_supplicant/run
 f:463f717515ab0f27e22f9a6166063f1e:wpa_supplicant/rc.wpa
-f:a22a6a4bd640e7cd90d796742f569d9e:wpa_supplicant/spkgbuild
+f:de02433a3dc6f4bd871fa9e7ecead799:wpa_supplicant/spkgbuild

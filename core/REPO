@@ -550,8 +550,8 @@ f:50b643d18545869686510f2484927ac1:yaml-cpp/spkgbuild
 f:7ac01c464a20b819f83658dc47184430:vte3/fix-W_EXITCODE.patch
 f:4ddfd8a77bd83c73c2ffc1fe133f540c:vte3/CHANGELOG
 f:0d8184845cc70f9bf2524f7e3f6ab38d:vte3/spkgbuild
-f:6a3bb97b0af15e86bf1a282362ba652b:opera/CHANGELOG
-f:5eaf390fac3eb6f5f26b3f7ca4c333b3:opera/spkgbuild
+f:89cfa45175dda8eb52e57d5f59ae6fa9:opera/CHANGELOG
+f:9639a890887935149e842ee7e55852c0:opera/spkgbuild
 f:7941ba1dbf8fbe35c205ec3ce1c24a67:opera/override
 f:3fdde7725b77b708966b6b9e9ad713bb:midori/spkgbuild
 f:ad898472f7538ffc3ff511c055fee535:jwm/jwm.desktop
@@ -652,8 +652,8 @@ f:adc53b1fb51ccf6839a7a03a68bd301e:android-tools/spkgbuild
 f:cf069bee4ada43bdefe7881906e3b7c4:numix-themes-blue/CHANGELOG
 f:043ad17af98c23125cd5fb24795c45e0:numix-themes-blue/spkgbuild
 f:5dca47edbb3225a3289d1673c79ad2bd:numix-themes-blue/override
-f:b51f2b3ca858304a63c4bd2c64eefdc8:icewm/CHANGELOG
-f:325a6d27dcbb12f1afb94d8fa344a47a:icewm/spkgbuild
+f:8b112c43e01ec3c461b245d217ab38f9:icewm/CHANGELOG
+f:02b9d6ae6a062ad9c9f0d9b3411f985d:icewm/spkgbuild
 f:b2fd790f540766ca539d06509a794cce:spirv-headers/.pkgfiles
 f:c4138b8e11767053457881c8b81312ba:spirv-headers/CHANGELOG
 f:d24c9c71b018fe6e5c2ad1af30d32485:spirv-headers/spkgbuild
@@ -1070,8 +1070,8 @@ f:bc0eb9536e58d3d6fe6343eb194ede82:book-stripper/override
 f:4d72ce72cbf5046b9e1bb25b03e87b35:mps-youtube/CHANGELOG
 f:1b8d925641a18f51d4da0528d393a660:mps-youtube/spkgbuild
 f:d8e25f1c3e018207a9622be23891197e:xapian/.pkgfiles
-f:21b35714e80e42250df62ac9b1e7d6db:xapian/CHANGELOG
-f:670bc6b6ccbc9971e85260bd230a6677:xapian/spkgbuild
+f:5b7bf970d1e182bf5f737d224e2da9b6:xapian/CHANGELOG
+f:ff457c9f70065981d7173d263d55795d:xapian/spkgbuild
 f:7276bb9da01de42514ffe325b938e20a:xapian/override
 f:f895bcaef6f2540121e34c8ff25eb6ec:osx-arc-theme/spkgbuild
 f:18ecd4a2ba5c985d23795920bbc46b9a:osx-arc-theme/override
@@ -1295,8 +1295,8 @@ f:375f8aba31a5949b2d2e60acfed6dcc7:tzdata/.pkgfiles
 f:a8bf1fbaff4c375397de1cecb3504d67:tzdata/CHANGELOG
 f:71bcb4f45fee2a3d15556dae5e0147e2:tzdata/spkgbuild
 f:75c8f7eb491e63a6552e6b8ac70c1fcd:tzdata/override
-f:c7732ac7fca366026e14dcbbb66de113:redis/CHANGELOG
-f:d2ff0670356dce3233e40e4445e3c5b7:redis/spkgbuild
+f:489ac76d420500a03c8af0e037de97f5:redis/CHANGELOG
+f:bb55e8cfea8c5f5a4e955523f3857dc0:redis/spkgbuild
 f:95932dc5885dc32a94da6763113d6a5a:pop-icon-theme/CHANGELOG
 f:361884e219259c6dca78750dde4b030c:pop-icon-theme/spkgbuild
 f:adfaa350e0fefbc9a69e4697578991d9:pop-icon-theme/override
@@ -1423,8 +1423,8 @@ f:1b03ed67ac56b4b07b91c7ce8f16c735:parted/spkgbuild
 f:1b3f458743fd8a2b1cd81091e3a775d8:diffutils/.pkgfiles
 f:13039426f97e90fb6d3d4e1d67403f1f:diffutils/CHANGELOG
 f:890be45aa03bbf49e15299df27d5ae33:diffutils/spkgbuild
-f:78a854b75e1cb26f58af0465dad5cac2:eudev/CHANGELOG
-f:afa7eeeb8684f6a1d32a77d1dd685666:eudev/spkgbuild
+f:be262aeef50bde73b39957c0ade81cd9:eudev/CHANGELOG
+f:69391f2dfa66a6ea7be95128bda0e562:eudev/spkgbuild
 f:5ee374cca16ccef41d79e36029981ba7:eudev/override
 f:b22250d827818d9de8c04cb5a7252b3c:lua/.pkgfiles
 f:2a2a112d425803964c25e840c6a029d4:lua/shared-library.patch
@@ -1892,8 +1892,8 @@ f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild
 f:b59d5df853db897e4147a2a4c45a6d1f:faad2/override
-f:436b2370a726e07ce06036a4cb6dfcf1:hugo/CHANGELOG
-f:43ff4e2220987ee866371a6b13c3e74c:hugo/spkgbuild
+f:e54ff9bb78b671729aa84de46ae266ad:hugo/CHANGELOG
+f:ab688d8fdcc3c903546af0391f90ceac:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG

@@ -519,8 +519,8 @@ f:1bd7c491a647611ec07a32373cccee6a:libxcvt/.pkgfiles
 f:ff7a1ea9847f5a67050767a2422967df:libxcvt/CHANGELOG
 f:79b5a6b22f197c0ad21ebd9d6c18d915:libxcvt/spkgbuild
 f:7ec44224e9d18284bf82d2daa3e5de93:sqlite/.pkgfiles
-f:65ed320f48b6a664c2b3493eaa6c4855:sqlite/CHANGELOG
-f:3de457bad5fd0c90b3fb06bf13cd38bf:sqlite/spkgbuild
+f:0b1685c3714b70c55beb9fef9ac40019:sqlite/CHANGELOG
+f:ceadc0965b9993e57c0f3d9eee995b20:sqlite/spkgbuild
 f:7b39823d7045006108411a58fdb21c6c:sqlite/override
 f:22ef829dc50a2e3c51f191c3eeeb5075:libjpeg-turbo/CHANGELOG
 f:82e244dd12f97c1c0405f70310e55da4:libjpeg-turbo/spkgbuild
@@ -534,8 +534,8 @@ f:409bf28ce3f633250e20571e35790398:libvpx/spkgbuild
 f:a62b8a238662fd05bcb5f59f5e68ca1a:libvpx/override
 f:f73bc2555810b4587344ad7fb325fef7:libev/spkgbuild
 f:7b885ed4044274869094621585b75786:libical/.pkgfiles
-f:ceae7ead5b7f815260d74dffa6c7b328:libical/CHANGELOG
-f:5b5a688449ef4ee774926d083c0691d1:libical/spkgbuild
+f:4a53dc6c7c731df5dba155aba75d97b8:libical/CHANGELOG
+f:460ec02eb45164b3eb7eccad6d11d90b:libical/spkgbuild
 f:b727b0b5529a429bec82e5ac17e5f5f5:libical/override
 f:6a744d3f5e69ddc8ec785892f9935654:libxxf86vm/CHANGELOG
 f:64ce98cd22aa4d3a2ec3c8bd3f420126:libxxf86vm/spkgbuild
@@ -708,8 +708,8 @@ f:6b98075710c16b0d9cf812cbdc90cae4:confuse/spkgbuild
 f:4ff67c317d64f9993b72981342461805:gcab/CHANGELOG
 f:d406ec1dd76bd807cf0f4c96ee6f2c4c:gcab/spkgbuild
 f:36db3a72714ae3e71ab666bced9cd32d:libksba/.pkgfiles
-f:8f6e3b555f6e1ec481623c87995d479f:libksba/CHANGELOG
-f:e8fd81639f26c856af29bae6ba3aee9b:libksba/spkgbuild
+f:82ffb815cca3abc51e52c117daf25083:libksba/CHANGELOG
+f:53cb00a1d402a553264c43622e48d59a:libksba/spkgbuild
 f:ae0e3c50c1518211c407b50a6785fb7e:libxft/spkgbuild
 f:ff10d397bde10657bc334480b055fc21:libxft/override
 f:0cb21be5d29706914176f4a3513815a8:libappindicator/spkgbuild
@@ -825,8 +825,8 @@ f:f8c8cb7af983e5527fbac8387303e028:libsndfile/spkgbuild
 f:e3c037aa2629b035c9446d18b8dae4dd:libsndfile/override
 f:cb6205cabfaaf011f071671a53587ef3:libfontenc/CHANGELOG
 f:abebd135d600139d0728862fcc598e99:libfontenc/spkgbuild
-f:64060993a62c83308eebf511f5351f48:xapp/CHANGELOG
-f:28d1e0991bcb2424004cd2b21edd4d5a:xapp/spkgbuild
+f:152301461340e5b246dfda53572dc8ef:xapp/CHANGELOG
+f:62365c2cb51a83f2bae227b334379f80:xapp/spkgbuild
 f:ab8ca77860fb35bff9c409b0b1a24e89:libudfread/.pkgfiles
 f:6be33bc2f241870f39e0382e316ae4b8:libudfread/CHANGELOG
 f:61764330cc6547c33b17d38527e7b62b:libudfread/spkgbuild
@@ -1000,8 +1000,8 @@ f:f563744a3819a01b9493563652019daf:liburcu/.pkgfiles
 f:61967467c39f223a87afeb5c96f45690:liburcu/CHANGELOG
 f:26f68fa4bfcfbc7f3c0579d51729deb7:liburcu/spkgbuild
 f:1f350ee46b2dc76234b02d7659060304:liburcu/override
-f:3d1169d94410011881a0f3514b7d8d10:libgcrypt/CHANGELOG
-f:928bb0cd949c30e95121f3bef6d5a806:libgcrypt/spkgbuild
+f:aeb322c923132925b4b1a09188ec3d94:libgcrypt/CHANGELOG
+f:568437eb1d52191930fe63db9d387f6a:libgcrypt/spkgbuild
 f:4479dac3b9b11212a13dcf2fae68437e:libxdg-basedir/CHANGELOG
 f:2a3670ec13357c4e3c8d55f07d1ec699:libxdg-basedir/xdgGetRelativeHome-overflow.patch
 f:f98016b5a78ebdc4eddd8d322f4d1622:libxdg-basedir/spkgbuild
@@ -1107,8 +1107,8 @@ f:6e54d485422fa42d105fbf620505f15a:libzip/spkgbuild
 f:c770e59ff0a87e16af797b578d094a75:kquickimageeditor/.pkgfiles
 f:dde8b5377e58d7c3b403538b40df94a4:kquickimageeditor/spkgbuild
 f:1a005716a0c1a0280af8563c1879ae5d:freerdp/.pkgfiles
-f:5a2cb0348a2445fd30109577afcaff17:freerdp/CHANGELOG
-f:8e84fa9e4321dd95f1f05d22dfb981b3:freerdp/spkgbuild
+f:ad0f518c8535eec29003cc60930ad4a6:freerdp/CHANGELOG
+f:181a030d1ddef9df5c71bba7563b7aaa:freerdp/spkgbuild
 f:da0e79ef8ca25dc6499a74d1b5ff2ee9:freerdp/override
 f:af726e977eed101a30b847d222acd9f6:poppler/.pkgfiles
 f:ffe7902a6ded56c15f1d3c5171123593:poppler/CHANGELOG
@@ -1166,8 +1166,8 @@ f:d900f3857ae5cb8bc35e48bb1f1c2b78:libxkbfile/override
 f:942752d301ba299ee2e1712dc5e365f3:fluidsynth/CHANGELOG
 f:1077a1dac946a89c2be043fe9ce72cdf:fluidsynth/spkgbuild
 f:be22b57369f835a9346ab7aad29e0ba1:libvncserver/spkgbuild
-f:57f06c319cb7faee44402f0858027926:xapian-core/CHANGELOG
-f:1d1b9e1127b462caf8241bb421240b0f:xapian-core/spkgbuild
+f:7263370145d3b65a3b18a9086d5e810e:xapian-core/CHANGELOG
+f:0883c450dcb1972fc28915cfd0a72d94:xapian-core/spkgbuild
 f:95f85a4fb8b886f174327fa22d28d37b:glycin/.pkgfiles
 f:655a094dcaa27a7279fc90d6d081d952:glycin/spkgbuild
 f:ebb7edcedd884bec54d33d9194e1fb4e:glycin/override
