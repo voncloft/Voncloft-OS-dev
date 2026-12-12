@@ -1072,8 +1072,9 @@ f:320cb693c9bda168083826ca954646ae:kpkpass/spkgbuild
 f:da09776419078e10045c483a67bbb88b:khangman/CHANGELOG
 f:82678aad3a54539b1c2f6658129fc6e7:khangman/spkgbuild
 f:79c245f2dea4e39fe4944ad1ff71468b:kcalutils/.pkgfiles
-f:e69503000ca1cd0e6bea29b55d29cf21:kcalutils/CHANGELOG
-f:7e6ae34642743e44572cfc58f0188dc1:kcalutils/spkgbuild
+f:5652f8ce0a871592de62364d51bc8ee8:kcalutils/CHANGELOG
+f:ead2cab4d91e097807e2ab7023828676:kcalutils/spkgbuild
+f:c2008eb8d1a7f551308518528d975f3b:kcalutils/override
 f:cf01a76f073a5ca9902dd7811a44c23d:kpat/.pkgfiles
 f:6d7b793ce58f84084946b3dcb2cca766:kpat/hint-fallback.patch
 f:2068db31190f68117b71f7e2c5dfd927:kpat/CHANGELOG

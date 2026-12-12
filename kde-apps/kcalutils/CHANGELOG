@@ -527,3 +527,17 @@ Release=1
 
 Synopsis:
 Changed from version 26.08.3 to version 26.12.0
+
+
+----------------------------------------------------------------
+
+Date: Sat Dec 12 2026
+
+Version=26.08.3
+Release=1
+
+Synopsis:
+Correct the nonexistent 26.12.0 version to the latest published KCalUtils
+release, 26.08.3. Track this project's stable tags and require its source
+archive to exist before accepting an update. Do not inherit the overall
+KDE Gear release number when KCalUtils is absent from that release.

@@ -1,0 +1,27 @@
+# Track KCalUtils itself; it is absent from newer KDE Gear release batches.
+source="https://invent.kde.org/pim/kcalutils.git"
+url=$source
+update_repo_fetch_kind=git-tags
+
+get_generic()
+{
+    local detected archive
+    unset uversion
+    detected=$(python3 - <<'PYVERSIONS'
+import pathlib, re, sys
+text = pathlib.Path("index.html").read_text()
+versions = re.findall(r"^[0-9a-f]{40}\s+refs/tags/v([0-9]+\.[0-9]+\.[0-9]+)$", text, re.M)
+# KDE Gear uses patch numbers 80 and above for prereleases.
+versions = [v for v in versions if int(v.rsplit(".", 1)[1]) < 80]
+if not versions:
+    sys.exit("ERROR: No stable KCalUtils release tags found")
+print(max(set(versions), key=lambda v: tuple(map(int, v.split(".")))))
+PYVERSIONS
+    ) || return 1
+    archive="https://download.kde.org/stable/release-service/$detected/src/kcalutils-$detected.tar.xz"
+    if ! curl -fLsSI --max-time 20 "$archive" >/dev/null; then
+        printf 'ERROR: KCalUtils release archive unavailable: %s\n' "$archive" >&2
+        return 1
+    fi
+    uversion=$detected
+}
