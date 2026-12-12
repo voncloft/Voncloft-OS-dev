@@ -2,7 +2,7 @@
 # depends     : alsa-lib gstreamer libglvnd libtheora libvorbis libogg glib iso-codes meson ninja pkgconf
 
 name=gst-plugins-base
-version=1.28.9
+version=1.28.10
 release=3
 source="https://gstreamer.freedesktop.org/src/$name/$name-$version.tar.xz"
 

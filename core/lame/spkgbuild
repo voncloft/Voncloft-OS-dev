@@ -2,7 +2,7 @@
 # depends	: mpg123 ncurses libiconv
 
 name=lame
-version=4.0
+version=4.1
 release=3
 source="https://downloads.sourceforge.net/$name/$name-$version.tar.gz
         utf8-tag-handlers.patch

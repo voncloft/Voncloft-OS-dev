@@ -2,7 +2,7 @@
 # description : Desktop and phone integration for sharing files, notifications, clipboard contents, and remote controls
 
 name=kdeconnect-kde
-version=26.08.3
+version=26.12.0
 release=2
 backup="etc/ufw/applications.d/kdeconnect etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop"
 

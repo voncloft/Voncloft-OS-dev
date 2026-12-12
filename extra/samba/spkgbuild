@@ -2,7 +2,7 @@
 # depends : acl attr docbook-xsl gnutls libarchive libcap libnsl libtirpc libxslt make perl pkgconf popt python zlib
 
 name=samba
-version=4.25.2
+version=4.25.3
 release=2
 options="!checksum"
 source="${name}-${version}.tar.gz::https://download.samba.org/pub/${name}/stable/${name}-${version}.tar.gz"

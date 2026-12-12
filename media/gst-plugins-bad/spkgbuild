@@ -2,7 +2,7 @@
 # depends	: flite meson ninja opencv pkgconf gst-plugins-base libdvdread libdvdnav libva soundtouch zxing-cpp
 
 name=gst-plugins-bad
-version=1.28.9
+version=1.28.10
 release=4
 source="https://gstreamer.freedesktop.org/src/${name}/$name-$version.tar.xz
         opencv5.patch

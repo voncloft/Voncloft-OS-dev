@@ -9,8 +9,8 @@ f:376599300cae9e8ae810a047c2575940:.httpup-urlinfo
 f:19d9515e91ca95d86c7c07739bb22a76:kde6/CHANGELOG
 f:3fa40f9af3e2c9db0ad42297a39f8467:kde6/spkgbuild
 f:fef41605beea8f2071546304fa5153fd:kde-deps/.pkgfiles
-f:b484dfeda6dcef05e7e9a6c67b95c2ad:kde-deps/CHANGELOG
-f:8dc3101141384120209fd07e4a9793d4:kde-deps/spkgbuild
+f:d45913fcc846fd7be3d14206041fe6af:kde-deps/CHANGELOG
+f:c618c0575fbbb08bf2219cda98edcd97:kde-deps/spkgbuild
 f:d435698b42ba03a63ccda272e1d6bd10:kde-deps-installer/.pkgfiles
 f:649751f553cc95d70315f7bf0e25bd1b:kde-deps-installer/plasma-package-installer
 f:abb32f36bc8a072459062495ccb16d66:kde-deps-installer/kf-package-installer

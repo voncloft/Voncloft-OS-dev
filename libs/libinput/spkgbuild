@@ -2,7 +2,7 @@
 # depends : libevdev meson mtdev ninja pkgconf udev
 
 name=libinput
-version=1.32.0
+version=1.32.901
 release=2
 
 source="$name-$version.tar.gz::https://gitlab.freedesktop.org/${name}/${name}/-/archive/$version/${name}-$version.tar.gz"

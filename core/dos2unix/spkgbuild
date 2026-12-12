@@ -2,7 +2,7 @@
 # depends :
 
 name=dos2unix
-version=7.5.7
+version=7.5.8
 release=1
 
 source="http://sourceforge.net/projects/${name}/files/${name}/${version}/${name}-${version}.tar.gz"

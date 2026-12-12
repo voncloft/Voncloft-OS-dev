@@ -367,3 +367,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 8.14.1 to version 8.23.0
+
+----------------------------------------------------------------
+
+Date: Wed Dec  9 03:49:07 EST 2026
+
+Version=8.24.0
+Release=3
+
+Synopsis:
+Changed from version 8.23.0 to version 8.24.0

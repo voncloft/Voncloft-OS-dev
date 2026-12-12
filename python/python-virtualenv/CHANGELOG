@@ -817,3 +817,23 @@ Release=1
 
 Synopsis:
 Changed from version 21.16.0 to version 21.17.0
+
+----------------------------------------------------------------
+
+Date: Thu Dec 10 03:47:38 EST 2026
+
+Version=21.17.2
+Release=1
+
+Synopsis:
+Changed from version 21.17.0 to version 21.17.2
+
+----------------------------------------------------------------
+
+Date: Fri Dec 11 03:44:54 EST 2026
+
+Version=21.17.3
+Release=1
+
+Synopsis:
+Changed from version 21.17.2 to version 21.17.3

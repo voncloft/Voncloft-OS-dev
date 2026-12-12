@@ -2877,3 +2877,23 @@ Release=1
 
 Synopsis:
 Changed from version 6.170.33 to version 6.170.35
+
+----------------------------------------------------------------
+
+Date: Thu Dec 10 03:47:38 EST 2026
+
+Version=6.170.39
+Release=1
+
+Synopsis:
+Changed from version 6.170.35 to version 6.170.39
+
+----------------------------------------------------------------
+
+Date: Fri Dec 11 03:44:54 EST 2026
+
+Version=6.171.0
+Release=1
+
+Synopsis:
+Changed from version 6.170.39 to version 6.171.0

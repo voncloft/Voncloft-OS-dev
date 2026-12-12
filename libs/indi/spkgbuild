@@ -2,7 +2,7 @@
 # depends : cfitsio cmake curl gsl libjpeg-turbo libnova libusb make zlib
 
 name=indi
-version=2.2.6
+version=2.2.6.1
 release=2
 options="!checksum"
 source="${name}-${version}.tar.gz::https://github.com/indilib/${name}/archive/refs/tags/v${version}.tar.gz"

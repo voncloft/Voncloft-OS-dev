@@ -2,7 +2,7 @@
 # depends	: gst-plugins-base cairo flac gdk-pixbuf lame libsoup libvpx mpg123 nasm pulseaudio meson ninja pkgconf qt6
 
 name=gst-plugins-good
-version=1.28.9
+version=1.28.10
 release=3
 source="https://gstreamer.freedesktop.org/src/$name/$name-$version.tar.xz"
 

@@ -28,8 +28,8 @@ f:6912799edf45bc2421a7e81d646fdf0d:xf86-video-nouveau/readme
 f:d02c81a0ef2c5c2209529689b375297b:xf86-video-nouveau/CHANGELOG
 f:4e2f9fef4b2a2b070fdf925067052c09:xf86-video-nouveau/spkgbuild
 f:f754bb3d513b19809b1aaabeeca2edc4:vulkan-headers/.pkgfiles
-f:34d001beffaec24c03e63e70e5ae4038:vulkan-headers/CHANGELOG
-f:35d08aec4681821c7105b6c51203a7e5:vulkan-headers/spkgbuild
+f:33b038321b5d0ad9deb6d3191117ed31:vulkan-headers/CHANGELOG
+f:47c882970c8fa94cb8a405075bcc6723:vulkan-headers/spkgbuild
 f:cc2996282c11caaa8fe95ccd81424c3f:vulkan-headers/override
 f:98002aa12a48bc71b3c48b6e64ef9e17:xf86-video-vmware/.pkgfiles
 f:3c1279952caa185185ffd035e48aae04:xf86-video-vmware/readme
@@ -42,8 +42,8 @@ f:54a9e4f59f6265d1fff05a3f3a74a301:xf86-input-wacom/spkgbuild
 f:a71565792751cc8d703603c4eea82060:xf86-input-wacom/override
 f:8d258dcf834016d2e46854c88ad3fca2:.httpup-urlinfo
 f:8b6c79b5055f99289b6927f44cfca71e:gavl/spkgbuild
-f:3301a5f6415ac4718e05c06200500188:vulkan-loader/CHANGELOG
-f:ad788a36f994275556f0256cac373752:vulkan-loader/spkgbuild
+f:6788d2a235b6f334f6b977aaa06e9da0:vulkan-loader/CHANGELOG
+f:5b73cd37faaaa3c21cd134fa77d73a17:vulkan-loader/spkgbuild
 f:ab084642ec76c608c1513e5b308e5715:vulkan-loader/override
 f:c3e93c1b71b15096e7a1cf380f3e43a3:xf86-video-fbdev/CHANGELOG
 f:5b2e96ff5d87c3bfdddf12f401c0a498:xf86-video-fbdev/gcc8.diff
@@ -67,9 +67,9 @@ f:1beaead19e06f188db1471e07ae9cdb1:xf86-input-libinput/override
 f:8e3e55061c94c08c868ea45ebe082444:xf86-input-synaptics/50-synaptics.conf
 f:8b8e01ae1d50726314fbcb7bdb11f389:xf86-input-synaptics/CHANGELOG
 f:3bdbfd1fa424ed8ba948656152d7bef1:xf86-input-synaptics/spkgbuild
-f:b874a45891a5215f877eb2da213cafa3:mesa/CHANGELOG
+f:1c91f84d225734df0195cb8022f2c8fb:mesa/CHANGELOG
 f:e404b406b86cbfab2be70facdc1a3382:mesa/mesa-32.ini
-f:7d10acd40e8ef8768052c9123c069728:mesa/spkgbuild
+f:0d535b54b9ba676a44d4186a00666a61:mesa/spkgbuild
 f:a6f6e602e353b262daffe05dd3160bae:glu/CHANGELOG
 f:605d78feb63834904988fbf34fb7a9fb:glu/spkgbuild
 f:0f84efa5846f77ebf2b060b1080d446f:xf86-video-amdgpu/readme

@@ -300,8 +300,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:18cb1ea5b87a530dcac54f979eabbdd4:flex/CHANGELOG
-f:fe6fb079eea95f444f19fe62f169a76d:flex/spkgbuild
+f:fd63aae71c13728669f7d8126c7371ce:flex/CHANGELOG
+f:16396f3fde69254f34da362d838ce021:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild
@@ -344,8 +344,8 @@ f:0f85d848fd5ecb7b39d9603d2099bc3b:acl/.pkgfiles
 f:deeb18cf6a5c3b94d86770beded5e91c:acl/CHANGELOG
 f:89d3eeaf63959ff4350067561ea6682c:acl/spkgbuild
 f:d541cd2fc486dd65c664e3cae524221e:procps-ng/.pkgfiles
-f:6559049541e08ed8a2736b6fd846c5ce:procps-ng/CHANGELOG
-f:a767300db8ef971a30063fe590a6d260:procps-ng/spkgbuild
+f:3577a5108fbf38c54d77d77d3e1375d9:procps-ng/CHANGELOG
+f:6e7aba2a3537795dbb7d9a1de5b817e4:procps-ng/spkgbuild
 f:1fd8e8e7c7b06e321884a1f087de8ddc:findutils/.pkgfiles
 f:4ad50770dfd417dece779049e59df9d5:findutils/CHANGELOG
 f:51fc6d41b3fa835f7e959803191bd555:findutils/spkgbuild

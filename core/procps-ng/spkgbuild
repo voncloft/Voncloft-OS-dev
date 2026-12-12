@@ -2,7 +2,7 @@
 # depends	: ncurses
 
 name=procps-ng
-version=4.0.7
+version=4.0.8
 release=3
 source="https://sourceforge.net/projects/${name}/files/Production/$name-$version.tar.xz"
 

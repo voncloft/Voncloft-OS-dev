@@ -587,3 +587,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 33.5 to version 36.2
+
+----------------------------------------------------------------
+
+Date: Fri Dec 11 03:44:53 EST 2026
+
+Version=37.0
+Release=1
+
+Synopsis:
+Changed from version 36.2 to version 37.0

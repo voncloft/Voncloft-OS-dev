@@ -704,8 +704,8 @@ f:1a142889657749714db321f364181483:perl-io-tty/override
 f:b60592423eadbf1985e3317e3feaf741:perl-pod-coverage/CHANGELOG
 f:da9a60df7c89cee355dfdc77a612c556:perl-pod-coverage/spkgbuild
 f:c3bef2b2b032290fe842a839479a5a87:perl-pod-coverage/override
-f:06d97fa1abe737a595bfdd70e1374b70:perl-business-isbn-data/CHANGELOG
-f:2618519cd975e77970fe00a7cf4fb159:perl-business-isbn-data/spkgbuild
+f:4645954dcdeb82d21f71e92696146931:perl-business-isbn-data/CHANGELOG
+f:c9fa608769d8c6179013c874ed2d6dfc:perl-business-isbn-data/spkgbuild
 f:1611f1e223d28ec76386256ea36156a4:perl-business-isbn-data/override
 f:cf30d3fcb6e88730db18d3aee00ff464:perl-role-tiny/.pkgfiles
 f:a586bca3f605d5aa06aede4de748399a:perl-role-tiny/CHANGELOG
@@ -766,8 +766,8 @@ f:8d5e1202244263b841686c88c9ee4ea1:perl-x11-protocol/override
 f:1ba22d60d3dfcb031f7ae547f9655e36:perl-http-daemon/CHANGELOG
 f:162443ff5220c56e20cee426dd039c04:perl-http-daemon/spkgbuild
 f:14337f2b7ee759aabdac6df63f19e57b:perl-http-daemon/override
-f:8d400daab3a5c72c94c60397eb94541f:perl-mime-tools/CHANGELOG
-f:1c0ee9ad348ad8bbbd0e4b0e08756938:perl-mime-tools/spkgbuild
+f:340bf6e13da86baf2a70c85976bd721d:perl-mime-tools/CHANGELOG
+f:4cc728b04a8f3a2ce0599d102871dd70:perl-mime-tools/spkgbuild
 f:3c4a21171df58a02160be5366abee73e:perl-mime-tools/override
 f:27edbad1fb0acf9354a91725dabd5c4a:perl-gssapi/spkgbuild
 f:7fb6151f7afcb3f41163db8432951c69:perl-gssapi/override
@@ -1169,8 +1169,8 @@ f:05e12a76905bcd65c562a537849489ff:perl-test-memory-cycle/override
 f:a4c07b4f525a1fc9d3dfca9d4fbd4e1d:perl-tie-ixhash/CHANGELOG
 f:f6ed7f2f7d84b0b77da30c3ed4923b32:perl-tie-ixhash/spkgbuild
 f:2b296c497881962772d4e3248d57db8b:perl-tie-ixhash/override
-f:6ee50ac722e16523f0375a07cff8ac6f:perl-image-exiftool/CHANGELOG
-f:867c225bf7bcb166ec18784ce53246bc:perl-image-exiftool/spkgbuild
+f:0c5af6ea76e7af102d5af690ec05b78e:perl-image-exiftool/CHANGELOG
+f:a295cecbc4811d0de810020de10bfac7:perl-image-exiftool/spkgbuild
 f:f0a2fb1c9e7fe5f21ed9708253bc08e1:perl-image-exiftool/override
 f:9ec6b2a9a7152d68c030e7a803c3b068:perl-dbd-mysql/CHANGELOG
 f:9e84d5f61c2a7f2b79f0f9a2792ebaf1:perl-dbd-mysql/spkgbuild
@@ -1575,8 +1575,8 @@ f:21bec15bfe8f9b6f18f44a183dc3df42:perl-datetime-set/override
 f:17f1f4cab7b55ac3b8eac5a45dd1792f:perl-namespace-clean/CHANGELOG
 f:1372fefd8f089f5d3815fe03444a3567:perl-namespace-clean/spkgbuild
 f:0adf5335b0be52264d8e2ad15a84f253:perl-namespace-clean/override
-f:f387451c12ca07ea74a4f20b5655ca20:perl-ppi/CHANGELOG
-f:b8a653953dd6bf565806c0d0f792c9e3:perl-ppi/spkgbuild
+f:c6698921818fc6878030a5d5e6c5ffdf:perl-ppi/CHANGELOG
+f:3497c473532b6a364a05eea198476a62:perl-ppi/spkgbuild
 f:984a35a7fe20d739124622f46b5ced62:perl-ppi/override
 f:5572dde6db17a013906a2556ee95aedc:perl-sub-uplevel/CHANGELOG
 f:d83a5039dbbbcd878dc5fbe0bfebdaaf:perl-sub-uplevel/spkgbuild

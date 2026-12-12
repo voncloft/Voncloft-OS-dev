@@ -609,8 +609,8 @@ f:37a7a7c1ba3889e624aa101129b99e23:libbluray/CHANGELOG
 f:113580c9b49522bd29555e1d0a452001:libbluray/spkgbuild
 f:2670f702f12cedef37dedf8490cbfc1d:libbluray/override
 f:4154c08143e5ccd1429b742a1a1a6b77:libidl2/spkgbuild
-f:1297a89f25416d18488f7c683b00be79:libcurl-compat/CHANGELOG
-f:3baf298832ae0bebf82ea5353ee7e922:libcurl-compat/spkgbuild
+f:6e2912b94186dc7a7ab72dfff0dd3dcf:libcurl-compat/CHANGELOG
+f:d24572c2da9ac25c4a542efb344bf368:libcurl-compat/spkgbuild
 f:a2df00a6809d9ee7ac2e9d7b85539c53:libcurl-compat/override
 f:fad4c506a8f3d7b3852e0384c02cc701:giblib/.pkgfiles
 f:d13de6459cadb3cf83ed937d804630d1:giblib/giblib.patch
@@ -697,8 +697,8 @@ f:6fcb3b49ac81ef930869f9007766089e:libproxy/.pkgfiles
 f:ead683c82f7f58d3103a3887245630cb:libproxy/CHANGELOG
 f:73abbb785ef0fc5b7149008bb57949df:libproxy/spkgbuild
 f:551f662ce03dc185adc04e2f6d07c5e6:libproxy/override
-f:71fd7a0314a1753c9b180bbd8e11c705:libcurl-gnutls/CHANGELOG
-f:b19c1da6911fb410fb80b82209b09308:libcurl-gnutls/spkgbuild
+f:1797cda49b6f9ecc3d96c001a1be1d1d:libcurl-gnutls/CHANGELOG
+f:541e9ac503da41dcfdb47e79e68b899a:libcurl-gnutls/spkgbuild
 f:a2df00a6809d9ee7ac2e9d7b85539c53:libcurl-gnutls/override
 f:86d40a4fee388766ec315521b3da76fb:ktoblzcheck/CHANGELOG
 f:8f5748c4c0fc648374ffadcf8cf11f7f:ktoblzcheck/spkgbuild
@@ -848,8 +848,8 @@ f:c069517d52023ccca39350f69bb91a7f:libxmu/spkgbuild
 f:029e6bfb7b261c234eed859cd5d941ea:libxmu/override
 f:89f656e7ff63bbd5dbf721ce54963c5d:libspiro/CHANGELOG
 f:3fcd47e2f4abc602242a6a89bafe8807:libspiro/spkgbuild
-f:af2811ed677c29b5a72c068685f949af:indi/CHANGELOG
-f:48418e13ed3a6578e7b457de1a3fa193:indi/spkgbuild
+f:235b44e09168ad23166bc6fb0b182845:indi/CHANGELOG
+f:75c46798c60094c8a3c9ed0dd9babcad:indi/spkgbuild
 f:e479d11d0432866f5201e66b88d17a52:c-ares/.pkgfiles
 f:0ba8f404b6f96fad7736c649738e929a:c-ares/CHANGELOG
 f:9540d9e8be5fc9ba96de16d33003006b:c-ares/spkgbuild
@@ -1043,8 +1043,8 @@ f:69d3c0cb4f5aba868154ca85d1579e37:nng/CHANGELOG
 f:9f00b1ded0f73e3bcdc552214fe77069:nng/spkgbuild
 f:5b3aea7eb69a6555251b0e714f7b383c:nng/override
 f:e58c034da322ff1e9bca9ede536d6803:libinput/.pkgfiles
-f:99a4217bce7d873395de2846207ab55d:libinput/CHANGELOG
-f:5a898c0c3afbb0dfce1cb8ed806a7c90:libinput/spkgbuild
+f:2f77226d6fad3975cb99d27c11555406:libinput/CHANGELOG
+f:7755e760cef09dfba93081f9fbecae88:libinput/spkgbuild
 f:7192e5285e60648290e2192a6a81fe88:libinput/override
 f:d308c65031880635e125678ea21cbb65:kirigami-app-components/spkgbuild
 f:9238463bace141a3d2d75282729ea1e7:pystring/spkgbuild

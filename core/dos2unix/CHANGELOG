@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 7.5.1 to version 7.5.7
+
+----------------------------------------------------------------
+
+Date: Thu Dec 10 03:47:37 EST 2026
+
+Version=7.5.8
+Release=1
+
+Synopsis:
+Changed from version 7.5.7 to version 7.5.8

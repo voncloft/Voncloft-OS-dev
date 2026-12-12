@@ -2,7 +2,7 @@
 # depends : python python-flask python-htmlmin
 
 name=python-flask-htmlmin
-version=3.0.0
+version=4.0.0
 release=1
 
 _name=Flask-HTMLmin

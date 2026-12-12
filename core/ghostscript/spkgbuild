@@ -2,7 +2,7 @@
 # depends : cups fontconfig freetype2 libjpeg-turbo libpng libtiff openjpeg2
 
 name=ghostscript
-version=10.08.0
+version=10.08.1
 release=1
 _ver=9561
 _name=ghostpdl-downloads
