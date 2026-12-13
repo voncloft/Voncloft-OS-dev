@@ -6,8 +6,8 @@ f:8222d4904d43d112eacb6429d3609eea:kde-desktop-apps-extra/apps.list
 f:90c1d45f20da1fec7f43c4233a8fb6ff:kde-desktop-apps-extra/spkgbuild
 f:bc0eb9536e58d3d6fe6343eb194ede82:kde-desktop-apps-extra/override
 f:376599300cae9e8ae810a047c2575940:.httpup-urlinfo
-f:19d9515e91ca95d86c7c07739bb22a76:kde6/CHANGELOG
-f:3fa40f9af3e2c9db0ad42297a39f8467:kde6/spkgbuild
+f:a32d7012d2f12c446c3b3556f05ab965:kde6/CHANGELOG
+f:888469a43b6efe97de2ca4320a998d00:kde6/spkgbuild
 f:fef41605beea8f2071546304fa5153fd:kde-deps/.pkgfiles
 f:d45913fcc846fd7be3d14206041fe6af:kde-deps/CHANGELOG
 f:c618c0575fbbb08bf2219cda98edcd97:kde-deps/spkgbuild

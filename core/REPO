@@ -1091,8 +1091,8 @@ f:7091f9a6d97006299a1f27a665b638b6:cowsay/cowsay.patch
 f:9934f245a04686416a496a42340c93ee:terminator/CHANGELOG
 f:c8377d21bc349c5c08909b45874eb6ab:terminator/spkgbuild
 f:c34e67d0e10d234583e06a8b73d77430:terminator/override
-f:55251232f0ef65d14129c1b872b85b1a:weechat/CHANGELOG
-f:c3c29b876797819b8bf98e43324cd4c7:weechat/spkgbuild
+f:d55e722d40c46c9e7497a50ddcfd81fb:weechat/CHANGELOG
+f:dface30f439d04eb4659d3459e5ec1bf:weechat/spkgbuild
 f:b7824d6d57265dcc739262508f157d91:transmission-gtk/CHANGELOG
 f:58baf68ed05ed4f475a98bda9cb0f8f6:transmission-gtk/spkgbuild
 f:e332ca2a618a00eb159e1dfb38bc271e:transmission-gtk/override

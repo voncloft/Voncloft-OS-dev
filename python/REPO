@@ -2260,8 +2260,8 @@ f:f4df8eafb4107054daf15595eb1287fa:python-sshpubkeys/CHANGELOG
 f:e5dd7fd6e81574a63ed52b64b3177a93:python-sshpubkeys/spkgbuild
 f:5ed15a4ffd65f1e20ff0fc3dbfca49e6:python-dbus-deviation/CHANGELOG
 f:95de43fac7ea8e87368c401581ce57af:python-dbus-deviation/spkgbuild
-f:1ddc9052b0e24fbbbd63f2db56a81997:python-pycryptodome/CHANGELOG
-f:ea7ee25700793ff3105ee0be54736234:python-pycryptodome/spkgbuild
+f:041bb76ffc3905019b969a2a1fe79af3:python-pycryptodome/CHANGELOG
+f:0248fb76fb0b0018c1a577c4dc174eb4:python-pycryptodome/spkgbuild
 f:0bc5c2c5fbc5f9f8dc3ddf83ea6beb99:python-traits/CHANGELOG
 f:eee8a78727020d41e9fc746fc00ab512:python-traits/spkgbuild
 f:0488d8fad14b26251f456bb9eda0a1c8:python-flask-security/CHANGELOG

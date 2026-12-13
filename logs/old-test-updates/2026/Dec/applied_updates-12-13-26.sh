@@ -42,3 +42,9 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.13.0\| ruby-gems/ruby-t
 bash /usr/libexec/update-repo/changelog ruby-gems/ruby-term-ansicolor/spkgbuild Changed\ from\ version\ 1.12.0\ to\ version\ 1.13.0
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.0.git20261212172147.g3a2e643a55d111fca3ff7cec6cb7459161e54d5a\| server/blacklist-youtubeads/spkgbuild # update-repo-version 1.0.git20261208185657.gb8f1fb902163289433d2adbca572259ba5216429 1.0.git20261212172147.g3a2e643a55d111fca3ff7cec6cb7459161e54d5a
 bash /usr/libexec/update-repo/changelog server/blacklist-youtubeads/spkgbuild Changed\ from\ version\ 1.0.git20261208185657.gb8f1fb902163289433d2adbca572259ba5216429\ to\ version\ 1.0.git20261212172147.g3a2e643a55d111fca3ff7cec6cb7459161e54d5a
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.10.6\| core/weechat/spkgbuild # update-repo-version 4.10.5 4.10.6
+bash /usr/libexec/update-repo/changelog core/weechat/spkgbuild Changed\ from\ version\ 4.10.5\ to\ version\ 4.10.6
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=26.12.0\| kde/kde6/spkgbuild # update-repo-version 26.08.3 26.12.0
+bash /usr/libexec/update-repo/changelog kde/kde6/spkgbuild Changed\ from\ version\ 26.08.3\ to\ version\ 26.12.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.8.0\| python/python-pycryptodome/spkgbuild # update-repo-version 4.7.0 4.8.0
+bash /usr/libexec/update-repo/changelog python/python-pycryptodome/spkgbuild Changed\ from\ version\ 4.7.0\ to\ version\ 4.8.0
