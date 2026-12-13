@@ -1,0 +1,238 @@
+--- a/src/datamanager.cpp
++++ b/src/datamanager.cpp
+@@ -486,7 +486,7 @@
+     bulkMarkNew(state, getEntryuidsFromModelIndexList(list));
+ }
+ 
+-void DataManager::bulkMarkNew(bool state, const QList<qint64> &entryuids) const
++void DataManager::bulkMarkNew(bool state, const QList<qint64> &entryuids, bool sync) const
+ {
+     QSet<qint64> feeduids;
+ 
+@@ -509,6 +509,9 @@
+         }
+     }
+ 
++    if (sync && !entryuids.isEmpty()) {
++        Sync::instance().scheduleSync();
++    }
+     Q_EMIT entryNewStatusChanged(state, entryuids);
+     for (const qint64 &feeduid : std::as_const(feeduids)) {
+         Q_EMIT newEntryCountChanged(feeduid);
+--- a/src/datamanager.h
++++ b/src/datamanager.h
+@@ -68,7 +68,7 @@
+     Q_INVOKABLE bool feedExists(const QString &url) const;
+ 
+     Q_INVOKABLE void bulkMarkRead(bool state, const QList<qint64> &entryuids, bool updateQueue = true) const;
+-    Q_INVOKABLE void bulkMarkNew(bool state, const QList<qint64> &entryuids) const;
++    Q_INVOKABLE void bulkMarkNew(bool state, const QList<qint64> &entryuids, bool sync = true) const;
+     Q_INVOKABLE void bulkMarkFavorite(bool state, const QList<qint64> &entryuids) const;
+     Q_INVOKABLE void bulkQueueStatus(bool state, const QList<qint64> &entryuids) const;
+     Q_INVOKABLE void bulkDownloadEnclosures(const QList<qint64> &entryuids) const;
+--- a/src/sync/queuesyncjob.cpp
++++ b/src/sync/queuesyncjob.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ #include "queuesyncjob.h"
++#include "sync.h"
+ #include "gpodder/gpodder.h"
+ #include "database.h"
+ #include "datamanager.h"
+@@ -110,6 +111,168 @@
+     imported = true;
+     return entryuid;
+ }
++
++struct InboxSnapshot {
++    QJsonObject payload;
++    QHash<qint64, int> states;
++};
++
++bool inboxSnapshot(const QString &group, InboxSnapshot &snapshot)
++{
++    QSettings settings;
++    settings.beginGroup(group);
++    QHash<QString, QJsonObject> baseline, local;
++    const auto key = [](const QJsonObject &item) {
++        const QString guid = item.value(QStringLiteral("guid")).toString();
++        return item.value(QStringLiteral("podcast")).toString() + QLatin1Char('\n')
++            + (guid.isEmpty() ? item.value(QStringLiteral("episode")).toString() : guid);
++    };
++    const auto savedDocument = QJsonDocument::fromJson(settings.value(QStringLiteral("inboxItems"), QByteArray("[]")).toByteArray());
++    if (!savedDocument.isArray()) { return false; }
++    const auto saved = savedDocument.array();
++    for (const auto &value : saved) {
++        baseline.insert(key(value.toObject()), value.toObject());
++    }
++    QList<qint64> noLongerNew;
++    QSqlQuery query;
++    if (!query.exec(QStringLiteral("SELECT e.entryuid,e.new,e.read,e.playposition,f.url AS podcast,e.id AS guid,c.url AS episode,e.title,f.name AS podcast_title,e.created,c.duration "
++                                  "FROM Entries e JOIN Feeds f ON f.feeduid=e.feeduid JOIN Enclosures c ON c.entryuid=e.entryuid "
++                                  "AND c.enclosureuid=(SELECT MIN(c2.enclosureuid) FROM Enclosures c2 WHERE c2.entryuid=e.entryuid "
++                                  "AND (c2.type LIKE '%audio%' OR c2.type LIKE '%video%')) WHERE e.removed=0;"))) {
++        return false;
++    }
++    while (query.next()) {
++        const bool isNew = query.value(QStringLiteral("new")).toBool();
++        const bool read = query.value(QStringLiteral("read")).toBool();
++        snapshot.states.insert(query.value(QStringLiteral("entryuid")).toLongLong(), (isNew ? 1 : 0) | (read ? 2 : 0));
++        if (!isNew || read || query.value(QStringLiteral("playposition")).toLongLong() > 0) {
++            if (isNew) {
++                const qint64 id = query.value(QStringLiteral("entryuid")).toLongLong();
++                noLongerNew.append(id);
++                snapshot.states[id] &= ~1;
++            }
++            continue;
++        }
++        QJsonObject item;
++        for (const QString &field : {QStringLiteral("podcast"), QStringLiteral("guid"), QStringLiteral("episode"), QStringLiteral("title"), QStringLiteral("podcast_title")}) {
++            item.insert(field, query.value(field).toString());
++        }
++        if (!validUrl(item.value(QStringLiteral("podcast")).toString()) || !validUrl(item.value(QStringLiteral("episode")).toString())) {
++            continue;
++        }
++        item.insert(QStringLiteral("published"), qMax<qint64>(0, query.value(QStringLiteral("created")).toLongLong()));
++        item.insert(QStringLiteral("duration"), qMax<qint64>(0, query.value(QStringLiteral("duration")).toLongLong()));
++        item.insert(QStringLiteral("new"), true);
++        local.insert(key(item), item);
++    }
++    query.finish();
++    DataManager::instance().bulkMarkNew(false, noLongerNew, false);
++    QJsonArray changes;
++    for (auto it = local.cbegin(); it != local.cend(); ++it) {
++        if (!baseline.contains(it.key())) {
++            changes.append(it.value());
++        }
++    }
++    for (auto it = baseline.cbegin(); it != baseline.cend(); ++it) {
++        if (!local.contains(it.key())) {
++            auto item = it.value();
++            item.insert(QStringLiteral("new"), false);
++            changes.append(item);
++        }
++    }
++    snapshot.payload = {{QStringLiteral("protocol"), QStringLiteral("voninbox-v1")},
++                        {QStringLiteral("base_revision"), settings.contains(QStringLiteral("inboxRevision"))
++                             ? QJsonValue(settings.value(QStringLiteral("inboxRevision")).toLongLong()) : QJsonValue(QJsonValue::Null)},
++                        {QStringLiteral("changes"), changes}};
++    return true;
++}
++
++bool applyInbox(const QJsonObject &response, const QString &group, const InboxSnapshot &before, bool &imported)
++{
++    if (response.isEmpty()) {
++        return true;
++    }
++    if (response.value(QStringLiteral("protocol")).toString() != QStringLiteral("voninbox-v1")
++        || response.value(QStringLiteral("revision")).toInteger(-1) < 0 || !response.value(QStringLiteral("items")).isArray()) {
++        return false;
++    }
++    const auto items = response.value(QStringLiteral("items")).toArray();
++    QSet<QString> seen;
++    for (const auto &value : items) {
++        const auto item = value.toObject();
++        const QString guid = item.value(QStringLiteral("guid")).toString();
++        const QString key = item.value(QStringLiteral("podcast")).toString() + QLatin1Char('\n')
++            + (guid.isEmpty() ? item.value(QStringLiteral("episode")).toString() : guid);
++        if (!validUrl(item.value(QStringLiteral("podcast")).toString()) || !validUrl(item.value(QStringLiteral("episode")).toString())
++            || !item.value(QStringLiteral("new")).isBool() || seen.contains(key)
++            || item.value(QStringLiteral("duration")).toInteger(-1) < 0 || item.value(QStringLiteral("published")).toInteger(-1) < 0) {
++            return false;
++        }
++        seen.insert(key);
++    }
++    QJsonArray baseline;
++    QList<qint64> markNew, markSeen;
++    bool retry = false;
++    for (const auto &value : items) {
++        const auto item = value.toObject();
++        QSqlQuery query;
++        query.prepare(QStringLiteral("SELECT feeduid FROM Feeds WHERE url=?;"));
++        query.addBindValue(item.value(QStringLiteral("podcast")).toString());
++        if (!query.exec()) { return false; }
++        if (!query.next()) { continue; }
++        const bool isNew = item.value(QStringLiteral("new")).toBool();
++        query.finish();
++        qint64 id = 0;
++        if (isNew) {
++            id = resolveEntry(item, imported);
++            if (id <= 0) { return false; }
++        } else {
++            query.prepare(QStringLiteral("SELECT e.entryuid FROM Entries e JOIN Feeds f ON f.feeduid=e.feeduid "
++                                         "JOIN Enclosures c ON c.entryuid=e.entryuid WHERE f.url=? AND ((?<>'' AND e.id=?) OR c.url=?) LIMIT 1;"));
++            query.addBindValue(item.value(QStringLiteral("podcast")).toString());
++            query.addBindValue(item.value(QStringLiteral("guid")).toString());
++            query.addBindValue(item.value(QStringLiteral("guid")).toString());
++            query.addBindValue(item.value(QStringLiteral("episode")).toString());
++            if (!query.exec()) { return false; }
++            if (!query.next()) { continue; }
++            id = query.value(0).toLongLong();
++        }
++        query.finish();
++        query.prepare(QStringLiteral("SELECT new,read,playposition,removed FROM Entries WHERE entryuid=?;"));
++        query.addBindValue(id);
++        if (!query.exec() || !query.next()) { return false; }
++        const bool current = query.value(0).toBool();
++        const bool read = query.value(1).toBool();
++        const int state = (current ? 1 : 0) | (read ? 2 : 0);
++        if (isNew) { baseline.append(item); }
++        if (state != before.states.value(id, state)
++            || (isNew && (read || query.value(2).toLongLong() > 0 || query.value(3).toBool()))) {
++            retry = true;
++            continue;
++        }
++        if (current != isNew) {
++            (isNew ? markNew : markSeen).append(id);
++        }
++    }
++    for (qint64 id : std::as_const(markNew)) { markSeen.removeAll(id); }
++    DataManager::instance().bulkMarkNew(true, markNew, false);
++    DataManager::instance().bulkMarkNew(false, markSeen, false);
++    for (const auto &ids : {markNew, markSeen}) {
++        for (qint64 id : ids) {
++            QSqlQuery query;
++            query.prepare(QStringLiteral("SELECT new FROM Entries WHERE entryuid=?;"));
++            query.addBindValue(id);
++            if (!query.exec() || !query.next() || query.value(0).toBool() != markNew.contains(id)) { return false; }
++        }
++    }
++    QSettings settings;
++    settings.beginGroup(group);
++    settings.setValue(QStringLiteral("inboxRevision"), response.value(QStringLiteral("revision")).toInteger());
++    settings.setValue(QStringLiteral("inboxItems"), QJsonDocument(baseline).toJson(QJsonDocument::Compact));
++    settings.sync();
++    if (retry) { Sync::instance().scheduleSync(); }
++    return settings.status() == QSettings::NoError;
++}
+ }
+ 
+ QueueSyncJob::QueueSyncJob(GPodder *gpodder, const QString &device, QObject *parent)
+@@ -153,9 +316,15 @@
+         payload.insert(QStringLiteral("base_revision"), state.contains(QStringLiteral("revision"))
+                            ? QJsonValue(state.value(QStringLiteral("revision")).toLongLong()) : QJsonValue(QJsonValue::Null));
+         payload.insert(QStringLiteral("items"), local);
++        InboxSnapshot inbox;
++        if (!inboxSnapshot(group, inbox)) {
++            fail(i18n("Could not read New episodes for synchronization."));
++            return;
++        }
++        payload.insert(QStringLiteral("inbox"), inbox.payload);
+         m_reply = m_gpodder->queueRequest(m_device, payload);
+         QNetworkReply *reply = m_reply;
+-        connect(reply, &QNetworkReply::finished, this, [this, reply, before, group]() {
++        connect(reply, &QNetworkReply::finished, this, [this, reply, before, group, inbox]() {
+             const auto error = reply->error();
+             const QString errorText = reply->errorString();
+             const QByteArray data = reply->readAll();
+@@ -218,6 +387,10 @@
+                 fail(i18n("Could not save the queue synchronization revision."));
+                 return;
+             }
++            if (!applyInbox(response.value(QStringLiteral("inbox")).toObject(), group, inbox, m_importedEpisodes)) {
++                fail(i18n("Could not synchronize New episodes."));
++                return;
++            }
+             emitResult();
+         });
+     });

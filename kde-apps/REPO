@@ -1178,11 +1178,13 @@ f:2316041323ed94a49e0fe4644668e9e5:kasts/.pkgfiles
 f:10b6bb52d76ffb397df5cc4d0d6af5ce:kasts/continue-listening.patch
 f:46b734bfca2aaba4458899a5263a0660:kasts/event-driven-sync.patch
 f:71b5d680ea8e86afac2244dea035eee6:kasts/fix-full-push-feed-url.patch
-f:1bcca0b042833a8beadd5d589711a913:kasts/CHANGELOG
+f:ef2486a4b08f03e50a113a2601b22508:kasts/CHANGELOG
 f:b6c6996c02273769c31a3bf321fc6144:kasts/live-playback-status.patch
 f:4eed4e9aa520f282d721eba5f3e1aac8:kasts/fix-subscription-removal.patch
+f:923cbeef0b5e26825f75bfd2b4b21adf:kasts/new-episode-inbox-sync.patch
 f:0d24fabd9ed788742b63575c3c15936d:kasts/automatic-library-sync.patch
-f:bd3abe93b1d32ce6d728a966884847b9:kasts/spkgbuild
+f:be8bf8dd1b6cbe42766032cd45ee974b:kasts/spkgbuild
+f:15c7f87263844df45b64adc9d897e8f2:kasts/continuous-incoming-sync.patch
 f:55b60480a4bc24688d67c3ea83aadd32:kasts/shared-queue-sync.patch
 f:e8cafe207a097ccaab73d6cfd71e6a76:kweathercore/CHANGELOG
 f:a6916ade788bb80b5ee9e24225bfed8c:kweathercore/spkgbuild

@@ -1,3 +1,5 @@
+2026-12-13: 26.12.0 release 11: Synchronize New episode flags with AntennaPod Inbox through Von Podcast Sync 1.1.11. Merge existing New lists on first sync, preserve played progress and queue order, and propagate dismissals without idle polling. Requires AntennaPod Queue Sync revision 8.
+
 2026-12-12: 26.12.0 release 10: Port shared queue, subscription removal, live playback status, automatic/event-driven synchronization and Continue Listening to the new model API and schema. Remove durationdb and alphabetical-count patches now included upstream; retain recovery of old missing-feed-URL actions. Preserve queue order and refresh imported entries. Seven retained patches apply with zero fuzz.
 
 2026-11-24: 26.08.3 release 9 - Add Continue listening sidebar for started, unfinished episodes.
@@ -530,3 +532,8 @@ Release=9
 
 Synopsis:
 Changed from version 26.08.3 to version 26.12.0
+
+26.12.0-12 (2026-12-13)
+- Receive personal-server library revisions automatically; download changed queue, Inbox, subscriptions and playback state while Kasts is open.
+- Check the small changes endpoint every five seconds, retry failures, and acknowledge only successfully applied snapshots.
+- Newly fetched episodes schedule synchronization; unchanged libraries do not trigger full-sync loops. Requires server 1.1.13 and Android revision 9 for automatic incoming updates on all clients.

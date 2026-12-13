@@ -3,7 +3,7 @@
 
 name=kasts
 version=26.12.0
-release=10
+release=12
 
 source="https://download.kde.org/stable/release-service/$version/src/${name}-$version.tar.xz
         fix-full-push-feed-url.patch
@@ -12,7 +12,9 @@ source="https://download.kde.org/stable/release-service/$version/src/${name}-$ve
         live-playback-status.patch
         automatic-library-sync.patch
         event-driven-sync.patch
-        continue-listening.patch"
+        continue-listening.patch
+        new-episode-inbox-sync.patch
+        continuous-incoming-sync.patch"
 options="!checksum"
 
 build() {
@@ -24,6 +26,8 @@ build() {
     patch --batch --forward --fuzz=0 -Np1 -i "$SRC/automatic-library-sync.patch" || return 1
     patch --batch --forward --fuzz=0 -Np1 -i "$SRC/event-driven-sync.patch" || return 1
     patch --batch --forward --fuzz=0 -Np1 -i "$SRC/continue-listening.patch" || return 1
+    patch --batch --forward --fuzz=0 -Np1 -i "$SRC/new-episode-inbox-sync.patch" || return 1
+    patch --batch --forward --fuzz=0 -Np1 -i "$SRC/continuous-incoming-sync.patch" || return 1
     plasma-package-installer
     cd build
     make DESTDIR="$PKG" install

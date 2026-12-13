@@ -1,0 +1,138 @@
+--- a/src/sync/sync.cpp
++++ b/src/sync/sync.cpp
+@@ -32,6 +32,7 @@
+ #include "audiomanager.h"
+ #include "database.h"
+ #include "datamanager.h"
++#include "fetcher.h"
+ #include "models/errorlogmodel.h"
+ #include "objectslogging.h"
+ #include "settingsmanager.h"
+@@ -71,6 +72,14 @@
+     connect(&m_autoSyncTimer, &QTimer::timeout, this, &Sync::runAutomaticSync);
+     connect(this, &Sync::syncEnabledChanged, this, &Sync::scheduleSync);
+     connect(this, &Sync::credentialsChanged, this, &Sync::scheduleSync);
++    m_changesTimer.setInterval(5000);
++    connect(&m_changesTimer, &QTimer::timeout, this, &Sync::checkIncomingChanges);
++    m_changesTimer.start();
++    connect(&Fetcher::instance(), &Fetcher::entriesAdded, this, [this](const QList<qint64> &entries) {
++        if (!entries.isEmpty()) {
++            scheduleSync();
++        }
++    });
+     retrieveCredentialsFromConfig();
+ 
+     qCDebug(kastsObjects) << "Sync constructed" << this;
+@@ -842,6 +851,8 @@
+     m_pendingAutomaticSync = false;
+     m_autoSyncTimer.stop();
+     m_syncStatus = status;
++    const qint64 startedRevision = m_seenRevision;
++    const QString startedScope = m_changesScope;
+ 
+     if (status == SyncUtils::SyncStatus::PushAllSync) {
+         retrieveAllLocalEpisodeStates();
+@@ -855,7 +866,7 @@
+         m_syncProgressText = message;
+         Q_EMIT syncProgressChanged();
+     });
+-    connect(syncJob, &SyncJob::finished, this, [this](KJob *job) {
++    connect(syncJob, &SyncJob::finished, this, [this, startedRevision, startedScope](KJob *job) {
+         if (job->error()) {
+             Q_EMIT error(ErrorLogModel::Type::SyncError,
+                          i18nc("@info:status Error message notification. First argument is an already translated error description; the second argument is the "
+@@ -871,6 +882,10 @@
+             m_autoSyncTimer.start(m_retrySeconds * 1000);
+             m_retrySeconds = qMin(300, m_retrySeconds * 2);
+         } else {
++            if (startedScope == m_changesScope) {
++                m_appliedRevision = startedRevision;
++            }
++            qCInfo(kastsSync) << "Sync completed; acknowledged server revision" << m_appliedRevision;
+             m_retrySeconds = 30;
+             if (m_pendingAutomaticSync) {
+                 m_autoSyncTimer.start(2000);
+@@ -893,6 +908,67 @@
+ void Sync::doSyncPushAll()
+ {
+     doSync(SyncStatus::PushAllSync, false);
++}
++
++void Sync::checkIncomingChanges()
++{
++    if (!m_syncEnabled || m_provider != Provider::GPodderNet || !m_gpodder || m_password.isEmpty()
++        || m_username.isEmpty() || m_changesBusy || !NetworkConnectionManager::instance().feedUpdatesAllowed()) {
++        return;
++    }
++    const QString scope = m_hostname + QLatin1Char('\n') + m_username;
++    if (scope != m_changesScope) {
++        m_changesScope = scope;
++        m_appliedRevision = -1;
++        m_seenRevision = -1;
++        m_changesRetryAfter = 0;
++    }
++    if (QDateTime::currentSecsSinceEpoch() < m_changesRetryAfter) {
++        return;
++    }
++    QUrl url(m_hostname);
++    if (!url.isValid() || url.host().isEmpty() || !url.userInfo().isEmpty()
++        || (url.scheme() != QLatin1String("http") && url.scheme() != QLatin1String("https"))) {
++        return;
++    }
++    QString path = url.path();
++    while (path.endsWith(QLatin1Char('/'))) {
++        path.chop(1);
++    }
++    url.setPath(path + QStringLiteral("/api/2/changes/") + m_username + QStringLiteral(".json"));
++    url.setQuery(QString());
++    url.setFragment(QString());
++    QNetworkRequest request(url);
++    request.setTransferTimeout(10000);
++    request.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
++    request.setRawHeader("Authorization", "Basic " + (m_username + QLatin1Char(':') + m_password).toUtf8().toBase64());
++    m_changesBusy = true;
++    QNetworkReply *reply = m_presenceNetwork->get(request);
++    connect(reply, &QNetworkReply::finished, this, [this, reply, scope]() {
++        m_changesBusy = false;
++        const int code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
++        const QJsonObject result = QJsonDocument::fromJson(reply->readAll()).object();
++        reply->deleteLater();
++        if (scope != m_hostname + QLatin1Char('\n') + m_username || !m_syncEnabled) {
++            return;
++        }
++        if (code == 404 || code == 501) {
++            m_changesRetryAfter = QDateTime::currentSecsSinceEpoch() + 60;
++            return;
++        }
++        const auto value = result.value(QStringLiteral("revision"));
++        if (code != 200 || result.value(QStringLiteral("protocol")).toString() != QLatin1String("vonchanges-v1")
++            || !value.isDouble() || value.toDouble(-1) < 0) {
++            m_changesRetryAfter = QDateTime::currentSecsSinceEpoch() + 15;
++            qCWarning(kastsSync) << "Incoming change check failed, HTTP" << code << "; retrying";
++            return;
++        }
++        m_seenRevision = value.toInteger(-1);
++        if (m_seenRevision != m_appliedRevision && !m_pendingAutomaticSync && m_syncStatus == SyncStatus::NoSync) {
++            qCInfo(kastsSync) << "Receiving server change revision" << m_seenRevision;
++            scheduleSync();
++        }
++    });
+ }
+ 
+ void Sync::scheduleSync()
+--- a/src/sync/sync.h
++++ b/src/sync/sync.h
+@@ -131,6 +131,13 @@
+ private:
+     Sync();
+ 
++    void checkIncomingChanges();
++    QTimer m_changesTimer;
++    bool m_changesBusy = false;
++    qint64 m_changesRetryAfter = 0;
++    qint64 m_seenRevision = -1;
++    qint64 m_appliedRevision = -1;
++    QString m_changesScope;
+     void runAutomaticSync();
+     QTimer m_autoSyncTimer;
+     bool m_pendingAutomaticSync = false;
