@@ -1,3 +1,5 @@
+2026-12-12: 26.12.0 release 2: Update the stale 26.08.3 recipe to the official KDE Gear 26.12.0 release (KPim6MailTransport 6.9.0), satisfying messagelib 26.12.0. Keep ksmtp and libkgapi dependencies so Scratch upgrades them first. No source patches or lowered dependency requirements.
+
 Date: Thu May 13 00:01:37 EDT 2021
 
 name=kmailtransport

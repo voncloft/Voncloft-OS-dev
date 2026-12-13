@@ -3,7 +3,7 @@
 
 name=mpc-client
 _name=mpc
-version=0.35
+version=0.36
 release=1
 source="https://www.musicpd.org/download/$_name/${version%.*}/$_name-$version.tar.xz"
 

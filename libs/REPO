@@ -444,8 +444,8 @@ f:bfcd505f1e863d4c5ea385e2064a1198:libdvdnav/CHANGELOG
 f:eac54458106d8f75833e611a07229183:libdvdnav/spkgbuild
 f:ece27110e64d0af65aed2817b8d63846:kddockwidgets/spkgbuild
 f:b712cdb4d2e39ccfc35f11e8cbea0154:aubio/spkgbuild
-f:8487f5376636dbf474f02394ed815973:libmpdclient/CHANGELOG
-f:038139816fb2dba4d450bd81e0ad6a64:libmpdclient/spkgbuild
+f:002ba4d3b16c7c17fb4212321d89794e:libmpdclient/CHANGELOG
+f:d2245f82e19ad5a415641b7d97b34edf:libmpdclient/spkgbuild
 f:3dd4f5279360f2701bdbaf89ff53bd72:libmygpo-qt5/.pkgfiles
 f:1e4a12cb6bfe354c6fa77b7f189dae32:libmygpo-qt5/CHANGELOG
 f:2e18ab2f03aaf7c42fb88119e26fccd9:libmygpo-qt5/spkgbuild

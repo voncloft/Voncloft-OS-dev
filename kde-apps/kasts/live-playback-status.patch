@@ -1,3 +1,5 @@
+diff --git a/src/sync/sync.cpp b/src/sync/sync.cpp
+index 9571585c4dae128e8f6f79af24ede2a67bc9fcc7..e3cedc62b4746a00c9f1182f04000d0fc02c0c90 100644
 --- a/src/sync/sync.cpp
 +++ b/src/sync/sync.cpp
 @@ -9,6 +9,13 @@
@@ -14,7 +16,7 @@
  #include <QDir>
  #include <QFile>
  #include <QFileInfo>
-@@ -50,7 +57,87 @@
+@@ -49,6 +56,21 @@ Sync::Sync()
      connect(this, &Sync::error, &ErrorLogModel::instance(), &ErrorLogModel::monitorErrorMessages);
      connect(&AudioManager::instance(), &AudioManager::playbackStateChanged, this, &Sync::doQuickSync);
  
@@ -30,12 +32,16 @@
 +    presenceTimer->setInterval(15000);
 +    connect(presenceTimer, &QTimer::timeout, this, &Sync::reportPlaybackStatus);
 +    connect(&AudioManager::instance(), &AudioManager::playbackStateChanged, this, &Sync::reportPlaybackStatus);
-+    connect(&AudioManager::instance(), &AudioManager::entryChanged, this, &Sync::reportPlaybackStatus);
++    connect(&AudioManager::instance(), &AudioManager::entryuidChanged, this, &Sync::reportPlaybackStatus);
 +    connect(this, &Sync::syncEnabledChanged, this, [this]() { m_presenceRetryAfter = 0; reportPlaybackStatus(); });
 +    presenceTimer->start();
      retrieveCredentialsFromConfig();
-+}
-+
+ 
+     qCDebug(kastsObjects) << "Sync constructed" << this;
+@@ -59,6 +81,71 @@ Sync::~Sync()
+     qCDebug(kastsObjects) << "Sync destructed" << this;
+ }
+ 
 +void Sync::reportPlaybackStatus()
 +{
 +    if (!m_syncEnabled || m_provider != Provider::GPodderNet || m_hostname.isEmpty() || m_username.isEmpty() || m_password.isEmpty()
@@ -99,21 +105,25 @@
 +        }
 +        reply->deleteLater();
 +    });
- }
- 
++}
++
  void Sync::retrieveCredentialsFromConfig()
+ {
+     if (!SettingsManager::self()->syncEnabled()) {
+diff --git a/src/sync/sync.h b/src/sync/sync.h
+index c8c4b23d3cd236e2494ce1c15d720441e5d7eaa7..f4ec59016c31243e723a5b11fe7c44d0621016b3 100644
 --- a/src/sync/sync.h
 +++ b/src/sync/sync.h
-@@ -11,6 +11,8 @@
- #include <QQmlEngine>
+@@ -12,6 +12,8 @@
  
  #include <KFormat>
-+
-+#include <QNetworkAccessManager>
  
- #include "error.h"
++#include <QNetworkAccessManager>
++
+ #include "models/errorlogmodel.h"
  #include "sync/syncutils.h"
-@@ -125,6 +127,12 @@
+ 
+@@ -126,6 +128,12 @@ Q_SIGNALS:
  private:
      Sync();
  
@@ -126,7 +136,7 @@
      void clearSettings();
      void savePasswordToKeyChain(const QString &username, const QString &password);
      void savePasswordToFile(const QString &username, const QString &password);
-@@ -139,13 +147,13 @@
+@@ -140,13 +148,13 @@ private:
  
      GPodder *m_gpodder = nullptr;
  

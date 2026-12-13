@@ -129,8 +129,8 @@ f:abeeec277ba0f1e2615d90af52d39ff6:protobuf/CHANGELOG
 f:b6554264d21f5f0c2a4304b9cd940545:protobuf/spkgbuild
 f:5805db308919e069fb22e5c2344d78a4:protobuf/override
 f:6ff71127c7599566c93c7f5e4f9ec15a:extra-cmake-modules/.pkgfiles
-f:092837edb81c703ae24fe1fea43e2ead:extra-cmake-modules/CHANGELOG
-f:1a2671106f8a227a6c4b78289dc39f44:extra-cmake-modules/spkgbuild
+f:2183c4b55ae768b807df023010e69bfc:extra-cmake-modules/CHANGELOG
+f:1810f0be1942c9eb36b277dd9a9067ab:extra-cmake-modules/spkgbuild
 f:0cba16b1f3c202c85a0125b2b113fbc2:gtk-engines/CHANGELOG
 f:c21d2831f7dd452853cc84b07b94ab92:gtk-engines/spkgbuild
 f:5d88d18f1a9fed0588546a6eadb659a9:screenfetch/.pkgfiles
@@ -218,9 +218,9 @@ f:da1b5902f72a6c090245f59a03f70cc0:ncdu/.pkgfiles
 f:002e9e75bec3c438a483188239234c4d:ncdu/CHANGELOG
 f:4976ceaca0aba4697c0460f2955d0a95:ncdu/spkgbuild
 f:955fe04a643d009e711c09e943166854:chatgpt-desktop/.pkgfiles
-f:38040b93fa0e27224be4a780f03f8373:chatgpt-desktop/CHANGELOG
+f:243d2d431ae0e82fa811ee56f0541879:chatgpt-desktop/CHANGELOG
 f:ecc63553466d7d6321650763d35c9cfe:chatgpt-desktop/fetch-source.py
-f:33e5245774ea7ad0726942e785208caa:chatgpt-desktop/spkgbuild
+f:8c89d7cacb705fe5e928f43119fed805:chatgpt-desktop/spkgbuild
 f:564b761682562cfcdf0e3c62c8d2b870:chatgpt-desktop/override
 f:64040a51058c820808dc5643c166221a:qemu/.pkgfiles
 f:29b0e50b0a3e94862914cc34e3673024:qemu/CHANGELOG
@@ -326,8 +326,8 @@ f:99f2867339f57ec1fa3b6cec25202e30:gtk2/CHANGELOG
 f:bb0ad7d077d5a01e5aa061e1662d37fa:gtk2/post-install.sh
 f:40a8e95eb14b52fa809ef65958f9b492:gtk2/spkgbuild
 f:633bae522b47c51f89fbd8da859bac05:kicad-library/.pkgfiles
-f:5b274d88a94a033dbf0effab4bf22984:kicad-library/CHANGELOG
-f:710baca6582954c0ea83b29e6424ec38:kicad-library/spkgbuild
+f:b84c53fdfda507ba9911f7441581605c:kicad-library/CHANGELOG
+f:b04a33e03a25a699a70603140bd95f32:kicad-library/spkgbuild
 f:9d80ef7c1067b1fa3d9d3291c4dd5997:kicad-library/override
 f:adb57a225085067f2252941d51cdcf4f:gtk4/.pkgfiles
 f:b0d6288d71fdb043416a791813e559d4:gtk4/CHANGELOG

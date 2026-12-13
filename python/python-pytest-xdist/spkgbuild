@@ -2,7 +2,7 @@
 # depends : python-execnet python-psutil python-pytest-forked
 
 name=python-pytest-xdist
-version=3.8.0
+version=3.9.0
 release=1
 
 _name=${name#python-}

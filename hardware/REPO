@@ -52,8 +52,8 @@ f:019f22a3167099d63a9f049919eb68fc:xf86-input-evdev/.pkgfiles
 f:385fb160f9036d5af18e4bca8b5dee7a:xf86-input-evdev/CHANGELOG
 f:10df1e139663b37b8de4c0e18ab3074e:xf86-input-evdev/spkgbuild
 f:c6ef6f33520abab19da3bd3429648377:xf86-input-vmmouse/readme
-f:7b6b362429443aeaa071fc0cff4975e6:xf86-input-vmmouse/CHANGELOG
-f:eb706a2c769a23027e87081315736394:xf86-input-vmmouse/spkgbuild
+f:dc3683807ad88ab2f9e6445e66af3332:xf86-input-vmmouse/CHANGELOG
+f:288879f4c83e2df3e199bbd516c7d4f9:xf86-input-vmmouse/spkgbuild
 f:56d1f29326e46c27e6a11cbd8123698b:xf86-video-ati/CHANGELOG
 f:829bfaed9ec97566106ce7103cdff340:xf86-video-ati/spkgbuild
 f:62fc4c83ff0b3c18fd880f060f1e8f08:vdpauinfo/CHANGELOG
@@ -65,8 +65,8 @@ f:b7f83e000c8737cc977adbfb07254320:xf86-input-libinput/CHANGELOG
 f:aec59ba10433a2af7c341a7f33bb6231:xf86-input-libinput/spkgbuild
 f:1beaead19e06f188db1471e07ae9cdb1:xf86-input-libinput/override
 f:8e3e55061c94c08c868ea45ebe082444:xf86-input-synaptics/50-synaptics.conf
-f:8b8e01ae1d50726314fbcb7bdb11f389:xf86-input-synaptics/CHANGELOG
-f:3bdbfd1fa424ed8ba948656152d7bef1:xf86-input-synaptics/spkgbuild
+f:dd84c32bd9985e5a0a7805f2c6476e3a:xf86-input-synaptics/CHANGELOG
+f:bd00e984812868a693d7af15217ac617:xf86-input-synaptics/spkgbuild
 f:1c91f84d225734df0195cb8022f2c8fb:mesa/CHANGELOG
 f:e404b406b86cbfab2be70facdc1a3382:mesa/mesa-32.ini
 f:0d535b54b9ba676a44d4186a00666a61:mesa/spkgbuild

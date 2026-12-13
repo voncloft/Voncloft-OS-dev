@@ -1,3 +1,5 @@
+2026-12-12: 26.12.0 release 10: Port shared queue, subscription removal, live playback status, automatic/event-driven synchronization and Continue Listening to the new model API and schema. Remove durationdb and alphabetical-count patches now included upstream; retain recovery of old missing-feed-URL actions. Preserve queue order and refresh imported entries. Seven retained patches apply with zero fuzz.
+
 2026-11-24: 26.08.3 release 9 - Add Continue listening sidebar for started, unfinished episodes.
 Date: Thu May 13 00:01:36 EDT 2021
 

@@ -1,14 +1,24 @@
+diff --git a/src/datamanager.cpp b/src/datamanager.cpp
+index 046c05ea8a68dd64a3464daedab9491756292544..277e978dc429b9974ad1a031cac3f290206d8324 100644
 --- a/src/datamanager.cpp
 +++ b/src/datamanager.cpp
-@@ -156,6 +156,7 @@
-     for (Feed *feed : feeds) {
-         if (feed) {
-             const qint16 feeduid = feed->feeduid();
-+            const QString feedUrl = feed->url();
+@@ -152,12 +152,14 @@ void DataManager::removeFeeds(const QList<qint64> &feeduids) const
  
-             qCDebug(kastsDataManager) << "deleting feed" << feeduid << "with url" << feeduid;
+             // Get required info for feed to be able to remove it
+             QString feedDirName;
++            QString feedUrl;
+             QSqlQuery query;
+-            query.prepare(QStringLiteral("SELECT dirname FROM Feeds WHERE feeduid=:feeduid;"));
++            query.prepare(QStringLiteral("SELECT dirname, url FROM Feeds WHERE feeduid=:feeduid;"));
+             query.bindValue(QStringLiteral(":feeduid"), feeduid);
+             Database::instance().execute(query);
+             while (query.next()) {
+                 feedDirName = query.value(QStringLiteral("dirname")).toString();
++                feedUrl = query.value(QStringLiteral("url")).toString();
+             }
+             query.finish();
  
-@@ -243,7 +244,7 @@
+@@ -226,7 +228,7 @@ void DataManager::removeFeeds(const QList<qint64> &feeduids) const
  
              // Save this action to the database (including timestamp) in order to be
              // able to sync with remote services
@@ -17,20 +27,11 @@
  
              Q_EMIT feedRemoved(feeduid);
          }
---- a/src/sync/sync.h
-+++ b/src/sync/sync.h
-@@ -96,7 +96,7 @@
- 
-     // Next are some generic methods to store and apply local changes to be synced
-     void storeAddFeedAction(const QString &url);
--    void storeRemoveFeedAction(const qint64 &feeduid);
-+    void storeRemoveFeedAction(const qint64 &feeduid, const QString &url);
-     void storePlayedEpisodeActions(const QList<qint64> &entryuids);
-     void storePlayEpisodeActions(const QList<qint64> &entryuids, const QList<qint64> &startPositions, const QList<qint64> &endPositions);
-     void applySubscriptionChangesLocally(const QStringList &addList, const QStringList &removeList);
+diff --git a/src/sync/sync.cpp b/src/sync/sync.cpp
+index 49ae95948d7e9df133944058467d3e65334bf173..9571585c4dae128e8f6f79af24ede2a67bc9fcc7 100644
 --- a/src/sync/sync.cpp
 +++ b/src/sync/sync.cpp
-@@ -959,15 +959,14 @@
+@@ -939,15 +939,14 @@ void Sync::storeAddFeedAction(const QString &url)
      }
  }
  
@@ -49,31 +50,35 @@
          query.bindValue(QStringLiteral(":action"), QStringLiteral("remove"));
          query.bindValue(QStringLiteral(":timestamp"), QDateTime::currentSecsSinceEpoch());
          Database::instance().execute(query);
---- a/src/sync/syncjob.h
-+++ b/src/sync/syncjob.h
-@@ -64,6 +64,7 @@
-     void doForceSync(); // force a full re-sync with the server; discarding local eposide acions
-     void doQuickSync(); // only upload pending local episode actions; intended to be run directly after an episode action has been created
+diff --git a/src/sync/sync.h b/src/sync/sync.h
+index b6b8272bbb8421256a6780f66b80504d52219fc1..c8c4b23d3cd236e2494ce1c15d720441e5d7eaa7 100644
+--- a/src/sync/sync.h
++++ b/src/sync/sync.h
+@@ -97,7 +97,7 @@ public:
  
-+    void uploadQuickEpisodeActions();
-     void syncSubscriptions();
-     void uploadSubscriptions(const QStringList &localAddFeedUrlList, const QStringList &localRemoveFeedUrlList);
-     void fetchModifiedSubscriptions();
+     // Next are some generic methods to store and apply local changes to be synced
+     void storeAddFeedAction(const QString &url);
+-    void storeRemoveFeedAction(const qint64 &feeduid);
++    void storeRemoveFeedAction(const qint64 &feeduid, const QString &url);
+     void storePlayedEpisodeActions(const QList<qint64> &entryuids);
+     void storePlayEpisodeActions(const QList<qint64> &entryuids, const QList<qint64> &startPositions, const QList<qint64> &endPositions);
+     void applySubscriptionChangesLocally(const QStringList &addList, const QStringList &removeList);
+diff --git a/src/sync/syncjob.cpp b/src/sync/syncjob.cpp
+index 643fdf14781b54456daf8bdee25e5480c6235302..0dca742dc85578861040be2305a4d96cf42aa5ff 100644
 --- a/src/sync/syncjob.cpp
 +++ b/src/sync/syncjob.cpp
-@@ -165,7 +165,10 @@
+@@ -165,7 +165,10 @@ void SyncJob::doQuickSync()
      QStringList removeList = localChanges.second;
      removeSubscriptionChangeConflicts(addList, removeList);
      uploadSubscriptions(addList, removeList);
--
 +}
-+
+ 
 +void SyncJob::uploadQuickEpisodeActions()
 +{
      // Quick sync of local episodeActions
      // store these actions in member variable to be able to delete these exact same changes from DB when processed
      m_localEpisodeActions = getLocalEpisodeActions();
-@@ -347,6 +350,8 @@
+@@ -347,6 +350,8 @@ void SyncJob::uploadSubscriptions(const QStringList &localAddFeedUrlList, const
          // if this is not a quick upload only sync, continue with the feed updates
          if (m_syncStatus != SyncStatus::UploadOnlySync) {
              QTimer::singleShot(0, this, &SyncJob::fetchModifiedSubscriptions);
@@ -82,7 +87,7 @@
          }
  
          // Delete the uploaded changes from the database
-@@ -397,6 +402,8 @@
+@@ -397,6 +402,8 @@ void SyncJob::uploadSubscriptions(const QStringList &localAddFeedUrlList, const
  
              if (m_syncStatus != SyncStatus::UploadOnlySync) {
                  QTimer::singleShot(0, this, &SyncJob::fetchModifiedSubscriptions);
@@ -91,3 +96,15 @@
              }
          });
      }
+diff --git a/src/sync/syncjob.h b/src/sync/syncjob.h
+index f41e4a055fb682f1ed4379903dc64a6dd3c456dc..8d8d858dd699b898644e8388c9553b3a2c920a17 100644
+--- a/src/sync/syncjob.h
++++ b/src/sync/syncjob.h
+@@ -64,6 +64,7 @@ private:
+     void doForceSync(); // force a full re-sync with the server; discarding local eposide acions
+     void doQuickSync(); // only upload pending local episode actions; intended to be run directly after an episode action has been created
+ 
++    void uploadQuickEpisodeActions();
+     void syncSubscriptions();
+     void uploadSubscriptions(const QStringList &localAddFeedUrlList, const QStringList &localRemoveFeedUrlList);
+     void fetchModifiedSubscriptions();

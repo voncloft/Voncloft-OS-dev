@@ -2,7 +2,7 @@
 # depends : capnproto python
 
 name=python-pycapnp
-version=2.2.4
+version=2.3.0
 release=1
 
 _name=${name#python-}

@@ -937,8 +937,8 @@ f:ddf7ebbd8c99b97350ee22ed5236e668:grantlee/.pkgfiles
 f:dd9ac2c531f2ab9ceffff1deda89c70c:grantlee/3a5fc7662da3261be6496611900c095844e56ab1.patch
 f:6eb19abf44d37277decfde11d8f34538:grantlee/spkgbuild
 f:34c86c5747ee2220f7ce8f2d5d44449c:valgrind/.pkgfiles
-f:3915caa759aebd7af412648d6a4a1be5:valgrind/CHANGELOG
-f:ff20332ebda972f0440a87b78ee28fd3:valgrind/spkgbuild
+f:c26ffc56e9b5e826d0c01ee4ea5ce83e:valgrind/CHANGELOG
+f:2fb751d0aca83cd9fe321a2798cac2ab:valgrind/spkgbuild
 f:b4a67df106ac3c22869809589a45fb59:bash-completion/.pkgfiles
 f:5d15bfd4cbd46defb0ce6d2646789858:bash-completion/.nanorc
 f:325ff68a73f2bbda1fbf8d5d735030b2:bash-completion/.profile
@@ -1076,8 +1076,8 @@ f:7276bb9da01de42514ffe325b938e20a:xapian/override
 f:f895bcaef6f2540121e34c8ff25eb6ec:osx-arc-theme/spkgbuild
 f:18ecd4a2ba5c985d23795920bbc46b9a:osx-arc-theme/override
 f:220b5386a55f7490935d047b98877ed5:mpc-client/.pkgfiles
-f:a71dfefd15b26f3076797926bd00124d:mpc-client/CHANGELOG
-f:bf220640f0f4285383cc4d77a5751ced:mpc-client/spkgbuild
+f:1a4185dbb1cfc7a301e8a538bff3d6cf:mpc-client/CHANGELOG
+f:58dccef4436ba6670b3ce9497d3d5914:mpc-client/spkgbuild
 f:241b5901a1139759c217bbf2c5bfde1e:mpc-client/override
 f:7bc5a27c8b4854039d88e2b23b75ebbe:lsb-release/.pkgfiles
 f:7ea647550690d98f1d4a6c4dcef59897:lsb-release/lsb-release
@@ -1167,8 +1167,8 @@ f:788d394afd7c31f05456cf5dafe29f62:boost/CHANGELOG
 f:1776dd1c851395cf5078f441774ffec7:boost/spkgbuild
 f:3fb4e49b3cdcfd582f66518f6f1a1060:boost/override
 f:782559ddc05a71495dd0286b92312ad7:conky/.pkgfiles
-f:a9c9228a62ae61339f15fea649d9ef7a:conky/CHANGELOG
-f:2a5340e4eedeefdcec513961571a905b:conky/spkgbuild
+f:729e266e5e9aa1685addcfdb05646d92:conky/CHANGELOG
+f:3aca83da961ce0645449be97dd64862d:conky/spkgbuild
 f:b4ae39ab442b1a522f20c67efb2ccf9f:elinks/spkgbuild
 f:d42500b7a326a548fa0b631fb5b280a3:elinks/override
 f:c580262d1326041f784374916b4801b0:simplescreenrecorder/CHANGELOG
@@ -1209,8 +1209,8 @@ f:d50fab0327fcb05d782da4256833acf1:update-repo/.checksums
 f:6b9fec89392cad502d89f69f3d87147a:viewnior/CHANGELOG
 f:9dec777b838e2bcb16dedaa1d4d9a6bf:viewnior/spkgbuild
 f:3db606db50137ad150a0577af5d717de:enchant/.pkgfiles
-f:6c47f3ae792b3fa643c64824d9accf33:enchant/CHANGELOG
-f:60366c327278fc28009c02cca257b23c:enchant/spkgbuild
+f:72d98e572200c74eb258f14afa586ea9:enchant/CHANGELOG
+f:cda777998c3ef3efa38d76604344b645:enchant/spkgbuild
 f:962fa86826979065d6f22dee47f3ed91:enchant/override
 f:4f61bbd62f35116617f94a071e764dcf:talloc/.pkgfiles
 f:e1851fc0fbb9534da0b6df4b0a4e1775:talloc/CHANGELOG
@@ -1589,8 +1589,8 @@ f:304b13f017ccc3126a0a6fc7a17e61db:grsync/gtk3-port.patch
 f:44f0445ab09b774e045628aa393394b9:grsync/CHANGELOG
 f:74c2fe5801060748269a3fe488f27b55:grsync/spkgbuild
 f:2f82d018eb036ca3a2b66b68ad52ef63:grsync/override
-f:964e22db9c1e935b76f1f67dc3e30796:wxgtk3/CHANGELOG
-f:b971109c3d2459ec935325ee391beb52:wxgtk3/spkgbuild
+f:fe3d806c8308b9b0649fb0e7b565f4f5:wxgtk3/CHANGELOG
+f:e6c5470547c2729a31f0c6042f3aca9b:wxgtk3/spkgbuild
 f:e71ac89e0ed2562d821cfbf1263ce4cb:wxgtk3/make-abicheck-non-fatal.patch
 f:5144db5ccd5d2376b60616da9601bbaa:zsh/CHANGELOG
 f:16281798e9d7e95ab09cf94a67820613:zsh/post-install.sh
@@ -1615,8 +1615,8 @@ f:9c51ee2b6b5ba6274ffde49da460edb2:timeshift/CHANGELOG
 f:812599a01fb5f6def7cf97e8205c6c7c:timeshift/spkgbuild
 f:e3bd5b06dde61c5aaf4d411141532b6f:dontpanic/spkgbuild
 f:e1e86b8aa37ef9b40ce0968d79fd5efd:notification-daemon/spkgbuild
-f:e06616cc19d6d0f24eb0d73b918aae66:fdupes/CHANGELOG
-f:15c3ee2bde9783b6d74d33502cfc5af0:fdupes/spkgbuild
+f:fcf9025010d66319df0992b83adcb69f:fdupes/CHANGELOG
+f:7e6073dd4206e485188bb4e9c7930054:fdupes/spkgbuild
 f:071b123ff5ff140bccee62a5b403088a:docbook-xsl/.pkgfiles
 f:8457bd6ee6b06fbc6dc540e1b096f766:docbook-xsl/docbook-xsl-stack_fix-1.patch
 f:0448705cc4f3680da4c637c24be389d0:docbook-xsl/post-install.sh
@@ -1672,8 +1672,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:9b841b2ebdcf42a2367e0da29c942455:flex/CHANGELOG
-f:851adb68ca369a28abedca7061efed61:flex/spkgbuild
+f:b962d9adcbf2870da83024f3269da318:flex/CHANGELOG
+f:a05dfaa2a609e1dae83398a6388ed475:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:bbd7efe6783844098885cdaffa81adcb:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1892,8 +1892,8 @@ f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild
 f:b59d5df853db897e4147a2a4c45a6d1f:faad2/override
-f:ef3a050485fe1b5d5b2da704c981a1ff:hugo/CHANGELOG
-f:268f018d98e517dceeee41415d35a3bd:hugo/spkgbuild
+f:1eacb29045636240dd2bb1b808ff18c7:hugo/CHANGELOG
+f:b96e5f06ab9dd417cc9ebd5fcc048159:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG

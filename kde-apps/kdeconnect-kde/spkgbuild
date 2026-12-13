@@ -3,17 +3,15 @@
 
 name=kdeconnect-kde
 version=26.12.0
-release=2
+release=3
 backup="etc/ufw/applications.d/kdeconnect etc/xdg/autostart/org.kde.kdeconnect.daemon.desktop"
 
-source="https://download.kde.org/stable/release-service/$version/src/${name}-$version.tar.xz
-        configurable-udev-directory.patch"
+source="https://download.kde.org/stable/release-service/$version/src/${name}-$version.tar.xz"
 options="!checksum"
 
 build() {
     cd "kdeconnect-kde-$version"
-    patch --fuzz=0 -p1 < "$SRC/configurable-udev-directory.patch"
-    plasma-package-installer -DUDEVDIR=/usr/lib/udev
+    plasma-package-installer
     cd build
     make DESTDIR="$PKG" install
 }

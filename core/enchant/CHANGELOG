@@ -267,3 +267,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 2.8.10 to version 2.8.21
+
+----------------------------------------------------------------
+
+Date: Sun Dec 13 03:08:07 AM EST 2026
+
+Version=2.8.22
+Release=2
+
+Synopsis:
+Changed from version 2.8.21 to version 2.8.22

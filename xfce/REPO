@@ -51,8 +51,8 @@ d:orage
 d:thunar-volman
 f:2cb881411248f6456603c427bbe17a1a:xfce4-eyes-plugin/CHANGELOG
 f:b3ba295c70ebda5471f77acbeafe8a64:xfce4-eyes-plugin/spkgbuild
-f:a324fad7faa86c49cdac1f921bc962d6:thunar/CHANGELOG
-f:f5c7b0b4e037a74c14e9f32b37fa18f5:thunar/spkgbuild
+f:05ce6ed0d090e160abb214a3bde29ddf:thunar/CHANGELOG
+f:8b3bcd6fdf7ee1554780c476673ffa74:thunar/spkgbuild
 f:d16deaaaffcc74d5e1904fa47901fe19:xfce4-netload-plugin/CHANGELOG
 f:c149fd42bd154f4412857201c648f127:xfce4-netload-plugin/spkgbuild
 f:59d5f8a4ced1f570b76508771a4fc975:xfce4-screenshooter/CHANGELOG

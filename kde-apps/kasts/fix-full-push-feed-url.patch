@@ -1,20 +1,8 @@
---- a/src/sync/sync.cpp
-+++ b/src/sync/sync.cpp
-@@ -1091,7 +1091,10 @@
-     QList<SyncUtils::EpisodeAction> actions;
- 
-     QSqlQuery query;
--    query.prepare(QStringLiteral("SELECT * FROM Enclosures INNER JOIN Entries ON Enclosures.entryuid = Entries.entryuid;"));
-+    query.prepare(QStringLiteral("SELECT Entries.entryuid, Entries.feeduid, Entries.id, Entries.read, Enclosures.url, "
-+                                 "Enclosures.duration, Enclosures.playposition, Feeds.url AS feed "
-+                                 "FROM Enclosures INNER JOIN Entries ON Enclosures.entryuid = Entries.entryuid "
-+                                 "INNER JOIN Feeds ON Feeds.feeduid = Entries.feeduid;"));
-     Database::instance().execute(query);
-     while (query.next()) {
-         qulonglong position_sec = query.value(QStringLiteral("playposition")).toInt() / 1000;
+diff --git a/src/sync/syncjob.cpp b/src/sync/syncjob.cpp
+index 4757cd315d5561d66c4c015fd807a3ccf6a23308..4c6a14afbe5af098391b3cd2e36859a625d1d194 100644
 --- a/src/sync/syncjob.cpp
 +++ b/src/sync/syncjob.cpp
-@@ -768,6 +768,11 @@
+@@ -768,6 +768,11 @@ QList<EpisodeAction> SyncJob::getLocalEpisodeActions() const
  {
      QList<EpisodeAction> localEpisodeActions;
      QSqlQuery query;

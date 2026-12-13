@@ -1,13 +1,17 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index f8a8c0e0a4c59d50713b0157eb3ff5c30ec01fd9..edca3418d9a37f9b951ab0ba9464b23ad25cbc4d 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -96,6 +96,7 @@
+@@ -98,6 +98,7 @@ qt_add_qml_module(kasts URI org.kde.kasts
          qml/Mobile/BottomToolbar.qml
          qml/QueuePage.qml
          qml/EpisodeListPage.qml
 +        qml/ContinueListeningPage.qml
-         qml/DownloadListPage.qml
          qml/ErrorList.qml
          qml/ErrorListOverlay.qml
+         qml/GenericHeader.qml
+diff --git a/src/models/episodeproxymodel.cpp b/src/models/episodeproxymodel.cpp
+index 6025e0026c70d62180be8b1e4859911a7d0a6342..466a93ab3a4caf978fdcf1e691d05db06627ea2c 100644
 --- a/src/models/episodeproxymodel.cpp
 +++ b/src/models/episodeproxymodel.cpp
 @@ -5,10 +5,51 @@
@@ -27,7 +31,7 @@
 +    connect(&DataManager::instance(), &DataManager::entryReadStatusChanged, this, &EpisodeProxyModel::refreshContinueListening);
 +    connect(&DataManager::instance(), &DataManager::enclosureDurationsChanged, this, &EpisodeProxyModel::refreshContinueListening);
 +    connect(m_episodeModel, &QAbstractItemModel::modelReset, this, &EpisodeProxyModel::refreshContinueListening);
- }
++}
 +
 +void EpisodeProxyModel::setContinueListening(bool enabled)
 +{
@@ -45,8 +49,8 @@
 +    if (m_continueListening) {
 +        QSqlQuery query;
 +        query.prepare(QStringLiteral("SELECT DISTINCT Entries.entryuid FROM Entries JOIN Enclosures ON Entries.entryuid=Enclosures.entryuid "
-+                                     "WHERE Entries.read=0 AND Enclosures.playposition>0 "
-+                                     "AND (Enclosures.duration<=0 OR Enclosures.playposition<Enclosures.duration*1000)"));
++                                     "WHERE Entries.read=0 AND Entries.playposition>0 AND Entries.removed=0 "
++                                     "AND (Enclosures.duration<=0 OR Entries.playposition<Enclosures.duration*1000)"));
 +        Database::instance().execute(query);
 +        while (query.next()) {
 +            m_unfinished.insert(query.value(0).toLongLong());
@@ -61,7 +65,9 @@
 +        return false;
 +    }
 +    return AbstractEpisodeProxyModel::filterAcceptsRow(row, parent);
-+}
+ }
+diff --git a/src/models/episodeproxymodel.h b/src/models/episodeproxymodel.h
+index 9eefe9dba016951b7e9f1ce69c86d6256d167ec9..1673a802dbfedb1d318588e3e562d0d12b990774 100644
 --- a/src/models/episodeproxymodel.h
 +++ b/src/models/episodeproxymodel.h
 @@ -7,6 +7,7 @@
@@ -72,7 +78,7 @@
  #include <QQmlEngine>
  
  #include "models/abstractepisodeproxymodel.h"
-@@ -16,10 +17,19 @@
+@@ -16,10 +17,19 @@ class EpisodeProxyModel : public AbstractEpisodeProxyModel
  {
      Q_OBJECT
      QML_ELEMENT
@@ -92,6 +98,9 @@
 +    QSet<qint64> m_unfinished;
      EpisodeModel *m_episodeModel;
  };
+diff --git a/src/qml/ContinueListeningPage.qml b/src/qml/ContinueListeningPage.qml
+new file mode 100644
+index 0000000000000000000000000000000000000000..e311c0b2c1b732c73c2d78f1dc886bb3be895a12
 --- /dev/null
 +++ b/src/qml/ContinueListeningPage.qml
 @@ -0,0 +1,28 @@
@@ -123,20 +132,22 @@
 +        }
 +    }
 +}
+diff --git a/src/qml/KastsGlobalDrawer.qml b/src/qml/KastsGlobalDrawer.qml
+index ab4181d961e61ec5b34de86235e685afec170760..28dc6a47a237a6207e9ea6cff7a4dd4f3f78cb13 100644
 --- a/src/qml/KastsGlobalDrawer.qml
 +++ b/src/qml/KastsGlobalDrawer.qml
-@@ -74,6 +74,14 @@
-                     Kirigami.NavigationTabButton {
-                         Layout.fillWidth: true
-                         display: root.buttonDisplayMode
+@@ -71,6 +71,14 @@ Kirigami.OverlayDrawer {
+                     width: scrollView.width
+                     spacing: 0
+ 
++                    Kirigami.NavigationTabButton {
++                        Layout.fillWidth: true
++                        display: root.buttonDisplayMode
 +                        text: KI18n.i18n("Continue listening")
 +                        icon.name: "media-playback-start"
 +                        checked: (root.Controls.ApplicationWindow.window as Main).currentPage == "ContinueListeningPage" && !root.settingsOpened
 +                        onClicked: (root.Controls.ApplicationWindow.window as Main).pushPage("ContinueListeningPage")
 +                    }
-+                    Kirigami.NavigationTabButton {
-+                        Layout.fillWidth: true
-+                        display: root.buttonDisplayMode
-                         text: KI18n.i18nc("@title of page showing the list queued items; this is the noun 'the queue', not the verb", "Queue")
-                         icon.name: "source-playlist"
-                         checked: (root.Controls.ApplicationWindow.window as Main).currentPage == "QueuePage" && !root.settingsOpened
+                     Kirigami.NavigationTabButton {
+                         Layout.fillWidth: true
+                         display: root.buttonDisplayMode

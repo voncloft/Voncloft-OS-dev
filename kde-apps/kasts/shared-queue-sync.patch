@@ -1,16 +1,20 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 3483f339c1ae4377e9c98043b7e56fa75a6982e8..f8a8c0e0a4c59d50713b0157eb3ff5c30ec01fd9 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -41,6 +41,7 @@
-     models/podcastsearchmodel.cpp
+@@ -43,6 +43,7 @@ add_executable(kasts
+     models/unsubscribedentriesproxymodel.cpp
      sync/sync.cpp
      sync/syncjob.cpp
 +    sync/queuesyncjob.cpp
      sync/syncutils.cpp
      sync/gpodder/gpodder.cpp
      sync/gpodder/genericrequest.cpp
+diff --git a/src/datamanager.cpp b/src/datamanager.cpp
+index 45be848dc315a034669f086df7ddd8ad72e275a8..046c05ea8a68dd64a3464daedab9491756292544 100644
 --- a/src/datamanager.cpp
 +++ b/src/datamanager.cpp
-@@ -466,7 +466,7 @@
+@@ -425,7 +425,7 @@ void DataManager::bulkMarkReadByIndex(bool state, const QModelIndexList &list) c
      bulkMarkRead(state, getEntryuidsFromModelIndexList(list));
  }
  
@@ -19,7 +23,7 @@
  {
      QSet<qint64> feeduids;
  
-@@ -501,7 +501,9 @@
+@@ -460,7 +460,9 @@ void DataManager::bulkMarkRead(bool state, const QList<qint64> &entryuids) const
      // Follow-up actions in case entry is marked as read
      if (state) {
          // 1) Remove item from queue (will also automatically 2) unset the new status)
@@ -30,55 +34,83 @@
  
          // 5) Delete episode if that setting is set
          if (SettingsManager::self()->autoDeleteOnPlayed() == 1) {
-@@ -874,3 +876,11 @@
+@@ -921,3 +923,10 @@ QList<qint64> DataManager::findFeeduids(const QStringList &urls) const
      }
-     return query.value(QStringLiteral("feeduid")).toLongLong();
+     return feeduids;
  }
 +
 +void DataManager::registerSyncedEntry(qint64 entryuid, qint64 feeduid)
 +{
-+    if (!m_entries.contains(entryuid)) {
-+        m_entries[entryuid] = nullptr;
-+    }
-+    Q_EMIT feedEntriesUpdated(feeduid);
++    Q_UNUSED(entryuid)
++    Q_EMIT syncedEntriesImported();
++    Q_EMIT unreadEntryCountChanged(feeduid);
 +}
+diff --git a/src/datamanager.h b/src/datamanager.h
+index c0d147367db55a3517fd2cbf735777ad1128d999..6dec3755130686834653e30d846b6329b1f4c94b 100644
 --- a/src/datamanager.h
 +++ b/src/datamanager.h
-@@ -46,6 +46,7 @@
-     // returns a list because there can be more than one result per input value
+@@ -51,6 +51,7 @@ public:
      QList<QList<qint64>> findEntryuids(const QStringList &ids, const QStringList &enclosureUrls = QStringList()) const;
+     Q_INVOKABLE QList<qint64> findFeeduids(const QStringList &urls) const;
  
 +    void registerSyncedEntry(qint64 entryuid, qint64 feeduid);
-     Q_INVOKABLE void addFeed(const QString &url);
-     void addFeeds(const QStringList &urls, const bool fetch);
-     Q_INVOKABLE void removeFeed(Feed *feed);
-@@ -63,7 +64,7 @@
-     Q_INVOKABLE void exportFeeds(const QString &path);
-     Q_INVOKABLE bool feedExists(const QString &url);
+     Q_INVOKABLE void addFeed(const QString &url) const;
+     void addFeeds(const QStringList &urls, const bool fetch) const;
+     Q_INVOKABLE void removeFeed(const qint64 feeduid) const;
+@@ -66,7 +67,7 @@ public:
+     Q_INVOKABLE void exportFeeds(const QString &path) const;
+     Q_INVOKABLE bool feedExists(const QString &url) const;
  
 -    Q_INVOKABLE void bulkMarkRead(bool state, const QList<qint64> &entryuids) const;
 +    Q_INVOKABLE void bulkMarkRead(bool state, const QList<qint64> &entryuids, bool updateQueue = true) const;
      Q_INVOKABLE void bulkMarkNew(bool state, const QList<qint64> &entryuids) const;
      Q_INVOKABLE void bulkMarkFavorite(bool state, const QList<qint64> &entryuids) const;
      Q_INVOKABLE void bulkQueueStatus(bool state, const QList<qint64> &entryuids) const;
+@@ -87,6 +88,7 @@ public:
+     Q_INVOKABLE void bulkDeleteEnclosuresByIndex(const QModelIndexList &list) const;
+ 
+ Q_SIGNALS:
++    void syncedEntriesImported() const;
+     void feedAdded(const qint64 feeduid) const;
+     void feedRemoved(const qint64 feeduid) const;
+ 
+diff --git a/src/models/abstractepisodemodel.cpp b/src/models/abstractepisodemodel.cpp
+index 78fc6bc0f0dcd53657235c99b2ca41f865436b91..b39d5f6890ad3778123c5761fe7a609f34811596 100644
+--- a/src/models/abstractepisodemodel.cpp
++++ b/src/models/abstractepisodemodel.cpp
+@@ -37,6 +37,12 @@ AbstractEpisodeModel::AbstractEpisodeModel(const QString &feedQuery, const QStri
+     , m_entryQuery(entryQuery)
+     , m_enclosureQuery(enclosureQuery)
+ {
++    connect(&DataManager::instance(), &DataManager::syncedEntriesImported, this, [this]() {
++        beginResetModel();
++        updateInternalState();
++        endResetModel();
++    });
++
+     // Update the position of the currently playing track directly from
+     // audiomanager to avoid the deliberate delay in writing to the database
+     connect(&AudioManager::instance(), &AudioManager::positionChanged, this, [this](const qint64 position, const qint64 entryuid) {
+diff --git a/src/models/queuemodel.cpp b/src/models/queuemodel.cpp
+index 40c73f03f58c15c0dfaa2b146809ac988232f2ac..51080f4896c088348d1c6385545e816160d61106 100644
 --- a/src/models/queuemodel.cpp
 +++ b/src/models/queuemodel.cpp
-@@ -11,6 +11,7 @@
- 
- #include <KFormat>
+@@ -13,6 +13,7 @@
+ #include <QAbstractItemModel>
+ #include <QHash>
  #include <QSqlQuery>
 +#include <QSqlDatabase>
- #include <qabstractitemmodel.h>
- #include <qhashfunctions.h>
  #include <utility>
-@@ -316,3 +317,51 @@
+ 
+ #include "audiomanager.h"
+@@ -288,3 +289,51 @@ void QueueModel::updateQueueListnrs() const
      }
      Database::instance().commit();
  }
 +
 +bool QueueModel::replaceQueueForSync(const QList<qint64> &expected, const QList<qint64> &desired)
 +{
-+    if (m_queue != expected) {
++    if (queue() != expected) {
 +        return false;
 +    }
 +    const qint64 playing = AudioManager::instance().entryuid();
@@ -106,7 +138,7 @@
 +        return false;
 +    }
 +    beginResetModel();
-+    m_queue = desired;
++    updateInternalState();
 +    endResetModel();
 +    QList<qint64> removed;
 +    for (qint64 uid : expected) {
@@ -123,9 +155,11 @@
 +    }
 +    return true;
 +}
+diff --git a/src/models/queuemodel.h b/src/models/queuemodel.h
+index 237b885f9527829aa84d26322bc97e8a8689f01f..dab4ef482178c1c3fb12b5868c62872e5d514e39 100644
 --- a/src/models/queuemodel.h
 +++ b/src/models/queuemodel.h
-@@ -48,6 +48,7 @@
+@@ -44,6 +44,7 @@ public:
  
      Q_INVOKABLE QItemSelection createSelection(int rowa, int rowb);
  
@@ -133,14 +167,14 @@
      void addToQueue(const QList<qint64> &entryuids);
      void removeFromQueue(const QList<qint64> &entryuids);
      Q_INVOKABLE void moveQueueItem(const qint64 from, const qint64 to);
+diff --git a/src/sync/gpodder/gpodder.cpp b/src/sync/gpodder/gpodder.cpp
+index 58faa5711699d7f18f8a8c24c42448ad95c4bf77..9185d57efdea7721f263210342ec4b71fcb36190 100644
 --- a/src/sync/gpodder/gpodder.cpp
 +++ b/src/sync/gpodder/gpodder.cpp
-@@ -45,6 +45,23 @@
-     , m_hostname(hostname)
-     , m_provider(provider)
+@@ -47,6 +47,23 @@ GPodder::GPodder(const QString &username, const QString &password, const QString
  {
-+}
-+
+ }
+ 
 +QString GPodder::queueSyncScope(const QString &device)
 +{
 +    return QStringLiteral("%1/api/2/queue/%2/%3.json").arg(baseUrl(), m_username, device);
@@ -156,9 +190,13 @@
 +    }
 +    request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
 +    return Fetcher::instance().post(request, QJsonDocument(payload).toJson(QJsonDocument::Compact));
- }
- 
++}
++
  LoginRequest *GPodder::login()
+ {
+     QString url = QStringLiteral("%1/api/2/auth/%2/login.json").arg(baseUrl(), m_username);
+diff --git a/src/sync/gpodder/gpodder.h b/src/sync/gpodder/gpodder.h
+index ef3330b6d76bef2c859d8bee71ac34696a7d585f..63655dbc849a34c254b2aa2c99f9f89b19939dcf 100644
 --- a/src/sync/gpodder/gpodder.h
 +++ b/src/sync/gpodder/gpodder.h
 @@ -7,12 +7,14 @@
@@ -176,7 +214,7 @@
  class LoginRequest;
  class LogoutRequest;
  class DeviceRequest;
-@@ -32,6 +34,8 @@
+@@ -32,6 +34,8 @@ public:
      GPodder(const QString &username, const QString &password, QObject *parent = nullptr);
      GPodder(const QString &username, const QString &password, const QString &hostname, const SyncUtils::Provider provider, QObject *parent = nullptr);
  
@@ -185,9 +223,12 @@
      LoginRequest *login();
      LogoutRequest *logout();
      DeviceRequest *getDevices();
+diff --git a/src/sync/queuesyncjob.cpp b/src/sync/queuesyncjob.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..c50bf898dde1de560b323d407b2d64e88c804845
 --- /dev/null
 +++ b/src/sync/queuesyncjob.cpp
-@@ -0,0 +1,222 @@
+@@ -0,0 +1,224 @@
 +// SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 +#include "queuesyncjob.h"
 +#include "gpodder/gpodder.h"
@@ -220,7 +261,9 @@
 +    QSqlQuery query;
 +    if (!query.exec(QStringLiteral("SELECT q.entryuid, f.url AS podcast, e.id AS guid, c.url AS episode, e.title, f.name AS podcast_title, e.created, c.duration "
 +                                  "FROM Queue q JOIN Entries e ON e.entryuid=q.entryuid JOIN Feeds f ON f.feeduid=e.feeduid "
-+                                  "JOIN Enclosures c ON c.entryuid=e.entryuid ORDER BY q.listnr;"))) {
++                                  "JOIN Enclosures c ON c.entryuid=e.entryuid "
++                                  "AND c.enclosureuid=(SELECT MIN(c2.enclosureuid) FROM Enclosures c2 WHERE c2.entryuid=e.entryuid "
++                                  "AND (c2.type LIKE '%audio%' OR c2.type LIKE '%video%')) ORDER BY q.listnr;"))) {
 +        return false;
 +    }
 +    while (query.next()) {
@@ -275,8 +318,8 @@
 +        return 0;
 +    }
 +    const qint64 published = item.value(QStringLiteral("published")).toInteger();
-+    bool ok = query.prepare(QStringLiteral("INSERT INTO Entries (feeduid,id,title,content,created,updated,link,read,new,hasEnclosure,image,favorite,playposition,removed) "
-+                                          "VALUES (?,?,?,'',?,?,'',0,0,1,'',0,0,0);"));
++    bool ok = query.prepare(QStringLiteral("INSERT INTO Entries (feeduid,id,title,content,created,updated,link,read,new,image,favorite,playposition,removed) "
++                                          "VALUES (?,?,?,'',?,?,'',0,0,'',0,0,0);"));
 +    query.addBindValue(feeduid);
 +    query.addBindValue(guid.isEmpty() ? episode : guid);
 +    query.addBindValue(item.value(QStringLiteral("title")).toString(episode));
@@ -284,7 +327,7 @@
 +    query.addBindValue(published);
 +    ok = ok && query.exec();
 +    const qint64 entryuid = ok ? query.lastInsertId().toLongLong() : 0;
-+    ok = ok && query.prepare(QStringLiteral("INSERT INTO Enclosures (entryuid,feeduid,url,duration,size,type,playposition,downloaded) VALUES (?,?,?,?,0,'audio/mpeg',0,0);"));
++    ok = ok && query.prepare(QStringLiteral("INSERT INTO Enclosures (entryuid,feeduid,url,duration,size,type,downloaded) VALUES (?,?,?,?,0,'audio/mpeg',0);"));
 +    query.addBindValue(entryuid);
 +    query.addBindValue(feeduid);
 +    query.addBindValue(episode);
@@ -410,6 +453,9 @@
 +        });
 +    });
 +}
+diff --git a/src/sync/queuesyncjob.h b/src/sync/queuesyncjob.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..639693137c575449d2375decafcafad4edd62069
 --- /dev/null
 +++ b/src/sync/queuesyncjob.h
 @@ -0,0 +1,22 @@
@@ -435,9 +481,11 @@
 +    QString m_device;
 +    QPointer<QNetworkReply> m_reply;
 +};
+diff --git a/src/sync/sync.cpp b/src/sync/sync.cpp
+index 5531eeeaba590dc22bfc9528fef0f1a91ae66753..49ae95948d7e9df133944058467d3e65334bf173 100644
 --- a/src/sync/sync.cpp
 +++ b/src/sync/sync.cpp
-@@ -862,7 +862,7 @@
+@@ -842,7 +842,7 @@ void Sync::applySubscriptionChangesLocally(const QStringList &addList, const QSt
      m_allowSyncActionLogging = true;
  }
  
@@ -446,7 +494,7 @@
  {
      m_allowSyncActionLogging = false;
  
-@@ -903,9 +903,11 @@
+@@ -883,9 +883,11 @@ void Sync::applyEpisodeActionsLocally(const QHash<QString, QHash<qint64, Episode
          qCDebug(kastsSync) << "episodes that need their position altered (position list):" << positions;
          qCDebug(kastsSync) << "episodes that need to be added to the queue" << queueUids;
  
@@ -460,9 +508,11 @@
  
          // Finally update the play position of the currently playing track, if it's needed
          qint64 playingIndex = playUids.indexOf(AudioManager::instance().entryuid());
+diff --git a/src/sync/sync.h b/src/sync/sync.h
+index 56b23ff58a52be0227702549318ab1f94e9cd1be..b6b8272bbb8421256a6780f66b80504d52219fc1 100644
 --- a/src/sync/sync.h
 +++ b/src/sync/sync.h
-@@ -100,7 +100,7 @@
+@@ -101,7 +101,7 @@ public:
      void storePlayedEpisodeActions(const QList<qint64> &entryuids);
      void storePlayEpisodeActions(const QList<qint64> &entryuids, const QList<qint64> &startPositions, const QList<qint64> &endPositions);
      void applySubscriptionChangesLocally(const QStringList &addList, const QStringList &removeList);
@@ -471,6 +521,8 @@
  
  Q_SIGNALS:
      void syncEnabledChanged();
+diff --git a/src/sync/syncjob.cpp b/src/sync/syncjob.cpp
+index 4c6a14afbe5af098391b3cd2e36859a625d1d194..643fdf14781b54456daf8bdee25e5480c6235302 100644
 --- a/src/sync/syncjob.cpp
 +++ b/src/sync/syncjob.cpp
 @@ -5,6 +5,9 @@
@@ -483,7 +535,7 @@
  #include "synclogging.h"
  
  #include <QDateTime>
-@@ -44,7 +47,29 @@
+@@ -44,7 +47,29 @@ SyncJob::SyncJob(SyncStatus syncStatus, GPodder *gpodder, const QString &device,
  
  void SyncJob::start()
  {
@@ -514,7 +566,7 @@
  }
  
  void SyncJob::abort()
-@@ -106,7 +131,7 @@
+@@ -106,7 +131,7 @@ void SyncJob::doSync()
  
  void SyncJob::doRegularSync()
  {
@@ -523,7 +575,7 @@
      setProcessedAmount(KJob::Unit::Items, 0);
      Q_EMIT infoMessage(this, getProgressMessage(Started));
  
-@@ -422,6 +447,10 @@
+@@ -422,6 +447,10 @@ void SyncJob::fetchModifiedSubscriptions()
  
  void SyncJob::fetchRemoteEpisodeActions()
  {
@@ -534,7 +586,7 @@
      qCDebug(kastsSync) << "Start syncing episode states";
      Q_EMIT infoMessage(this, getProgressMessage(EpisodeDownload));
  
-@@ -444,6 +473,10 @@
+@@ -444,6 +473,10 @@ void SyncJob::fetchRemoteEpisodeActions()
          return;
      }
      // Check the gpodder service for episode action updates
@@ -545,7 +597,7 @@
      EpisodeActionRequest *epRequest = m_gpodder->getEpisodeActions(episodeTimestamp, (episodeTimestamp == 0));
      connect(this, &SyncJob::aborting, epRequest, &EpisodeActionRequest::abort);
      connect(epRequest, &EpisodeActionRequest::finished, this, [this, epRequest]() {
-@@ -558,7 +591,7 @@
+@@ -558,7 +591,7 @@ void SyncJob::syncEpisodeStates()
          setProcessedAmount(KJob::Unit::Items, processedAmount(KJob::Unit::Items) + 1);
          Q_EMIT infoMessage(this, getProgressMessage(ApplyEpisodeActions));
  
@@ -554,7 +606,7 @@
  
          // Upload the local changes to the server
          QList<EpisodeAction> localEpisodeActionList = createListFromHash(localEpisodeActionHash);
-@@ -588,9 +621,7 @@
+@@ -588,9 +621,7 @@ void SyncJob::uploadEpisodeActionsPartial(const QList<EpisodeAction> &episodeAct
  
          removeAppliedEpisodeActionsFromDB();
  
@@ -565,7 +617,7 @@
          return;
      }
  
-@@ -622,7 +653,7 @@
+@@ -622,7 +653,7 @@ void SyncJob::uploadEpisodeActionsPartial(const QList<EpisodeAction> &episodeAct
  
          if (episodeActionList.count() > startIndex + maxAmountEpisodeUploads) {
              // Still episodeActions remaining to be uploaded
@@ -574,10 +626,12 @@
                  uploadEpisodeActionsPartial(episodeActionList, startIndex + maxAmountEpisodeUploads);
              });
          } else {
-@@ -633,14 +664,40 @@
+@@ -633,14 +664,40 @@ void SyncJob::uploadEpisodeActionsPartial(const QList<EpisodeAction> &episodeAct
  
              removeAppliedEpisodeActionsFromDB();
  
+-            setProcessedAmount(KJob::Unit::Items, processedAmount(KJob::Unit::Items) + 1);
+-            Q_EMIT infoMessage(this, getProgressMessage(Finished));
 +            finishSuccessfully();
 +        }
 +    });
@@ -589,7 +643,9 @@
 +    Q_EMIT infoMessage(this, getProgressMessage(Finished));
 +    emitResult();
 +}
-+
+ 
+-            // This is the final exit point for the Job unless an error or abort occured
+-            qCDebug(kastsSync) << "Syncing finished";
 +void SyncJob::syncQueueThenEpisodeActions()
 +{
 +    Q_EMIT infoMessage(this, i18n("(Step %1 of %2) Synchronizing shared queue", processedAmount(KJob::Unit::Items), totalAmount(KJob::Unit::Items)));
@@ -603,16 +659,11 @@
 +            setError(SyncJobError::InternalDataError);
 +            setErrorText(job->errorText());
 +            Q_EMIT infoMessage(this, getProgressMessage(Error));
-+            emitResult();
+             emitResult();
 +        } else {
 +            m_queueSynced = true;
 +            m_queueImportedEpisodes = static_cast<QueueSyncJob *>(job)->importedEpisodes();
-             setProcessedAmount(KJob::Unit::Items, processedAmount(KJob::Unit::Items) + 1);
--            Q_EMIT infoMessage(this, getProgressMessage(Finished));
--
--            // This is the final exit point for the Job unless an error or abort occured
--            qCDebug(kastsSync) << "Syncing finished";
--            emitResult();
++            setProcessedAmount(KJob::Unit::Items, processedAmount(KJob::Unit::Items) + 1);
 +            fetchRemoteEpisodeActions();
          }
      });
@@ -620,9 +671,11 @@
  }
  
  void SyncJob::updateDBTimestamp(const qulonglong &timestamp, const QString &timestampLabel)
+diff --git a/src/sync/syncjob.h b/src/sync/syncjob.h
+index 38ca8beafe8b6ee0dec8dbf02944fcbc6bb82cd4..f41e4a055fb682f1ed4379903dc64a6dd3c456dc 100644
 --- a/src/sync/syncjob.h
 +++ b/src/sync/syncjob.h
-@@ -57,6 +57,8 @@
+@@ -57,6 +57,8 @@ Q_SIGNALS:
  
  private:
      void doSync();
@@ -631,7 +684,7 @@
  
      void doRegularSync(); // regular sync; can be forced to update all feeds
      void doForceSync(); // force a full re-sync with the server; discarding local eposide acions
-@@ -90,6 +92,9 @@
+@@ -90,6 +92,9 @@ private:
      QString m_device;
      bool m_forceFetchAll = false;
      bool m_abort = false;

@@ -1,7 +1,74 @@
+diff --git a/src/audiomanager.cpp b/src/audiomanager.cpp
+index 9945f994998f8fd390072cf2684b60898a3a6abd..ad2e37d5b41fecffcf85df5a6ee97d4df697e0b8 100644
+--- a/src/audiomanager.cpp
++++ b/src/audiomanager.cpp
+@@ -529,6 +529,8 @@ void AudioManager::pause()
+     if (d->m_readyToPlay) {
+         d->m_isSeekable = true;
+         d->m_player.pause();
++        d->m_lastSignificantPosition = -2 * d->m_significantInterval;
++        savePlayPositionToDB(position(), d->m_entryuid);
+     }
+ }
+ 
+@@ -554,6 +556,7 @@ void AudioManager::stop()
+ void AudioManager::seek(const qint64 position)
+ {
+     qCDebug(kastsAudio) << "AudioManager::seek" << position;
++    d->m_lastSignificantPosition = -2 * d->m_significantInterval;
+ 
+     // if there is still a pending seek, then we simply update that pending
+     // value, and then manually send the positionChanged signal to have the UI
+diff --git a/src/models/queuemodel.cpp b/src/models/queuemodel.cpp
+index 51080f4896c088348d1c6385545e816160d61106..59ff9492f5ba17e584559e8d06d07f9176fc6b8b 100644
+--- a/src/models/queuemodel.cpp
++++ b/src/models/queuemodel.cpp
+@@ -21,6 +21,7 @@
+ #include "datamanager.h"
+ #include "objectslogging.h"
+ #include "settingsmanager.h"
++#include "sync/sync.h"
+ 
+ QueueModel::QueueModel(QObject *parent)
+     : AbstractEpisodeModel(QStringLiteral("SELECT feeduid, name, image, dirname FROM Feeds;"),
+@@ -122,6 +123,7 @@ void QueueModel::addToQueue(const QList<qint64> &entryuids)
+     Q_EMIT timeLeftChanged();
+     qCDebug(kastsQueueModel) << "Added entry at from-to positions:" << beginQueueIndex << endQueueIndex;
+     qCDebug(kastsQueueModel) << "m_entryOrder is now:" << m_entryOrder;
++    Sync::instance().scheduleSync();
+ }
+ 
+ void QueueModel::removeFromQueue(const QList<qint64> &entryuids)
+@@ -197,6 +199,7 @@ void QueueModel::removeFromQueue(const QList<qint64> &entryuids)
+ 
+     qCDebug(kastsQueueModel) << "m_entryOrder is now:" << m_entryOrder;
+     Q_EMIT timeLeftChanged();
++    Sync::instance().scheduleSync();
+ }
+ 
+ void QueueModel::moveQueueItem(const qint64 from, const qint64 to_orig)
+@@ -218,6 +221,7 @@ void QueueModel::moveQueueItem(const qint64 from, const qint64 to_orig)
+ 
+         // Send this signal mainly to inform AudioManager about a change in the queue
+         Q_EMIT DataManager::instance().entryQueueStatusChanged(true, QList<qint64>());
++        Sync::instance().scheduleSync();
+     }
+ }
+ 
+@@ -275,6 +279,7 @@ void QueueModel::sortQueue(const AbstractEpisodeProxyModel::SortType sortType)
+     endResetModel();
+ 
+     qCDebug(kastsQueueModel) << "Queue was sorted";
++    Sync::instance().scheduleSync();
+ }
+ 
+ void QueueModel::updateQueueListnrs() const
+diff --git a/src/sync/sync.cpp b/src/sync/sync.cpp
+index e3cedc62b4746a00c9f1182f04000d0fc02c0c90..9bd7edfd176ccd174f545b50609a5ec5e6b8e356 100644
 --- a/src/sync/sync.cpp
 +++ b/src/sync/sync.cpp
-@@ -72,6 +72,17 @@
-     connect(&AudioManager::instance(), &AudioManager::entryChanged, this, &Sync::reportPlaybackStatus);
+@@ -71,6 +71,17 @@ Sync::Sync()
+     connect(&AudioManager::instance(), &AudioManager::entryuidChanged, this, &Sync::reportPlaybackStatus);
      connect(this, &Sync::syncEnabledChanged, this, [this]() { m_presenceRetryAfter = 0; reportPlaybackStatus(); });
      presenceTimer->start();
 +    m_autoSyncTimer.setSingleShot(true);
@@ -16,9 +83,9 @@
 +    connect(this, &Sync::credentialsChanged, this, &Sync::scheduleSync);
 +    m_pollTimer.start();
      retrieveCredentialsFromConfig();
- }
  
-@@ -479,6 +490,9 @@
+     qCDebug(kastsObjects) << "Sync constructed" << this;
+@@ -476,6 +487,9 @@ void Sync::logout()
  
  void Sync::clearSettings()
  {
@@ -28,7 +95,7 @@
      if (m_gpodder) {
          m_gpodder->deleteLater();
          m_gpodder = nullptr;
-@@ -861,6 +875,8 @@
+@@ -836,6 +850,8 @@ void Sync::doSync(SyncStatus status, bool forceFetchAll)
          Q_EMIT abortSync();
      }
  
@@ -37,7 +104,7 @@
      m_syncStatus = status;
  
      if (status == SyncUtils::SyncStatus::PushAllSync) {
-@@ -881,6 +897,16 @@
+@@ -861,6 +877,16 @@ void Sync::doSync(SyncStatus status, bool forceFetchAll)
          }
          m_syncStatus = SyncStatus::NoSync;
          Q_EMIT syncProgressChanged();
@@ -54,38 +121,17 @@
      });
      syncJob->start();
  }
-@@ -900,40 +926,32 @@
+@@ -880,40 +906,32 @@ void Sync::doSyncPushAll()
      doSync(SyncStatus::PushAllSync, false);
  }
  
+-void Sync::doQuickSync()
 +void Sync::scheduleSync()
-+{
-+    if (!m_syncEnabled || !m_allowSyncActionLogging) {
-+        return;
-+    }
-+    m_pendingAutomaticSync = true;
-+    if (!m_autoSyncTimer.isActive()) {
-+        m_autoSyncTimer.start(2000);
-+    }
-+}
-+
-+void Sync::runAutomaticSync()
-+{
-+    if (!m_syncEnabled || !m_gpodder || m_password.isEmpty()
-+        || !NetworkConnectionManager::instance().feedUpdatesAllowed()) {
-+        return;
-+    }
-+    if (m_syncStatus != SyncStatus::NoSync) {
-+        return;
-+    }
-+    doRegularSync(false);
-+}
-+
- void Sync::doQuickSync()
  {
 -    if (!SettingsManager::self()->syncWhenPlayerstateChanges()) {
--        return;
--    }
++    if (!m_syncEnabled || !m_allowSyncActionLogging) {
+         return;
+     }
 -
 -    // since this method is supposed to be called automatically, we cannot check
 -    // the network state from the UI, so we have to do it here
@@ -96,16 +142,27 @@
 -
 -    if (!m_syncEnabled || !m_gpodder || m_syncStatus != SyncStatus::NoSync) {
 -        return;
--    }
--
++    m_pendingAutomaticSync = true;
++    if (!m_autoSyncTimer.isActive()) {
++        m_autoSyncTimer.start(2000);
+     }
++}
+ 
 -    if (m_provider == Provider::GPodderNet && (m_username.isEmpty() || m_device.isEmpty())) {
--        return;
--    }
++void Sync::runAutomaticSync()
++{
++    if (!m_syncEnabled || !m_gpodder || m_password.isEmpty()
++        || !NetworkConnectionManager::instance().feedUpdatesAllowed()) {
+         return;
+     }
 -
 -    if (m_provider == Provider::GPodderNextcloud && (m_username.isEmpty() || m_hostname.isEmpty())) {
--        return;
--    }
--
++    if (m_syncStatus != SyncStatus::NoSync) {
+         return;
+     }
++    doRegularSync(false);
++}
+ 
 -    m_syncStatus = SyncStatus::UploadOnlySync;
 -
 -    SyncJob *syncJob = new SyncJob(m_syncStatus, m_gpodder, m_device, false, this);
@@ -115,11 +172,13 @@
 -        m_syncStatus = SyncStatus::NoSync;
 -    });
 -    syncJob->start();
++void Sync::doQuickSync()
++{
 +    scheduleSync();
  }
  
  void Sync::applySubscriptionChangesLocally(const QStringList &addList, const QStringList &removeList)
-@@ -1042,6 +1060,7 @@
+@@ -1022,6 +1040,7 @@ void Sync::storeAddFeedAction(const QString &url)
          query.bindValue(QStringLiteral(":timestamp"), QDateTime::currentSecsSinceEpoch());
          Database::instance().execute(query);
          Database::instance().commit();
@@ -127,7 +186,7 @@
          qCDebug(kastsSync) << "Logged a feed add action for" << url;
      }
  }
-@@ -1058,6 +1077,7 @@
+@@ -1038,6 +1057,7 @@ void Sync::storeRemoveFeedAction(const qint64 &feeduid, const QString &url)
          query.bindValue(QStringLiteral(":timestamp"), QDateTime::currentSecsSinceEpoch());
          Database::instance().execute(query);
          Database::instance().commit();
@@ -135,7 +194,7 @@
          qCDebug(kastsSync) << "Logged a feed remove action for feeduid" << feeduid;
      }
  }
-@@ -1120,6 +1140,7 @@
+@@ -1100,6 +1120,7 @@ void Sync::storePlayEpisodeActions(const QList<qint64> &entryuids, const QList<q
              qCDebug(kastsSync) << "Logged an episode play action for" << entryuids[i] << "play position changed:" << started_sec << position_sec;
          }
          Database::instance().commit();
@@ -143,7 +202,7 @@
      }
  }
  
-@@ -1171,6 +1192,7 @@
+@@ -1151,6 +1172,7 @@ void Sync::storePlayedEpisodeActions(const QList<qint64> &entryuids)
              Database::instance().execute(query);
          }
          Database::instance().commit();
@@ -151,6 +210,8 @@
      }
  }
  
+diff --git a/src/sync/sync.h b/src/sync/sync.h
+index f4ec59016c31243e723a5b11fe7c44d0621016b3..2e87969ecd93c0ed0e07b8d41fd789d207c3c80c 100644
 --- a/src/sync/sync.h
 +++ b/src/sync/sync.h
 @@ -13,6 +13,7 @@
@@ -159,9 +220,9 @@
  #include <QNetworkAccessManager>
 +#include <QTimer>
  
- #include "error.h"
+ #include "models/errorlogmodel.h"
  #include "sync/syncutils.h"
-@@ -94,7 +95,9 @@
+@@ -95,7 +96,9 @@ public:
      Q_INVOKABLE void doRegularSync(bool forceFetchAll = false); // regular sync; can be forced to update all feeds
      Q_INVOKABLE void doForceSync(); // force a full re-sync with the server; discarding local eposide acions
      Q_INVOKABLE void doSyncPushAll(); // upload all local episode states to the server; this will likely overwrite all actions stored on the server
@@ -172,77 +233,16 @@
  
      // Next are some generic methods to store and apply local changes to be synced
      void storeAddFeedAction(const QString &url);
-@@ -126,6 +129,12 @@
- 
+@@ -128,6 +131,12 @@ Q_SIGNALS:
  private:
      Sync();
-+
+ 
 +    void runAutomaticSync();
 +    QTimer m_autoSyncTimer;
 +    QTimer m_pollTimer;
 +    bool m_pendingAutomaticSync = false;
 +    int m_retrySeconds = 30;
- 
++
      void reportPlaybackStatus();
      QNetworkAccessManager *m_presenceNetwork = nullptr;
---- a/src/models/queuemodel.cpp
-+++ b/src/models/queuemodel.cpp
-@@ -22,6 +22,7 @@
- #include "entry.h"
- #include "objectslogging.h"
- #include "settingsmanager.h"
-+#include "sync/sync.h"
- 
- QueueModel::QueueModel(QObject *parent)
-     : AbstractEpisodeModel(parent)
-@@ -151,6 +152,7 @@
-     Q_EMIT timeLeftChanged();
-     qCDebug(kastsQueueModel) << "Added entry at from-to positions:" << beginQueueIndex << endQueueIndex;
-     qCDebug(kastsQueueModel) << "m_queue is now:" << m_queue;
-+    Sync::instance().scheduleSync();
- }
- 
- void QueueModel::removeFromQueue(const QList<qint64> &entryuids)
-@@ -224,6 +226,7 @@
- 
-     qCDebug(kastsQueueModel) << "m_queue is now:" << m_queue;
-     Q_EMIT timeLeftChanged();
-+    Sync::instance().scheduleSync();
- }
- 
- void QueueModel::moveQueueItem(const qint64 from, const qint64 to_orig)
-@@ -242,6 +245,7 @@
- 
-     // Send this signal mainly to inform AudioManager about a change in the queue
-     Q_EMIT DataManager::instance().entryQueueStatusChanged(true, QList<qint64>());
-+    Sync::instance().scheduleSync();
- }
- 
- Entry *QueueModel::getQueueEntry(int index) const
-@@ -303,6 +307,7 @@
-     endResetModel();
- 
-     qCDebug(kastsQueueModel) << "Queue was sorted";
-+    Sync::instance().scheduleSync();
- }
- 
- void QueueModel::updateQueueListnrs() const
---- a/src/audiomanager.cpp
-+++ b/src/audiomanager.cpp
-@@ -459,6 +459,8 @@
-     if (d->m_readyToPlay) {
-         d->m_isSeekable = true;
-         d->m_player.pause();
-+        d->m_lastSignificantPosition = -2 * d->m_significantInterval;
-+        savePlayPositionToDB(position(), d->m_entryuid);
-     }
- }
- 
-@@ -484,6 +486,7 @@
- void AudioManager::seek(const qint64 position)
- {
-     qCDebug(kastsAudio) << "AudioManager::seek" << position;
-+    d->m_lastSignificantPosition = -2 * d->m_significantInterval;
- 
-     // if there is still a pending seek, then we simply update that pending
-     // value, and then manually send the positionChanged signal to have the UI
+     QString m_presenceInstance;

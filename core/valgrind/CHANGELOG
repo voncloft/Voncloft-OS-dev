@@ -107,3 +107,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 3.25.1 to version 3.28.0
+
+----------------------------------------------------------------
+
+Date: Sat Dec 12 03:49:06 EST 2026
+
+Version=3.28.1
+Release=1
+
+Synopsis:
+Changed from version 3.28.0 to version 3.28.1

@@ -704,8 +704,8 @@ f:1a142889657749714db321f364181483:perl-io-tty/override
 f:b60592423eadbf1985e3317e3feaf741:perl-pod-coverage/CHANGELOG
 f:da9a60df7c89cee355dfdc77a612c556:perl-pod-coverage/spkgbuild
 f:c3bef2b2b032290fe842a839479a5a87:perl-pod-coverage/override
-f:4645954dcdeb82d21f71e92696146931:perl-business-isbn-data/CHANGELOG
-f:c9fa608769d8c6179013c874ed2d6dfc:perl-business-isbn-data/spkgbuild
+f:ab73421d20a82094eeb105867ad4cbed:perl-business-isbn-data/CHANGELOG
+f:f86daa283b1c456ab8d02be7d763d398:perl-business-isbn-data/spkgbuild
 f:1611f1e223d28ec76386256ea36156a4:perl-business-isbn-data/override
 f:cf30d3fcb6e88730db18d3aee00ff464:perl-role-tiny/.pkgfiles
 f:a586bca3f605d5aa06aede4de748399a:perl-role-tiny/CHANGELOG
@@ -2134,8 +2134,8 @@ f:266bfcde162f5fe15e7fb70b1aa8de7e:perl-cwd-guard/override
 f:4cc88f126c6d3fc8c7e833398474ef7e:perl-json/CHANGELOG
 f:0b7a881c01e004c424422357bc763bf5:perl-json/spkgbuild
 f:23c98d192a34c2dfe2ec71795c4e8e5b:perl-json/override
-f:4f4f443bf8d8cf436fa208b16991c199:perl-yaml-tiny/CHANGELOG
-f:bae56c051348c5907195883a8a5af6d1:perl-yaml-tiny/spkgbuild
+f:290c9a7b5ce3c3c213e42391ac909d36:perl-yaml-tiny/CHANGELOG
+f:f39c67a47a7374c50dbe6b116d039e64:perl-yaml-tiny/spkgbuild
 f:4a2f575c466df0921f6b1157c41b85e3:perl-yaml-tiny/override
 f:b2014f6e890e1e256f864abda5e31190:perl-test-utf8/CHANGELOG
 f:72fc70f3d03373f174123de97db8727f:perl-test-utf8/spkgbuild
