@@ -34,8 +34,8 @@ d:gst-plugins-bad
 d:gstreamer
 d:gst-plugins-good
 d:plex-desktop
-f:987b3a889b270f03c9eb07c6f8d4820b:yt-dlp/CHANGELOG
-f:8a4dadfdd9ffaafa7d1ea2331b7e4ae8:yt-dlp/spkgbuild
+f:3b2de0651fee5437248c31356216be87:yt-dlp/CHANGELOG
+f:e893ee953a2c821a76c7b70533f08152:yt-dlp/spkgbuild
 f:b63a368da002d7da4b4e9227e0a3e5cc:libsamplerate/.pkgfiles
 f:89afb40eb2bc610ee8f2e6a386a4d922:libsamplerate/CHANGELOG
 f:4277f0c92c78746c9e9768c8074bda58:libsamplerate/spkgbuild

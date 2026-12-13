@@ -23,8 +23,8 @@ d:ruby-sync
 d:ruby-tins
 d:ruby-paint
 f:99d23c3cf4c88225338e838aae039aa8:ruby-term-ansicolor/.pkgfiles
-f:b72c41298803ac46e96b634026074aca:ruby-term-ansicolor/CHANGELOG
-f:925ce6fe77cbca68268bd9788eade6b0:ruby-term-ansicolor/spkgbuild
+f:6b98413c4e3b23e0ca36ddb3543ed339:ruby-term-ansicolor/CHANGELOG
+f:3a38dceed504fa841dd4662205cd552d:ruby-term-ansicolor/spkgbuild
 f:1f0c77b06ec870ef804498f70c68d4ba:ruby-term-ansicolor/override
 f:9773808f133ab17c74ff5fe2c8fe2f91:ruby-yard/CHANGELOG
 f:01105ffa56c1681b95e4b626dc356e55:ruby-yard/spkgbuild

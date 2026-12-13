@@ -1249,8 +1249,8 @@ f:34d34e099d543154d1cfebb4cfb24bcc:liblzf/spkgbuild
 f:543499b0dc7df34881dcf6602062e9d7:sqlcipher/CHANGELOG
 f:0d2e48e32a453e090eb37e1b2f3fddf1:sqlcipher/spkgbuild
 f:e3a06aabfce88b33e1105500a508d960:wxwidgets/.pkgfiles
-f:6038419020914bff81a5e3fc5ae322d6:wxwidgets/CHANGELOG
-f:cab0b75ce49147219b0a4c5a1b8b8529:wxwidgets/spkgbuild
+f:7e7567d95358bdf1e3777105693cd052:wxwidgets/CHANGELOG
+f:45a3e22c448192785f131940a60af934:wxwidgets/spkgbuild
 f:2d44e77e1ec0b9977f56af250be9cd2c:wxwidgets/override
 f:2fb61ce301118091a5a299a740f24cc1:cairo/CHANGELOG
 f:9d56301502d4f35d98c6f011a7b9db20:cairo/spkgbuild

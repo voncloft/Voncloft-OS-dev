@@ -2,7 +2,7 @@
 # depends : 
 
 name=python-mediafile
-version=0.17.0
+version=0.18.0
 release=1
 
 _name=${name#python-}

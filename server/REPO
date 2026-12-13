@@ -41,9 +41,9 @@ f:0c4212893556a750d024596d74e4e95d:wireguard/spkgbuild
 f:81ef5394b527e1897e785cb0e188ced5:wireguard/override
 f:e60137753879f141f627014084ab9ab2:blacklist-youtubeads/.pkgfiles
 f:47e741bec7fa4412bbb73a39cf9af748:blacklist-youtubeads/post-upgrade.sh
-f:ef744dda519e1fcdddbe57d95f2e48dc:blacklist-youtubeads/CHANGELOG
+f:0db9edb5fd9c2ab797944a698872b616:blacklist-youtubeads/CHANGELOG
 f:47e741bec7fa4412bbb73a39cf9af748:blacklist-youtubeads/post-install.sh
-f:94570eb685da45ce895a86b60ba3b589:blacklist-youtubeads/spkgbuild
+f:a5d4ab993c08acfdd9821418e88a5c75:blacklist-youtubeads/spkgbuild
 f:0fb720bfd93b1500ff8f819b4699c383:blacklist-youtubeads/override
 f:2885f4a208c97414526fd23006526c4b:homeassistant/CHANGELOG
 f:e701baab24bb3654f4f4d67cf1022deb:homeassistant/spkgbuild

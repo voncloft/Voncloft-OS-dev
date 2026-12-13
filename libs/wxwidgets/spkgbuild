@@ -2,7 +2,7 @@
 # depends : gtk3 webkitgtk libsoup expat libjpeg-turbo libpng libtiff xz pcre2 zlib
 
 name=wxwidgets
-version=3.3.4
+version=3.4.0
 release=2
 
 _name=wxWidgets

@@ -2,7 +2,7 @@
 # depends : python
 
 name=python-pyroute2
-version=0.9.7
+version=0.9.8
 release=2
 
 _name=${name#python-}
