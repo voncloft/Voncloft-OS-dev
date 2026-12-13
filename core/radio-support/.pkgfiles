@@ -1,0 +1,13 @@
+radio-support-1.0.0-1
+drwxr-xr-x root/root    lib/
+drwxr-xr-x root/root    lib/modules/
+drwxr-xr-x root/root    lib/modules/<kernelversion>/
+drwxr-xr-x root/root    lib/modules/<kernelversion>/updates/
+drwxr-xr-x root/root    lib/modules/<kernelversion>/updates/voncloft-radio/
+-rw-r--r-- root/root    lib/modules/<kernelversion>/updates/voncloft-radio/saa7164.ko
+drwxr-xr-x root/root    usr/
+drwxr-xr-x root/root    usr/bin/
+-rwxr-xr-x root/root    usr/bin/apply-radio-support
+drwxr-xr-x root/root    usr/share/
+drwxr-xr-x root/root    usr/share/voncloft-radio/
+-rw-r--r-- root/root    usr/share/voncloft-radio/saa7164-fm.patch

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Apply to a COPY of the kernel source, before building the desktop kernel.
+set -eu
+[ "$#" = 1 ] || { echo "Usage: apply-radio-support KERNEL_SOURCE" >&2; exit 2; }
+radio_tree=$(realpath "$1")
+radio_data=${RADIO_SUPPORT_DIR:-/usr/share/voncloft-radio}
+radio_patch=$radio_data/saa7164-fm.patch
+[ -f "$radio_tree/drivers/media/pci/saa7164/saa7164-core.c" ]
+[ -r "$radio_patch" ]
+if patch --dry-run --batch --forward --fuzz=0 -d "$radio_tree" -p1 < "$radio_patch" >/dev/null 2>&1; then
+    patch --batch --forward --fuzz=0 -d "$radio_tree" -p1 < "$radio_patch"
+elif patch --dry-run --batch --reverse --fuzz=0 -d "$radio_tree" -p1 < "$radio_patch" >/dev/null 2>&1; then
+    echo "HVR2255 FM support is already applied."
+else
+    echo "FM patch does not match this kernel. No source files changed." >&2
+    exit 1
+fi

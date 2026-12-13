@@ -18,6 +18,7 @@ d:jwm
 d:kmod
 d:cython3
 d:busybox
+d:radio-support
 d:gpm
 d:iftop
 d:opencl-headers
@@ -568,6 +569,14 @@ f:10ba6844f54f0135a93e74fb59c3b7c1:cython3/override
 f:db997cc2587fe160f26cc40287befc04:busybox/CHANGELOG
 f:45de326e439ed1393f20b9cd5c55fa22:busybox/config
 f:634419ae0e17c0bc71654b3d195644f4:busybox/spkgbuild
+f:d8d72e4e60be9dfcf373208271818800:radio-support/.pkgfiles
+f:bef2071702553662bfb1aec74ffc23df:radio-support/apply-radio-support
+f:80974ec5e10a2ea38700be213ed9f0fa:radio-support/post-upgrade.sh
+f:80974ec5e10a2ea38700be213ed9f0fa:radio-support/post-install.sh
+f:cf60fbc0e50f5cc22baaf21400b44cef:radio-support/saa7164-fm.patch
+f:346e4696e9ef3670648a170b6abcb6e4:radio-support/README.md
+f:1be39626aceee060c88db31659c9f6fc:radio-support/spkgbuild
+f:2847b4ef6db49c7d395836d4d8fc2b8b:radio-support/override
 f:e8b5cfabaa7b87c6dd5f1f74b8e38e70:gpm/conf
 f:4c2c53bedd7415f946c9e6c918cfd591:gpm/readme
 f:6e49c378ce5d1ee27cacbd833b646061:gpm/rc.gpm
@@ -767,7 +776,7 @@ f:00f29470c3ec746265bee580841d9af1:linux-desktop/CHANGELOG
 f:d9fe01a5b35a56270feb14f496eba5c2:linux-desktop/post-install.sh
 f:cd5390e5b0e7cbe86cb692fa06666762:linux-desktop/config
 f:320eeca6f7c6274a0327b7ee7c643386:linux-desktop/.config
-f:bc5d3f6aa4343673d26a2ed03aedb334:linux-desktop/spkgbuild
+f:56bc22f306d4ee80a7788c80aef0be98:linux-desktop/spkgbuild
 f:c194b530a865ce178217d5166489eabf:linux-desktop/override
 f:677d4471c793b7a46eb9bffac6c38257:log-folders/CHANGELOG
 f:7a8c246814ce676ef8640096fab05e89:log-folders/spkgbuild

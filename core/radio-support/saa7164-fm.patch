@@ -1,0 +1,762 @@
+--- a/drivers/media/pci/saa7164/Makefile
++++ b/drivers/media/pci/saa7164/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ saa7164-objs	:= saa7164-cards.o saa7164-core.o saa7164-i2c.o saa7164-dvb.o \
+ 			saa7164-fw.o saa7164-bus.o saa7164-cmd.o saa7164-api.o \
+-			saa7164-buffer.o saa7164-encoder.o saa7164-vbi.o
++			saa7164-buffer.o saa7164-encoder.o saa7164-vbi.o saa7164-radio.o
+ 
+ obj-$(CONFIG_VIDEO_SAA7164) += saa7164.o
+ 
+--- a/drivers/media/pci/saa7164/saa7164-api.c
++++ b/drivers/media/pci/saa7164/saa7164-api.c
+@@ -423,10 +423,16 @@
+ {
+ 	struct saa7164_dev *dev = port->dev;
+ 	u8 inputs[] = { 1, 2, 2, 2, 5, 5, 5 };
+-	int ret;
++	u8 audio_input;
++	int ret;
++
++	if (port->mux_input < 1 || port->mux_input > ARRAY_SIZE(inputs))
++		return SAA_ERR_BAD_PARAMETER;
++	/* Windows pin 11 is selector input 8 after audio grouping. */
++	audio_input = port->fm_input ? 8 : inputs[port->mux_input - 1];
+ 
+ 	dprintk(DBGLVL_ENC, "%s() v_mux=%d a_mux=%d\n",
+-		__func__, port->mux_input, inputs[port->mux_input - 1]);
++		__func__, port->mux_input, audio_input);
+ 
+ 	/* Audio Mute */
+ 	ret = saa7164_api_audio_mute(port, 1);
+@@ -442,7 +448,7 @@
+ 	/* Audio Mux */
+ 	ret = saa7164_cmd_send(port->dev, port->audfeat.sourceid, SET_CUR,
+ 		SU_INPUT_SELECT_CONTROL, sizeof(u8),
+-		&inputs[port->mux_input - 1]);
++		&audio_input);
+ 	if (ret != SAA_OK)
+ 		printk(KERN_ERR "%s() error, ret = 0x%x\n", __func__, ret);
+ 
+@@ -550,7 +556,11 @@
+ 		printk(KERN_ERR "%s() error, ret = 0x%x\n", __func__, ret);
+ 
+ 	/* Manually select the appropriate TV audio standard */
+-	if (port->encodernorm.id & V4L2_STD_NTSC) {
++	if (port->fm_input) {
++		/* FM US standard, as used by the Windows mode handler. */
++		tvaudio.std = 0x1c;
++		tvaudio.country = 1;
++	} else if (port->encodernorm.id & V4L2_STD_NTSC) {
+ 		tvaudio.std = TU_STANDARD_NTSC_M;
+ 		tvaudio.country = 1;
+ 	} else {
+--- a/drivers/media/pci/saa7164/saa7164-cards.c
++++ b/drivers/media/pci/saa7164/saa7164-cards.c
+@@ -576,6 +576,17 @@
+ 			.i2c_bus_nr	= SAA7164_I2C_BUS_2,
+ 			.i2c_bus_addr	= 0x1c >> 1,
+ 			.i2c_reg_len	= REGLEN_8bit,
++		}, {
++			/* HVR2255 firmware descriptor 0xf020: separate FM receiver.
++			 * Windows hcw89 uses 8-bit I2C address 0x20 (7-bit 0x10).
++			 * This mapping alone does not initialize or tune the radio.
++			 */
++			.id             = 0x29,
++			.type           = SAA7164_UNIT_TUNER,
++			.name           = "SI470x-FM",
++			.i2c_bus_nr      = SAA7164_I2C_BUS_2,
++			.i2c_bus_addr    = 0x10,
++			.i2c_reg_len     = REGLEN_0bit,
+ 		} },
+ 	},
+ 	[SAA7164_BOARD_HAUPPAUGE_HVR2205] = {
+--- a/drivers/media/pci/saa7164/saa7164-core.c
++++ b/drivers/media/pci/saa7164/saa7164-core.c
+@@ -942,6 +942,7 @@
+ 	int i;
+ 
+ 	mutex_init(&dev->lock);
++	mutex_init(&dev->fm_lock);
+ 	atomic_inc(&dev->refcount);
+ 	dev->nr = saa7164_devcount++;
+ 
+@@ -1400,6 +1401,8 @@
+ 				       __func__);
+ 			}
+ 		}
++		if (saa7164_radio_register(dev))
++			dev_warn(&dev->pci->dev, "FM registration failed; TV remains available\n");
+ 		saa7164_api_set_debug(dev, fw_debug);
+ 
+ 		if (fw_debug) {
+@@ -1441,6 +1444,8 @@
+ static void saa7164_finidev(struct pci_dev *pci_dev)
+ {
+ 	struct saa7164_dev *dev = pci_get_drvdata(pci_dev);
++
++	saa7164_radio_unregister(dev);
+ 
+ 	if (dev->board != SAA7164_BOARD_UNKNOWN) {
+ 		if (fw_debug && dev->kthread) {
+--- a/drivers/media/pci/saa7164/saa7164-dvb.c
++++ b/drivers/media/pci/saa7164/saa7164-dvb.c
+@@ -290,17 +290,25 @@
+ 	if (!demux->dmx.frontend)
+ 		return -EINVAL;
+ 
++	mutex_lock(&dev->fm_lock);
++	if (dev->fm_owned || dev->ports[SAA7164_PORT_ENC1].fm_input) {
++		mutex_unlock(&dev->fm_lock);
++		return -EBUSY;
++	}
+ 	if (dvb) {
+ 		mutex_lock(&dvb->lock);
+ 		if (dvb->feeding++ == 0) {
+ 			/* Start transport */
+ 			ret = saa7164_dvb_start_port(port);
++			if (ret < 0)
++				dvb->feeding--;
+ 		}
+ 		mutex_unlock(&dvb->lock);
+ 		dprintk(DBGLVL_DVB, "%s(port=%d) now feeding = %d\n",
+ 			__func__, port->nr, dvb->feeding);
+ 	}
+ 
++	mutex_unlock(&dev->fm_lock);
+ 	return ret;
+ }
+ 
+@@ -314,6 +322,7 @@
+ 
+ 	dprintk(DBGLVL_DVB, "%s(port=%d)\n", __func__, port->nr);
+ 
++	mutex_lock(&dev->fm_lock);
+ 	if (dvb) {
+ 		mutex_lock(&dvb->lock);
+ 		if (--dvb->feeding == 0) {
+@@ -325,6 +334,7 @@
+ 			__func__, port->nr, dvb->feeding);
+ 	}
+ 
++	mutex_unlock(&dev->fm_lock);
+ 	return ret;
+ }
+ 
+--- a/drivers/media/pci/saa7164/saa7164-encoder.c
++++ b/drivers/media/pci/saa7164/saa7164-encoder.c
+@@ -197,6 +197,9 @@
+ 
+ 	dprintk(DBGLVL_ENC, "%s(id=0x%x)\n", __func__, (u32)id);
+ 
++	if (dev->fm_owned || dev->ports[SAA7164_PORT_ENC1].fm_input)
++		return -EBUSY;
++
+ 	for (i = 0; i < ARRAY_SIZE(saa7164_tvnorms); i++) {
+ 		if (id & saa7164_tvnorms[i].id)
+ 			break;
+@@ -287,6 +290,9 @@
+ 	struct saa7164_dev *dev = port->dev;
+ 
+ 	dprintk(DBGLVL_ENC, "%s() input=%d\n", __func__, i);
++
++	if (dev->fm_owned || dev->ports[SAA7164_PORT_ENC1].fm_input)
++		return -EBUSY;
+ 
+ 	if (i >= 7)
+ 		return -EINVAL;
+@@ -371,6 +377,8 @@
+ 	dprintk(DBGLVL_ENC, "%s() frequency=%d tuner=%d\n", __func__,
+ 		f->frequency, f->tuner);
+ 
++	if (dev->fm_owned || dev->ports[SAA7164_PORT_ENC1].fm_input)
++		return -EBUSY;
+ 	if (f->tuner != 0)
+ 		return -EINVAL;
+ 
+@@ -738,6 +746,7 @@
+ 
+ 	dprintk(DBGLVL_ENC, "%s()\n", __func__);
+ 
++	mutex_lock(&dev->fm_lock);
+ 	/* Shut device down on last close */
+ 	if (atomic_cmpxchg(&fh->v4l_reading, 1, 0) == 1) {
+ 		if (atomic_dec_return(&port->v4l_reader_count) == 0) {
+@@ -745,6 +754,9 @@
+ 			saa7164_encoder_stop_streaming(port);
+ 		}
+ 	}
++
++	saa7164_radio_restore(dev);
++	mutex_unlock(&dev->fm_lock);
+ 
+ 	v4l2_fh_del(&fh->fh, file);
+ 	v4l2_fh_exit(&fh->fh);
+@@ -807,18 +819,35 @@
+ 		return -ESPIPE;
+ 	}
+ 
++	mutex_lock(&dev->fm_lock);
++	if (port->nr != SAA7164_PORT_ENC1 &&
++	    (dev->fm_owned || dev->ports[SAA7164_PORT_ENC1].fm_input)) {
++		mutex_unlock(&dev->fm_lock);
++		return -EBUSY;
++	}
+ 	if (atomic_cmpxchg(&fh->v4l_reading, 0, 1) == 0) {
+ 		if (atomic_inc_return(&port->v4l_reader_count) == 1) {
+ 
+ 			if (saa7164_encoder_initialize(port) < 0) {
++				atomic_set(&fh->v4l_reading, 0);
++				atomic_dec(&port->v4l_reader_count);
+ 				printk(KERN_ERR "%s() EINVAL\n", __func__);
++				mutex_unlock(&dev->fm_lock);
+ 				return -EINVAL;
+ 			}
+ 
+-			saa7164_encoder_start_streaming(port);
++			ret = saa7164_encoder_start_streaming(port);
++			if (ret < 0) {
++				atomic_set(&fh->v4l_reading, 0);
++				atomic_dec(&port->v4l_reader_count);
++				mutex_unlock(&dev->fm_lock);
++				return ret;
++			}
+ 			msleep(200);
+ 		}
+ 	}
++
++	mutex_unlock(&dev->fm_lock);
+ 
+ 	/* blocking wait for buffer */
+ 	if ((file->f_flags & O_NONBLOCK) == 0) {
+@@ -907,14 +936,31 @@
+ 	if (!(req_events & (EPOLLIN | EPOLLRDNORM)))
+ 		return mask;
+ 
++	mutex_lock(&port->dev->fm_lock);
++	if (port->nr != SAA7164_PORT_ENC1 &&
++	    (port->dev->fm_owned || port->dev->ports[SAA7164_PORT_ENC1].fm_input)) {
++		mutex_unlock(&port->dev->fm_lock);
++		return mask | EPOLLERR;
++	}
+ 	if (atomic_cmpxchg(&fh->v4l_reading, 0, 1) == 0) {
+ 		if (atomic_inc_return(&port->v4l_reader_count) == 1) {
+-			if (saa7164_encoder_initialize(port) < 0)
++			if (saa7164_encoder_initialize(port) < 0) {
++				atomic_set(&fh->v4l_reading, 0);
++				atomic_dec(&port->v4l_reader_count);
++				mutex_unlock(&port->dev->fm_lock);
+ 				return mask | EPOLLERR;
+-			saa7164_encoder_start_streaming(port);
++			}
++			if (saa7164_encoder_start_streaming(port) < 0) {
++				atomic_set(&fh->v4l_reading, 0);
++				atomic_dec(&port->v4l_reader_count);
++				mutex_unlock(&port->dev->fm_lock);
++				return mask | EPOLLERR;
++			}
+ 			msleep(200);
+ 		}
+ 	}
++
++	mutex_unlock(&port->dev->fm_lock);
+ 
+ 	/* Pull the first buffer from the used list */
+ 	if (!list_empty(&port->list_buf_used.list))
+@@ -1081,6 +1127,8 @@
+ 	}
+ 
+ 	port->v4l_device->ctrl_handler = hdl;
++	if (dev->board == SAA7164_BOARD_HAUPPAUGE_HVR2255)
++		port->v4l_device->lock = &dev->fm_lock;
+ 	v4l2_ctrl_handler_setup(hdl);
+ 	video_set_drvdata(port->v4l_device, port);
+ 	result = video_register_device(port->v4l_device,
+--- /dev/null
++++ b/drivers/media/pci/saa7164/saa7164-radio.c
+@@ -0,0 +1,369 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/* HVR2255 Si4702 FM control, verified subsystem 0070:f111.
++ * Register protocol: Si470x AN230. Board routing recovered from hcw89 34216.
++ * TV tuners/demodulators are not accessed by this receiver implementation.
++ */
++#include "saa7164.h"
++#include <linux/delay.h>
++
++struct saa7164_radio {
++	struct saa7164_dev *dev;
++	struct video_device vdev;
++	struct v4l2_ctrl_handler ctrls;
++	u16 regs[16];
++	u32 frequency;
++	u8 saved_mux;
++	s8 saved_volume;
++	bool powered;
++	bool muted;
++};
++
++static int fm_read(struct saa7164_radio *r)
++{
++	u8 data[32];
++	struct i2c_msg msg = { .addr = 0x10, .flags = I2C_M_RD,
++		.len = sizeof(data), .buf = data };
++	int i, ret = i2c_transfer(&r->dev->i2c_bus[2].i2c_adap, &msg, 1);
++
++	if (ret != 1)
++		return ret < 0 ? ret : -EIO;
++	for (i = 0; i < 16; i++)
++		r->regs[(i + 10) % 16] = (data[2*i] << 8) | data[2*i+1];
++	return 0;
++}
++
++static int fm_write(struct saa7164_radio *r, unsigned int end)
++{
++	u8 data[12];
++	struct i2c_msg msg = { .addr = 0x10, .buf = data };
++	unsigned int i;
++	int ret;
++
++	if (end < 2 || end > 7)
++		return -EINVAL;
++	msg.len = (end - 1) * 2;
++	for (i = 2; i <= end; i++) {
++		data[(i-2)*2] = r->regs[i] >> 8;
++		data[(i-2)*2+1] = r->regs[i];
++	}
++	ret = i2c_transfer(&r->dev->i2c_bus[2].i2c_adap, &msg, 1);
++	return ret == 1 ? 0 : (ret < 0 ? ret : -EIO);
++}
++
++static void fm_power_down(struct saa7164_radio *r)
++{
++	if (!r->powered)
++		return;
++	/* Use the last valid shadow even if the status read fails. */
++	fm_read(r);
++	r->regs[2] = (r->regs[2] & ~0x4000) | 0x41;
++	r->regs[3] &= ~0x8000;
++	r->regs[4] &= ~0xc000;
++	if (fm_write(r, 4))
++		dev_warn(&r->dev->pci->dev, "FM powerdown failed\n");
++	r->powered = false;
++}
++
++/* Caller holds fm_lock. Called after the final encoder reader closes, too. */
++void saa7164_radio_restore(struct saa7164_dev *dev)
++{
++	struct saa7164_radio *r = dev->radio;
++	struct saa7164_port *p = &dev->ports[SAA7164_PORT_ENC1];
++
++	if (!r || dev->fm_owned || !p->fm_input ||
++	    atomic_read(&p->v4l_reader_count))
++		return;
++	p->fm_input = false;
++	p->mux_input = r->saved_mux;
++	saa7164_api_set_videomux(p);
++	saa7164_api_set_audio_std(p);
++	saa7164_api_set_audio_volume(p, r->saved_volume);
++	/* Leave the shared IF in digital mode for the next TV session. */
++	saa7164_api_configure_dif(p, 0);
++}
++
++static int fm_power_up(struct saa7164_radio *r)
++{
++	struct saa7164_dev *dev = r->dev;
++	struct saa7164_port *p = &dev->ports[SAA7164_PORT_ENC1];
++	int ret;
++
++	if (dev->ports[SAA7164_PORT_TS1].dvb.feeding ||
++	    dev->ports[SAA7164_PORT_TS2].dvb.feeding ||
++	    atomic_read(&p->v4l_reader_count) ||
++	    atomic_read(&dev->ports[SAA7164_PORT_ENC2].v4l_reader_count) ||
++	    atomic_read(&dev->ports[SAA7164_PORT_VBI1].v4l_reader_count) ||
++	    atomic_read(&dev->ports[SAA7164_PORT_VBI2].v4l_reader_count))
++		return -EBUSY;
++	ret = fm_read(r);
++	if (ret)
++		return ret;
++	if ((r->regs[0] & 0xfff) != 0x242)
++		return -ENODEV;
++	r->powered = true;
++	r->regs[2] &= ~0x41;
++	r->regs[7] = 0x8100;
++	ret = fm_write(r, 7);
++	if (ret)
++		goto fail;
++	msleep(600);
++	r->regs[2] |= 1;
++	ret = fm_write(r, 2);
++	if (ret)
++		goto fail;
++	msleep(150);
++	ret = fm_read(r);
++	if (ret)
++		goto fail;
++	r->regs[2] = (r->regs[2] | 0xc000) & ~0x2040;
++	if (r->muted)
++		r->regs[2] &= ~0x4000;
++	r->regs[4] = (r->regs[4] & ~0x583f) | 4;
++	r->regs[5] = 0x2a; /* 87.5..108 MHz, 50 kHz spacing, volume 10. */
++	r->regs[6] = (r->regs[6] & ~0x1ff) | 8;
++	ret = fm_write(r, 6);
++	if (ret)
++		goto fail;
++	r->saved_mux = p->mux_input;
++	r->saved_volume = p->ctl_volume;
++	p->fm_input = true;
++	p->mux_input = 1;
++	if (saa7164_api_set_videomux(p) != SAA_OK ||
++	    saa7164_api_set_audio_std(p) != SAA_OK ||
++	    saa7164_api_set_audio_volume(p, 0) != SAA_OK) {
++		ret = -EIO;
++		goto fail;
++	}
++	return 0;
++fail:
++	fm_power_down(r);
++	if (p->fm_input) {
++		p->fm_input = false;
++		p->mux_input = r->saved_mux;
++		saa7164_api_set_videomux(p);
++		saa7164_api_set_audio_std(p);
++		saa7164_api_set_audio_volume(p, r->saved_volume);
++	}
++	return ret;
++}
++
++static int fm_wait_stc(struct saa7164_radio *r, bool set)
++{
++	unsigned long deadline = jiffies + msecs_to_jiffies(3000);
++	int ret;
++
++	do {
++		ret = fm_read(r);
++		if (ret)
++			return ret;
++		if (!!(r->regs[10] & 0x4000) == set)
++			return 0;
++		msleep(50);
++	} while (time_before(jiffies, deadline));
++	return -ETIMEDOUT;
++}
++
++static int fm_querycap(struct file *file, void *priv, struct v4l2_capability *cap)
++{
++	struct saa7164_radio *r = video_drvdata(file);
++	strscpy(cap->driver, "saa7164-fm", sizeof(cap->driver));
++	strscpy(cap->card, "HVR2255 FM radio", sizeof(cap->card));
++	snprintf(cap->bus_info, sizeof(cap->bus_info), "PCI:%s", pci_name(r->dev->pci));
++	return 0;
++}
++
++static int fm_g_tuner(struct file *file, void *priv, struct v4l2_tuner *t)
++{
++	struct saa7164_radio *r = video_drvdata(file);
++	int ret;
++
++	if (t->index)
++		return -EINVAL;
++	strscpy(t->name, "FM", sizeof(t->name));
++	t->type = V4L2_TUNER_RADIO;
++	t->capability = V4L2_TUNER_CAP_LOW | V4L2_TUNER_CAP_STEREO;
++	t->rangelow = 87500 * 16;
++	t->rangehigh = 108000 * 16;
++	t->audmode = V4L2_TUNER_MODE_STEREO;
++	t->rxsubchans = V4L2_TUNER_SUB_MONO;
++	t->signal = 0;
++	if (r->powered) {
++		ret = fm_read(r);
++		if (ret)
++			return ret;
++		t->signal = min_t(u32, (r->regs[10] & 255) * 873, 65535);
++		if (r->regs[10] & 0x100)
++			t->rxsubchans |= V4L2_TUNER_SUB_STEREO;
++	}
++	return 0;
++}
++
++static int fm_s_tuner(struct file *file, void *priv, const struct v4l2_tuner *t)
++{
++	return t->index || t->audmode != V4L2_TUNER_MODE_STEREO ? -EINVAL : 0;
++}
++
++static int fm_g_frequency(struct file *file, void *priv, struct v4l2_frequency *f)
++{
++	struct saa7164_radio *r = video_drvdata(file);
++	if (f->tuner)
++		return -EINVAL;
++	f->type = V4L2_TUNER_RADIO;
++	f->frequency = r->frequency;
++	return 0;
++}
++
++static int fm_s_frequency(struct file *file, void *priv, const struct v4l2_frequency *f)
++{
++	struct saa7164_radio *r = video_drvdata(file);
++	u16 channel;
++	int ret, clear_ret;
++
++	if (f->tuner || f->type != V4L2_TUNER_RADIO ||
++	    f->frequency < 87500*16 || f->frequency > 108000*16 ||
++	    (f->frequency - 87500*16) % (50*16))
++		return -EINVAL;
++	if (!r->powered) {
++		ret = fm_power_up(r);
++		if (ret)
++			return ret;
++	}
++	channel = (f->frequency - 87500*16) / (50*16);
++	r->regs[3] = (r->regs[3] & ~0x83ff) | 0x8000 | channel;
++	ret = fm_write(r, 3);
++	if (!ret)
++		ret = fm_wait_stc(r, true);
++	r->regs[3] &= ~0x8000;
++	clear_ret = fm_write(r, 3);
++	if (ret || clear_ret)
++		return ret ? ret : clear_ret;
++	ret = fm_wait_stc(r, false);
++	if (ret)
++		return ret;
++	if ((r->regs[11] & 0x3ff) != channel)
++		return -EIO;
++	r->frequency = f->frequency;
++	return 0;
++}
++
++static int fm_s_ctrl(struct v4l2_ctrl *ctrl)
++{
++	struct saa7164_radio *r = container_of(ctrl->handler, struct saa7164_radio, ctrls);
++	if (ctrl->id != V4L2_CID_AUDIO_MUTE)
++		return -EINVAL;
++	r->muted = ctrl->val;
++	if (!r->powered)
++		return 0;
++	if (r->muted)
++		r->regs[2] &= ~0x4000;
++	else
++		r->regs[2] |= 0x4000;
++	return fm_write(r, 2);
++}
++
++static int fm_open(struct file *file)
++{
++	struct saa7164_radio *r = video_drvdata(file);
++	struct saa7164_dev *dev = r->dev;
++	int ret;
++
++	mutex_lock(&dev->fm_lock);
++	if (dev->fm_owned || dev->ports[SAA7164_PORT_ENC1].fm_input ||
++	    dev->ports[SAA7164_PORT_TS1].dvb.feeding ||
++	    dev->ports[SAA7164_PORT_TS2].dvb.feeding) {
++		ret = -EBUSY;
++		goto out;
++	}
++	ret = v4l2_fh_open(file);
++	if (!ret)
++		dev->fm_owned = true;
++out:
++	mutex_unlock(&dev->fm_lock);
++	return ret;
++}
++
++static int fm_release(struct file *file)
++{
++	struct saa7164_radio *r = video_drvdata(file);
++	struct saa7164_dev *dev = r->dev;
++	mutex_lock(&dev->fm_lock);
++	fm_power_down(r);
++	dev->fm_owned = false;
++	saa7164_radio_restore(dev);
++	mutex_unlock(&dev->fm_lock);
++	return v4l2_fh_release(file);
++}
++
++static const struct v4l2_ctrl_ops fm_ctrl_ops = { .s_ctrl = fm_s_ctrl };
++static const struct v4l2_file_operations fm_fops = {
++	.owner = THIS_MODULE, .open = fm_open, .release = fm_release,
++	.unlocked_ioctl = video_ioctl2,
++};
++static const struct v4l2_ioctl_ops fm_ioctl_ops = {
++	.vidioc_querycap = fm_querycap,
++	.vidioc_g_tuner = fm_g_tuner, .vidioc_s_tuner = fm_s_tuner,
++	.vidioc_g_frequency = fm_g_frequency, .vidioc_s_frequency = fm_s_frequency,
++};
++static void fm_free(struct video_device *vdev)
++{
++	struct saa7164_radio *r = container_of(vdev, struct saa7164_radio, vdev);
++	v4l2_ctrl_handler_free(&r->ctrls);
++	kfree(r);
++}
++
++int saa7164_radio_register(struct saa7164_dev *dev)
++{
++	struct saa7164_radio *r;
++	int ret;
++
++	if (dev->board != SAA7164_BOARD_HAUPPAUGE_HVR2255 ||
++	    dev->pci->subsystem_vendor != 0x0070 || dev->pci->subsystem_device != 0xf111)
++		return 0;
++	r = kzalloc(sizeof(*r), GFP_KERNEL);
++	if (!r)
++		return -ENOMEM;
++	r->dev = dev;
++	r->frequency = 98900 * 16;
++	ret = fm_read(r);
++	if (ret || (r->regs[0] & 0xfff) != 0x242) {
++		kfree(r);
++		return ret ? ret : -ENODEV;
++	}
++	v4l2_ctrl_handler_init(&r->ctrls, 1);
++	v4l2_ctrl_new_std(&r->ctrls, &fm_ctrl_ops, V4L2_CID_AUDIO_MUTE, 0, 1, 1, 0);
++	if (r->ctrls.error) {
++		ret = r->ctrls.error;
++		fm_free(&r->vdev);
++		return ret;
++	}
++	strscpy(r->vdev.name, "HVR2255 FM radio", sizeof(r->vdev.name));
++	r->vdev.v4l2_dev = &dev->v4l2_dev;
++	r->vdev.fops = &fm_fops;
++	r->vdev.ioctl_ops = &fm_ioctl_ops;
++	r->vdev.release = fm_free;
++	r->vdev.lock = &dev->fm_lock;
++	r->vdev.ctrl_handler = &r->ctrls;
++	r->vdev.device_caps = V4L2_CAP_RADIO | V4L2_CAP_TUNER;
++	video_set_drvdata(&r->vdev, r);
++	dev->radio = r;
++	ret = video_register_device(&r->vdev, VFL_TYPE_RADIO, -1);
++	if (ret) {
++		dev->radio = NULL;
++		fm_free(&r->vdev);
++		return ret;
++	}
++	dev_info(&dev->pci->dev, "registered radio%d: HVR2255 FM (no TV retune)\n", r->vdev.num);
++	return 0;
++}
++
++void saa7164_radio_unregister(struct saa7164_dev *dev)
++{
++	struct saa7164_radio *r = dev->radio;
++	if (r) {
++		mutex_lock(&dev->fm_lock);
++		fm_power_down(r);
++		dev->radio = NULL;
++		mutex_unlock(&dev->fm_lock);
++		video_unregister_device(&r->vdev);
++	}
++}
+--- a/drivers/media/pci/saa7164/saa7164-vbi.c
++++ b/drivers/media/pci/saa7164/saa7164-vbi.c
+@@ -418,6 +418,9 @@
+ 		return -ENODEV;
+ 
+ 	dev = port->dev;
++	if (READ_ONCE(dev->fm_owned))
++		return -EBUSY;
++
+ 
+ 	dprintk(DBGLVL_VBI, "%s()\n", __func__);
+ 
+@@ -441,6 +444,7 @@
+ 
+ 	dprintk(DBGLVL_VBI, "%s()\n", __func__);
+ 
++	mutex_lock(&dev->fm_lock);
+ 	/* Shut device down on last close */
+ 	if (atomic_cmpxchg(&fh->v4l_reading, 1, 0) == 1) {
+ 		if (atomic_dec_return(&port->v4l_reader_count) == 0) {
+@@ -449,6 +453,7 @@
+ 		}
+ 	}
+ 
++	mutex_unlock(&dev->fm_lock);
+ 	v4l2_fh_del(&fh->fh, file);
+ 	v4l2_fh_exit(&fh->fh);
+ 	kfree(fh);
+@@ -509,11 +514,19 @@
+ 		return -ESPIPE;
+ 	}
+ 
++	mutex_lock(&port->dev->fm_lock);
++	if (port->dev->fm_owned || port->dev->ports[SAA7164_PORT_ENC1].fm_input) {
++		mutex_unlock(&port->dev->fm_lock);
++		return -EBUSY;
++	}
+ 	if (atomic_cmpxchg(&fh->v4l_reading, 0, 1) == 0) {
+ 		if (atomic_inc_return(&port->v4l_reader_count) == 1) {
+ 
+ 			if (saa7164_vbi_initialize(port) < 0) {
+ 				printk(KERN_ERR "%s() EINVAL\n", __func__);
++				atomic_set(&fh->v4l_reading, 0);
++				atomic_dec(&port->v4l_reader_count);
++				mutex_unlock(&port->dev->fm_lock);
+ 				return -EINVAL;
+ 			}
+ 
+@@ -521,6 +534,8 @@
+ 			msleep(200);
+ 		}
+ 	}
++
++	mutex_unlock(&port->dev->fm_lock);
+ 
+ 	/* blocking wait for buffer */
+ 	if ((file->f_flags & O_NONBLOCK) == 0) {
+@@ -610,14 +625,25 @@
+ 	if (!video_is_registered(port->v4l_device))
+ 		return EPOLLERR;
+ 
++	mutex_lock(&port->dev->fm_lock);
++	if (port->dev->fm_owned || port->dev->ports[SAA7164_PORT_ENC1].fm_input) {
++		mutex_unlock(&port->dev->fm_lock);
++		return EPOLLERR;
++	}
+ 	if (atomic_cmpxchg(&fh->v4l_reading, 0, 1) == 0) {
+ 		if (atomic_inc_return(&port->v4l_reader_count) == 1) {
+-			if (saa7164_vbi_initialize(port) < 0)
++			if (saa7164_vbi_initialize(port) < 0) {
++				atomic_set(&fh->v4l_reading, 0);
++				atomic_dec(&port->v4l_reader_count);
++				mutex_unlock(&port->dev->fm_lock);
+ 				return EPOLLERR;
++			}
+ 			saa7164_vbi_start_streaming(port);
+ 			msleep(200);
+ 		}
+ 	}
++
++	mutex_unlock(&port->dev->fm_lock);
+ 
+ 	/* blocking wait for buffer */
+ 	if ((file->f_flags & O_NONBLOCK) == 0) {
+--- a/drivers/media/pci/saa7164/saa7164.h
++++ b/drivers/media/pci/saa7164/saa7164.h
+@@ -385,6 +385,7 @@
+ 	u32 width;
+ 	u32 freq;
+ 	u8 mux_input;
++	bool fm_input; /* Explicit experimental input; false for all TV paths. */
+ 	u8 encoder_profile;
+ 	u8 video_format;
+ 	u8 audio_format;
+@@ -427,7 +428,12 @@
+ 	u32 done_first_interrupt;
+ };
+ 
++struct saa7164_radio;
++
+ struct saa7164_dev {
++	struct mutex fm_lock;
++	struct saa7164_radio *radio;
++	bool fm_owned;
+ 	struct list_head	devlist;
+ 	atomic_t		refcount;
+ 
+@@ -627,3 +633,7 @@
+ #define saa7164_readb(reg)             readl(dev->bmmio + (reg))
+ #define saa7164_writeb(reg, value)     writel((value), dev->bmmio + (reg))
+ 
++
++int saa7164_radio_register(struct saa7164_dev *dev);
++void saa7164_radio_unregister(struct saa7164_dev *dev);
++void saa7164_radio_restore(struct saa7164_dev *dev);

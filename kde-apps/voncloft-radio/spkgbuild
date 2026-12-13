@@ -1,0 +1,19 @@
+# description : Native Qt6 FM radio with LCD display, auto seek, six favorites and stereo sound bars
+# depends : cmake qt6 ffmpeg radio-support
+
+name=voncloft-radio
+version=1.1.0
+release=1
+source="source/CMakeLists.txt source/main.cpp source/org.voncloft.Radio.desktop source/README.md source/LICENSE"
+options="!checksum"
+
+build() {
+    # Scratch flattens local sources. Reconstruct the source directory.
+    for file in $source; do
+        install -Dm644 "$SRC/${file##*/}" "$SRC/$file"
+    done
+    cmake -S "$SRC/source" -B "$SRC/build" \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "$SRC/build" --parallel 4
+    DESTDIR="$PKG" cmake --install "$SRC/build"
+}

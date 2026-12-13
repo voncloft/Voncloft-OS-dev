@@ -151,6 +151,8 @@ d:markdownpart
 d:kimageannotator
 d:okular
 d:kdiff3
+d:voncloft-radio
+d:voncloft-radio/source
 d:akonadi-mime
 d:kmplot
 d:ktp-call-ui
@@ -710,6 +712,14 @@ f:feec0faca2198f659ff610860cc22878:okular/.pkgfiles
 f:69b57f198a0a86d37015114c06eb5146:okular/CHANGELOG
 f:7beae4e44df5ff95c49313602c62ffc9:okular/spkgbuild
 f:de130a07e29c77cb56d32ecce1801fdb:kdiff3/spkgbuild
+f:4bdcf0e147152c5f26b93b2794f66a8e:voncloft-radio/.pkgfiles
+f:fd441ece713efd1c31fe9bd7053b8806:voncloft-radio/source/CMakeLists.txt
+f:0f87980cb642672698b9ee4b1f6c23a9:voncloft-radio/source/main.cpp
+f:2254e6989e26cab2c7851ec1ac0ccc40:voncloft-radio/source/org.voncloft.Radio.desktop
+f:a362c03f8df4e23f8a155e1cb2c45b2a:voncloft-radio/source/LICENSE
+f:b1104fe9cb726dc441996e0f3ef6ab1a:voncloft-radio/source/README.md
+f:bfa252f87bb4236ba7b36597710519aa:voncloft-radio/spkgbuild
+f:97d6b4d8e52a2b65c6dfe2c5e19c8761:voncloft-radio/override
 f:2bd1459c4bf9184b8eb5f0f8b7415435:akonadi-mime/.pkgfiles
 f:bd6621fdf76adc2e8cb99744af40d376:akonadi-mime/CHANGELOG
 f:2b505bf9c85b40de71dbacb179164b8c:akonadi-mime/spkgbuild

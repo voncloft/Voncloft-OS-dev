@@ -1,8 +1,8 @@
 # description : linux kernel for desktop
-# depends : sof-firmware linux-firmware tuner-firmware thermal-modules-boot uinput-boot
+# depends : sof-firmware linux-firmware tuner-firmware radio-support thermal-modules-boot uinput-boot
 name=linux-desktop
 version=6.19.14
-release=1
+release=2
 
 _name=linux
 source="https://cdn.kernel.org/pub/${_name}/kernel/v${version%%.*}.x/${_name}-$version.tar.xz
@@ -13,6 +13,7 @@ build() {
     cd linux-$version
 
     make mrproper
+    apply-radio-support "$PWD"
     cp $SRC/.config .
 
     # Optionally run menuconfig if you want to customize
