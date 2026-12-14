@@ -1,0 +1,13 @@
+--- a/src/database.cpp
++++ b/src/database.cpp
+@@ -112,6 +112,10 @@
+         return false;
+     }
+ 
++    TRUE_OR_RETURN(execute(QStringLiteral("CREATE INDEX IF NOT EXISTS Enclosures_entryuid_idx ON Enclosures(entryuid);")));
++    TRUE_OR_RETURN(execute(QStringLiteral("CREATE INDEX IF NOT EXISTS Entries_feeduid_id_idx ON Entries(feeduid,id);")));
++    TRUE_OR_RETURN(execute(QStringLiteral("CREATE INDEX IF NOT EXISTS Feeds_url_idx ON Feeds(url);")));
++
+     return true;
+ }
+ 

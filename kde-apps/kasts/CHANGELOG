@@ -537,3 +537,14 @@ Changed from version 26.08.3 to version 26.12.0
 - Receive personal-server library revisions automatically; download changed queue, Inbox, subscriptions and playback state while Kasts is open.
 - Check the small changes endpoint every five seconds, retry failures, and acknowledge only successfully applied snapshots.
 - Newly fetched episodes schedule synchronization; unchanged libraries do not trigger full-sync loops. Requires server 1.1.13 and Android revision 9 for automatic incoming updates on all clients.
+
+26.12.0-13 (2026-12-14)
+- Add missing media-entry, feed/GUID and feed-URL indexes for queue/Inbox synchronization on existing and new databases.
+- Prevent repeated full-library scans on the UI thread during snapshot creation and incoming episode resolution.
+- Verified against the 39,353-episode desktop database: complete native queue/Inbox exchange took 1.206 seconds with maximum event-loop pause 0.638 seconds.
+- Preserve library data and database version; idempotent index creation does not alter New, played, progress or queue state.
+
+26.12.0-14 (2026-12-14)
+- Show update progress as "X of Y: description", retaining the existing progress counts.
+- Describe subscription downloads/uploads, feed refreshes, shared queue/Inbox synchronization, episode downloads/application/uploads, and completion.
+- Use the same format for standalone podcast refreshes. Includes the release-13 database-index freeze fix.

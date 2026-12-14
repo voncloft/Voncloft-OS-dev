@@ -58,6 +58,7 @@ d:libkcompactdisc
 d:kontrast
 d:kgoldrunner
 d:ktp-accounts-kcm
+d:voncloft-favorites
 d:kblocks
 d:eventviews
 d:glaxnimate
@@ -490,6 +491,9 @@ f:e93414ae2741e1c2c7f78798c0fc1f13:kgoldrunner/CHANGELOG
 f:acebf23ab981580c0717dec0d77546be:kgoldrunner/spkgbuild
 f:55bfc0f9f9ec921028a3303a8b2d4a6e:ktp-accounts-kcm/CHANGELOG
 f:ca17dcc5872a3b743f128f4d9359eaed:ktp-accounts-kcm/spkgbuild
+f:c932243c2da454a435b0968cdabd52a7:voncloft-favorites/.pkgfiles
+f:cf4325b6b1a47b247f8309b7a9fc1058:voncloft-favorites/spkgbuild
+f:3a7c029373379909f8d6336bbbddd13b:voncloft-favorites/override
 f:53abddd81b94b32554955e8a8187832d:kblocks/CHANGELOG
 f:34c96da31a62194438498d46940df4ac:kblocks/spkgbuild
 f:679b0c65be949adac76d49d7dc87c020:eventviews/.pkgfiles
@@ -1178,12 +1182,14 @@ f:2316041323ed94a49e0fe4644668e9e5:kasts/.pkgfiles
 f:10b6bb52d76ffb397df5cc4d0d6af5ce:kasts/continue-listening.patch
 f:46b734bfca2aaba4458899a5263a0660:kasts/event-driven-sync.patch
 f:71b5d680ea8e86afac2244dea035eee6:kasts/fix-full-push-feed-url.patch
-f:ef2486a4b08f03e50a113a2601b22508:kasts/CHANGELOG
+f:f640bce396726b7b34a50305b399f87d:kasts/fix-inbox-query-index.patch
+f:d800e3402376e617e41923f5f3ef9bc3:kasts/CHANGELOG
 f:b6c6996c02273769c31a3bf321fc6144:kasts/live-playback-status.patch
 f:4eed4e9aa520f282d721eba5f3e1aac8:kasts/fix-subscription-removal.patch
 f:923cbeef0b5e26825f75bfd2b4b21adf:kasts/new-episode-inbox-sync.patch
+f:2da8a236b9bd3691f1a9ced27bfa1323:kasts/descriptive-sync-progress.patch
 f:0d24fabd9ed788742b63575c3c15936d:kasts/automatic-library-sync.patch
-f:be8bf8dd1b6cbe42766032cd45ee974b:kasts/spkgbuild
+f:c75f8e2ba68c9136177ee2fb6c8d1b2d:kasts/spkgbuild
 f:15c7f87263844df45b64adc9d897e8f2:kasts/continuous-incoming-sync.patch
 f:55b60480a4bc24688d67c3ea83aadd32:kasts/shared-queue-sync.patch
 f:e8cafe207a097ccaab73d6cfd71e6a76:kweathercore/CHANGELOG

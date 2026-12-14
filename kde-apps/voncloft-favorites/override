@@ -1,0 +1,4 @@
+source=local
+url=$source
+update_repo_skip='Locally maintained favorites dependency bundle; no independent upstream release.'
+update_repo_skip_status='Local package'

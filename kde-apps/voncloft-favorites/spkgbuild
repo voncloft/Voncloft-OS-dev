@@ -1,0 +1,35 @@
+# description : Voncloft's favorite desktop applications and repository tools
+# depends : radio-support voncloft-radio kasts steam turnover-golf voncloft-casino smarthome firefox-bin varpeggio libreoffice voncloft-tv chatgpt-desktop kate anki virtualbox todolist kde-updater update-repo
+
+name=voncloft-favorites
+version=1.0.0
+release=2
+options="!checksum"
+
+build() {
+    mkdir -p "$PKG"
+}
+
+# Scratch's default packager rejects an empty staging directory.
+# Override it for this dependency-only package; the archive has no entries.
+pkg_package() {
+    if [ -n "$(find "$PKG" -mindepth 1 -print -quit)" ]; then
+        msgerr "Dependency-only package must have an empty PKG directory"
+        abort 1
+    fi
+
+    case $COMPRESSION_MODE in
+        xz) COMPRESS=-J ;;
+        gz) COMPRESS=-z ;;
+        bz2) COMPRESS=-j ;;
+        *) msgerr "Invalid compression mode: $COMPRESSION_MODE"; abort 1 ;;
+    esac
+
+    tar -c "$COMPRESS" -f "$PACKAGE_DIR/$PKGNAME" --files-from=/dev/null || {
+        rm -f "$PACKAGE_DIR/$PKGNAME"
+        msgerr "Packaging failed: $PKGNAME"
+        abort 1
+    }
+    pkg_genpkgfiles
+    msg "Packaging success: $PKGNAME (dependencies only)"
+}

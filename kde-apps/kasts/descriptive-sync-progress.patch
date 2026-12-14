@@ -1,0 +1,66 @@
+--- a/src/sync/syncjob.cpp
++++ b/src/sync/syncjob.cpp
+@@ -685,7 +685,7 @@
+ 
+ void SyncJob::syncQueueThenEpisodeActions()
+ {
+-    Q_EMIT infoMessage(this, i18n("(Step %1 of %2) Synchronizing shared queue", processedAmount(KJob::Unit::Items), totalAmount(KJob::Unit::Items)));
++    Q_EMIT infoMessage(this, i18n("%1 of %2: Synchronizing shared queue and Inbox", processedAmount(KJob::Unit::Items), totalAmount(KJob::Unit::Items)));
+     auto *job = new QueueSyncJob(m_gpodder, m_device, this);
+     connect(this, &SyncJob::aborting, job, &QueueSyncJob::abort);
+     connect(job, &KJob::result, this, [this](KJob *job) {
+@@ -938,34 +938,34 @@
+ 
+     switch (status) {
+     case Started:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Start sync", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Starting synchronization", processed, total);
+         break;
+     case SubscriptionDownload:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Requesting remote subscription updates", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Downloading subscription changes", processed, total);
+         break;
+     case SubscriptionUpload:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Uploading local subscription updates", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Uploading subscription changes", processed, total);
+         break;
+     case SubscriptionFetch:
+         return i18ncp("Subscription/Episode sync progress step",
+-                      "(Step %3 of %4) Updated %2 of %1 podcast",
+-                      "(Step %3 of %4) Updated %2 of %1 podcasts",
++                      "%3 of %4: Refreshing podcast (%2 of %1 complete)",
++                      "%3 of %4: Refreshing podcasts (%2 of %1 complete)",
+                       m_feedUpdateTotal,
+                       m_feedUpdateProgress,
+                       processed,
+                       total);
+         break;
+     case EpisodeDownload:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Requesting remote episode updates", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Downloading episode changes", processed, total);
+         break;
+     case ApplyEpisodeActions:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Applying remote episode changes", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Applying episode changes", processed, total);
+         break;
+     case EpisodeUpload:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Uploading local episode updates", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Uploading episode changes", processed, total);
+         break;
+     case Finished:
+-        return i18nc("Subscription/Episode sync progress step", "(Step %1 of %2) Finished sync", processed, total);
++        return i18nc("Subscription/Episode sync progress step", "%1 of %2: Synchronization complete", processed, total);
+         break;
+     case Aborted:
+         return i18nc("Subscription/Episode sync progress step", "Sync aborted");
+--- a/src/qml/Main.qml
++++ b/src/qml/Main.qml
+@@ -198,7 +198,7 @@
+     // not allow to add a BusyIndicator
+     UpdateNotification {
+         id: _updateNotification
+-        text: KI18n.i18ncp("Number of Updated Podcasts", "Updated %2 of %1 Podcast", "Updated %2 of %1 Podcasts", Fetcher.updateTotal, Fetcher.updateProgress)
++        text: KI18n.i18ncp("Number of Updated Podcasts", "%2 of %1: Refreshing podcast", "%2 of %1: Refreshing podcasts", Fetcher.updateTotal, Fetcher.updateProgress)
+ 
+         showAbortButton: true
+ 
