@@ -2242,8 +2242,8 @@ f:fe103cf2e94d29a5e78961054ef0f22d:perl-universal-can/CHANGELOG
 f:024f18d21d5930d449096f2baaa781a6:perl-universal-can/spkgbuild
 f:a76e9a6501e35a7b94524e0dac2dd02a:perl-universal-can/override
 f:0d39d010eea97342b4c56eaa05ea3fd6:perl-timedate/.pkgfiles
-f:65cf0a44e5de5e66dc67208a22161c05:perl-timedate/CHANGELOG
-f:5346a15a6f863690dc0213b98b3d9bb6:perl-timedate/spkgbuild
+f:2bbd0909b1c4b30c4f46d3b2a7c1d713:perl-timedate/CHANGELOG
+f:d1d86279143d047f359cbd4002723615:perl-timedate/spkgbuild
 f:530ec0e795f5dfc45ba84b23adb0cc43:perl-timedate/override
 f:3fda7cec8aee54b605c2ea4f096956a9:perl-alien-base-modulebuild/CHANGELOG
 f:06f90860030e82e9ec9d4174c288b3a4:perl-alien-base-modulebuild/spkgbuild

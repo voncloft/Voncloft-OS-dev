@@ -7,3 +7,13 @@ Release=2
 Synopsis:
 Added Changelog to package
 Upgraded from version 3.52.3 to version 3.58.1
+
+----------------------------------------------------------------
+
+Date: Mon Dec 14 03:43:30 EST 2026
+
+Version=3.58.2
+Release=2
+
+Synopsis:
+Changed from version 3.58.1 to version 3.58.2

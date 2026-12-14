@@ -497,3 +497,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 8.3.0 to version 8.7.4
+
+----------------------------------------------------------------
+
+Date: Mon Dec 14 03:43:30 EST 2026
+
+Version=8.8.0
+Release=1
+
+Synopsis:
+Changed from version 8.7.4 to version 8.8.0

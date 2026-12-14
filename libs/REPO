@@ -1121,8 +1121,8 @@ f:a64ae8c87f04c1c3fd6818022befa897:libnotify/CHANGELOG
 f:82abac68efa8a36d085c13e3e6a21473:libnotify/spkgbuild
 f:3c5de5e7003fb295e23a921e1725e24e:libnotify/override
 f:c9b8e6a1c9f862334147521a9f5e3ca1:libsoup/.pkgfiles
-f:77bcb9ca7d92caaf459e9368ce6ad56e:libsoup/CHANGELOG
-f:bd30e620e91752e3ac58da20d384a5a6:libsoup/spkgbuild
+f:b0ea75ed154de8dd30cbf1283f6e04d2:libsoup/CHANGELOG
+f:66812a380b932b9b6161aa31532f1b6f:libsoup/spkgbuild
 f:ca09efb8758bf03bab4aeff56384e994:libsoup/override
 f:000ec2b64be99d37abd15c0178d855f5:libunistring/CHANGELOG
 f:d769e22d17299adf86a013f51dcf52a4:libunistring/spkgbuild
@@ -1163,8 +1163,8 @@ f:f8192b09e9318f1aee131926fdd1b258:apr-util/spkgbuild
 f:eb313b589dbcb2b21fb3f1fba3631d03:libxkbfile/CHANGELOG
 f:7f3d2d650cc0f6fc81daeb144c518592:libxkbfile/spkgbuild
 f:d900f3857ae5cb8bc35e48bb1f1c2b78:libxkbfile/override
-f:942752d301ba299ee2e1712dc5e365f3:fluidsynth/CHANGELOG
-f:1077a1dac946a89c2be043fe9ce72cdf:fluidsynth/spkgbuild
+f:2cd846ebb3761abaf599766919d9666d:fluidsynth/CHANGELOG
+f:448031d9a2df1424f38a8c23f23ea928:fluidsynth/spkgbuild
 f:be22b57369f835a9346ab7aad29e0ba1:libvncserver/spkgbuild
 f:7263370145d3b65a3b18a9086d5e810e:xapian-core/CHANGELOG
 f:0883c450dcb1972fc28915cfd0a72d94:xapian-core/spkgbuild

@@ -190,8 +190,8 @@ f:c0dd249c01ef3729e2317bd5244c2b9b:openjdk/CHANGELOG
 f:ec42fae2cd9c4afedeab617315cd4f55:openjdk/post-install.sh
 f:2bc6b4a036e1d4285cc61e4c79806f6c:openjdk/spkgbuild
 f:ee6652416ff54d5714d6ac79418ec2c1:openjdk/override
-f:6e1f9ec135d7f14b2b6737bd4653a350:flexget/CHANGELOG
-f:53cc750218c80aea5e22c0baa930dc79:flexget/spkgbuild
+f:e0b9b240d400104e52a319c1aca267d2:flexget/CHANGELOG
+f:c0887a1feb5d8d0834b83dc3f2d6a16a:flexget/spkgbuild
 f:9a0e38db754c2c694d32d1da60f925a9:chessx/CHANGELOG
 f:f2a11913ac7171735704aee73ea0607e:chessx/spkgbuild
 f:5ace2e28de51f7029e4750af377bded3:chessx/override

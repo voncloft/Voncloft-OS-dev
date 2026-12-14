@@ -892,8 +892,8 @@ f:27a8ebb6201396e29ff9fa078c00f8c6:recordmydesktop/spkgbuild
 f:211a1773f223b3f281520aa1056395e6:recordmydesktop/shmstr-to-shmproto.patch
 f:b0794a769efd287e9e8c5fb8c3299b35:recordmydesktop/recordmydesktop-bitrate.patch
 f:07c1130b6045f17acdeb2f53017670e7:unrar/.pkgfiles
-f:f00f0cf24369ad42a354c9286c1f819f:unrar/CHANGELOG
-f:69072dd1414fff38a769e7ad1ed775e9:unrar/spkgbuild
+f:b8d4a621709fa05770b21ca6a3f5a57f:unrar/CHANGELOG
+f:ca4ed30d34f9251389f5cd840adfc4f7:unrar/spkgbuild
 f:96d5e1f38985a4647b18f0b4869344f6:unrar/override
 f:2a6379c8f25eb5ca040aeb30046b0e51:flac/.pkgfiles
 f:1952f0ffe9cc4c8e53be4e37f0f2a7ab:flac/CHANGELOG
@@ -1005,8 +1005,8 @@ f:3d5495c9db45828dea12d1241b9710ba:runit/override
 f:e4353e0d84d6acbba2d108b984c1ab88:webkitgtk/CHANGELOG
 f:d06a8b2d8f1a19b16d3969a7269a1b87:webkitgtk/spkgbuild
 f:6b1d975373f83466f03c9ce146cdc4ed:webkitgtk/override
-f:a80b16bd32ed04527025c896442004bb:imagemagick6/CHANGELOG
-f:f42e536a2d334492611f27c9cb67dd69:imagemagick6/spkgbuild
+f:0889b34db3c8c6cc1bee2941c050513a:imagemagick6/CHANGELOG
+f:d3204d3a0d5b98c8b61a9ccd90b2583f:imagemagick6/spkgbuild
 f:329687ee5523b45e06542830f2e77082:imagemagick6/override
 f:1f1d8a6a27b292d083a61231bb4099c4:imagemagick6/ImageMagick-libs_only-1.patch
 f:109b6c1225c8b5d3746bd1bc05013ad6:opus/.pkgfiles
@@ -1490,8 +1490,8 @@ f:4154f15ce8dbfd0134bea8ee42587531:wmderland/spkgbuild
 f:a314de9bcdb12a8ec64c894b193dae5d:sed/.pkgfiles
 f:f1e6a2a6533dd0a99d4bf0e76338126b:sed/CHANGELOG
 f:f798b9f58cf502543718bbb8d225fbc7:sed/spkgbuild
-f:b5ffc7edb838d42d778aaf7621b24a0c:cmus/CHANGELOG
-f:42269f38f02384bdaa24987f71698bc7:cmus/spkgbuild
+f:9254add66dcc2f27298193a6e1f56f68:cmus/CHANGELOG
+f:4bd9bfeef44366bc8b4b012e17da668a:cmus/spkgbuild
 f:2a75f1e241f9fce648dd33a76ac2fe94:pcre/CHANGELOG
 f:3ee691b2e5eaca70de9eeb75a9e479f5:pcre/spkgbuild
 f:2218eb3541c6a8c1241db5707f7760cd:bison/.pkgfiles
@@ -1976,9 +1976,9 @@ f:a510a455224cfd1f49607915aa339203:iproute2/spkgbuild
 f:11d060e6c509938198594f0c3ec038ab:irssi/CHANGELOG
 f:2851b9e442503e849e4938bcd02c1463:irssi/spkgbuild
 f:62ffd45bedc6455ee77ece6339442dc2:frei0r-plugins/.pkgfiles
-f:8286a09788aa238b595c802b10780e70:frei0r-plugins/CHANGELOG
+f:c3bcd47d5b550548380ed7cd11d80b94:frei0r-plugins/CHANGELOG
 f:09e301dde315d24bea0e9be968cd544c:frei0r-plugins/opencv5.patch
-f:c14cf6d0f58014fa72ded6d89ce6bb3e:frei0r-plugins/spkgbuild
+f:460c214a7ff2ecae6676dee6d89df1c4:frei0r-plugins/spkgbuild
 f:d779c65c4ff649530acc5873dc731bf0:frei0r-plugins/override
 f:fe07c432c464e42b023caa057cafb410:dejagnu/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:dejagnu/.nanorc
@@ -2045,8 +2045,8 @@ f:6d1fec1e212084335a5e742b4d97213a:tint2/spkgbuild
 f:00517037c87b7eca99c7b386c038d79b:ncurses/CHANGELOG
 f:1588d5a4584abadc2b514f2b8a3b64d9:ncurses/spkgbuild
 f:c4118f4a09cb0692b3c9ec7f2968ff5b:imagemagick7/.pkgfiles
-f:a23ef5e2016ab0e1c5977881eef7761b:imagemagick7/CHANGELOG
-f:44f1dcb60c209d8c57ab66f4f99cfd00:imagemagick7/spkgbuild
+f:d378eda18643568642b82f47ee966c3a:imagemagick7/CHANGELOG
+f:7935aead885b01608e3012bc436adc3a:imagemagick7/spkgbuild
 f:373952b6aba98a15fb502584ebaa95e6:imagemagick7/override
 f:19c0cf924bb9e7856f8b48702945aa48:unzip/.pkgfiles
 f:01e6b2fcc336999b006986c920f087c4:unzip/unzip-6.0_CVE-2021-4217.patch

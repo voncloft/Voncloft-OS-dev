@@ -2,7 +2,7 @@
 # depends	: pycairo glib
 
 name=python-gobject3
-version=3.58.1
+version=3.58.2
 release=1
 
 _name=pygobject

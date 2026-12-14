@@ -2,7 +2,7 @@
 # depends : python-importlib-metadata
 
 name=python-cx-freeze
-version=8.7.4
+version=8.8.0
 release=1
 
 _name=cx_Freeze
