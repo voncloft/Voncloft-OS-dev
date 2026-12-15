@@ -14,7 +14,7 @@ options="!checksum"
 build()
 {
 	cd *
-	python setup.py build
-	python setup.py install --root=$PKG --prefix=/usr --optimize=1 
+	python3 setup.py build
+	python3 setup.py install --root=$PKG --prefix=/usr --optimize=1
 }
 

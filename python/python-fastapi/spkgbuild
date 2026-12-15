@@ -2,7 +2,7 @@
 # depends : python-starlette python-pydantic
 
 name=python-fastapi
-version=0.168.0
+version=0.168.1
 release=1
 
 _name=${name#python-}
@@ -11,6 +11,6 @@ options="!checksum"
 
 build() {
    cd *
-   python setup.py build
-   python setup.py install --optimize=1 --root=$PKG
+   python3 setup.py build
+   python3 setup.py install --optimize=1 --root=$PKG
  }

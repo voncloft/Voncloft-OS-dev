@@ -9,6 +9,6 @@ _name=core
 source="https://github.com/home-assistant/${_name}/archive/refs/tags/$version.tar.gz"
 build() {
     cd "$SRC/core-$version"
-    python -m build --wheel --no-isolation
-    python -m installer --destdir="$PKG" dist/*.whl
+    python3 -m build --wheel --no-isolation
+    python3 -m installer --destdir="$PKG" dist/*.whl
 }

@@ -1,18 +1,64 @@
 # description : corrects typos in commandline
-# depends : python-colorama python-decorator python-psutil python-pyte python-setuptools python-six
+# depends : python python-colorama python-decorator python-psutil python-pyte python-setuptools python-six
 
 name=python-thefuck
 version=3.32
-release=2
+release=3
 
 _name=${name#python-}
 source="https://files.pythonhosted.org/packages/source/t/${_name}/${_name}-${version}.tar.gz"
 options="!checksum"
 
 build() {
-	cd *
-   	python setup.py build
-   	python setup.py install --optimize=1 --root=$PKG
+    cd "$SRC/${_name}-${version}"
+    export PYTHONNOUSERSITE=1
 
-	
+    # Replace APIs removed by modern setuptools and Python 3.12+.
+    python3 - <<'PY'
+from pathlib import Path
+
+def replace(path, old, new):
+    path = Path(path)
+    text = path.read_text()
+    if old not in text:
+        raise SystemExit("Expected source text missing in " + str(path))
+    path.write_text(text.replace(old, new))
+
+replace("setup.py", "import pkg_resources",
+        "from importlib.metadata import version as distribution_version, PackageNotFoundError")
+replace("setup.py", 'pkg_resources.get_distribution("pip").version',
+        'distribution_version("pip")')
+replace("setup.py", "pkg_resources.DistributionNotFound", "PackageNotFoundError")
+# Current setuptools generates entry points without the old easy_install patch.
+replace("setup.py", "import fastentrypoints\n", "")
+
+Path("thefuck/_compat.py").write_text('''from importlib.util import module_from_spec, spec_from_file_location
+import sys
+
+
+def load_source(name, path):
+    spec = spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError("Cannot load source: " + str(path))
+    previous = sys.modules.get(name)
+    module = module_from_spec(spec)
+    sys.modules[name] = module
+    try:
+        spec.loader.exec_module(module)
+    except BaseException:
+        if previous is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = previous
+        raise
+    return module
+''')
+for path in ("thefuck/conf.py", "thefuck/types.py"):
+    replace(path, "from imp import load_source", "from ._compat import load_source")
+replace("thefuck/system/unix.py", "from distutils.spawn import find_executable",
+        "from shutil import which as find_executable")
+PY
+
+    python3 setup.py build
+    python3 setup.py install --prefix=/usr --optimize=1 --root="$PKG"
 }

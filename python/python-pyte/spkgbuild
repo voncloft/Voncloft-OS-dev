@@ -1,16 +1,18 @@
 # description : Simple VTXXX-compatible terminal emulator
-# depends : python-wcwidth
+# depends : python python-setuptools python-wcwidth
 
 name=python-pyte
 version=0.8.2
-release=6
+release=7
 
 _name=${name#python-}
 source="https://github.com/selectel/${_name}/archive/refs/tags/$version.tar.gz"
 options="!checksum"
 
 build() {
-   cd *
-   python setup.py build
-   python setup.py install --optimize=1 --root=$PKG
+   cd "$SRC/pyte-$version"
+   # pytest-runner is only needed for the obsolete setup.py test command.
+   sed -i '/^[[:space:]]*setup_requires=/d' setup.py
+   python3 setup.py build
+   python3 setup.py install --prefix=/usr --optimize=1 --root="$PKG"
  }

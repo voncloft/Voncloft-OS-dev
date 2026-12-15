@@ -9,7 +9,7 @@ source="https://launchpad.net/${name}/${version%.*}/$version/+download/$name-$ve
 build() {
 	cd $name-$version
 
-	export PYTHON='/usr/bin/python'
+	export PYTHON='/usr/bin/python3'
 	export CFLAGS="$CFLAGS -Wno-deprecated-declarations"
 
 	sed -i configure -e '/CFLAGS=/s/ \-Werror / /'

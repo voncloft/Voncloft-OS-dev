@@ -8,6 +8,6 @@ source="$name-$version.tar.gz::https://github.com/sivel/${name}/archive/v$versio
 
 build() {
 	cd $name-$version
-	python setup.py install -O1 --root=$PKG --prefix=/usr
+	python3 setup.py install -O1 --root=$PKG --prefix=/usr
 	install -Dm 644 $name.1 -t $PKG/usr/share/man/man1
 }

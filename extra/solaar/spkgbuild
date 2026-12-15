@@ -12,8 +12,8 @@ options="!checksum"
 build() {
 	cd *
 	tools/po-compile.sh
-	python setup.py build
-	python setup.py install --skip-build \
+	python3 setup.py build
+	python3 setup.py install --skip-build \
                           --optimize=1 \
                           --root="${PKG}/"
 	

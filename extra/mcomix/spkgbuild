@@ -12,7 +12,7 @@ options="!checksum"
 
 build() {
 	cd "$SRC"/mcomix3*/
-	python installer.py --srcdir=mcomix --target=$PKG/usr/share
+	python3 installer.py --srcdir=mcomix --target=$PKG/usr/share
 	install -dm755 "$PKG"/usr/bin
  	ln -s /usr/share/mcomix/mcomixstarter.py "$PKG"/usr/bin/mcomix
   	ln -s /usr/share/mcomix/comicthumb.py "$PKG"/usr/bin/comicthumb

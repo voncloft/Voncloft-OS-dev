@@ -2,7 +2,7 @@
 # depends : python python-flask python-htmlmin
 
 name=python-flask-htmlmin
-version=4.0.0
+version=5.0.0
 release=1
 
 _name=Flask-HTMLmin
@@ -11,6 +11,6 @@ options="!checksum"
 
 build() {
    cd *
-   python setup.py build
-   python setup.py install --optimize=1 --root=$PKG
+   python3 setup.py build
+   python3 setup.py install --optimize=1 --root=$PKG
  }

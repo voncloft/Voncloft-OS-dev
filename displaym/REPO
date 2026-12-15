@@ -22,5 +22,5 @@ f:3a663c814a301a7ad1dbbd5182d8300c:sddm/sddm
 f:10fe34365e804d2bd600fabb72923706:sddm/CHANGELOG
 f:a6607cb36f020c65e8d94fc4fa91da9d:sddm/spkgbuild
 f:2ef7bca86d496441aef77cbb62c8097f:sddm/pre-install.sh
-f:a1d9782a26bb13dc2bfbb4fc417d89f0:lightdm-gtk-greeter-settings/spkgbuild
+f:bbaa05acac9dfbf393adcce4b7671027:lightdm-gtk-greeter-settings/spkgbuild
 f:91e44578657f052e138bc2231237932a:.httpup-repo.current

@@ -1,13 +1,14 @@
 # description	: Lightweight panel/taskbar written in Python and C for X11 window managers
-# depends	: python  imlib2
+# depends	: python2  imlib2
 
 name=pypanel
 version=2.4
-release=1
+release=2
 _name=PyPanel
 source="https://downloads.sourceforge.net/pypanel/${_name}-$version.tar.gz"
 
 build() {
 	cd "$SRC"/PyPanel*/
-	python setup.py install --root=$PKG
+	# This upstream release requires Python 2.
+	python2 setup.py install --root=$PKG
 }

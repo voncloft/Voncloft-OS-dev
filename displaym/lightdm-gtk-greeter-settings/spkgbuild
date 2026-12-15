@@ -8,6 +8,6 @@ source="https://launchpad.net/${name}/${version%.*}/$version/+download/${name}-$
 
 build() {
 	cd $name-$version
-	python setup.py build
-	python setup.py install --root="$PKG" --optimize='1' --xfce-integration
+	python3 setup.py build
+	python3 setup.py install --root="$PKG" --optimize='1' --xfce-integration
 }

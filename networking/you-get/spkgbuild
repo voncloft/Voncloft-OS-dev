@@ -8,6 +8,6 @@ source="https://github.com/soimort/you-get/archive/v$version/$name-$version.tar.
 
 build() {
 	cd $name-$version
-	python setup.py build
-	python setup.py install --root="$PKG"
+	python3 setup.py build
+	python3 setup.py install --root="$PKG"
 }

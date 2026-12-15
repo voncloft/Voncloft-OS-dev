@@ -69,7 +69,7 @@ f:c7a14f65b50c019ae497388705623f3c:vsftpd/vsftpd.conf
 f:4572dde3cb706400b7f39a6f6dfd5c5c:vsftpd/spkgbuild
 f:a9f7930f64c0fd72e7c0e49cfd676f12:vsftpd/pre-install.sh
 f:497d4af7bf83dbe15393a04847f79571:youtube-dl/CHANGELOG
-f:c71c1cf8de6e2bb5ded1dbb19ec3edf6:youtube-dl/spkgbuild
+f:6e88fa464dc22837cb2b78fd7f0c09fd:youtube-dl/spkgbuild
 f:8778a8a714cdd3072918cd3c0380ed5e:tigervnc/Xsession
 f:377b87f8121c945c497d1eb67dc88628:tigervnc/CHANGELOG
 f:01cb746432115354d4b5e1fda5bddcc4:tigervnc/more-xsessions.patch
@@ -87,7 +87,7 @@ f:42721e96bcd0567c21f5bb89ab7ff7dc:iptraf-ng/.pkgfiles
 f:a7a513da9e4d2b53f0c2272cd1e45e6a:iptraf-ng/CHANGELOG
 f:b8b578a624b152d753dec87f8e99c06e:iptraf-ng/spkgbuild
 f:d4e960361500c6a2e446e95aa28fe643:you-get/CHANGELOG
-f:8888501d8da81ff70d3f896b01788279:you-get/spkgbuild
+f:1c99d368fdcbfc749411dc40d0066973:you-get/spkgbuild
 f:d99f87761f3044c63f07bb5b3d137329:subversion/CHANGELOG
 f:15bf91541dcfa285c8d096b19e42dff1:subversion/spkgbuild
 f:320310f6302f72e228028e6669342d46:hexchat/CHANGELOG

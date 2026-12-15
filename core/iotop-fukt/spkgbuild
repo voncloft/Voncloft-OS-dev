@@ -11,6 +11,6 @@ source="http://guichaz.free.fr/${_upstream_name}/files/${_upstream_name}-$versio
 build()
 {
 	sed -i '7,13d' setup.py
-	python -m build --wheel --no-isolation
-	python -m installer --destdir="$PKG" dist/*.whl
+	python3 -m build --wheel --no-isolation
+	python3 -m installer --destdir="$PKG" dist/*.whl
 }

@@ -1,13 +1,14 @@
 # description	: Openbox menu editor
-# depends	: python  openbox
+# depends	: python2  openbox
 
 name=obmenu
 version=1.0
-release=1
+release=2
 source="https://downloads.sourceforge.net/$name/$name-$version.tar.gz"
 
 build() {
 	cd "$SRC"/obmenu*/
-	python setup.py install --root="$PKG" --optimize=1
+	# This upstream release requires Python 2.
+	python2 setup.py install --root="$PKG" --optimize=1
 }
 

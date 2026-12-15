@@ -314,7 +314,6 @@ d:java-headless
 d:zxing-cpp
 d:cryptsetup
 d:bzip2
-d:obmenu
 d:filesystem
 d:rapidjson
 d:grsync
@@ -377,7 +376,6 @@ d:rust-bindgen
 d:swig
 d:xdo
 d:itstool
-d:obkey
 d:reaver
 d:dwm
 d:acpid
@@ -468,7 +466,6 @@ d:e2fsprogs
 d:dialog
 d:handbrake
 d:bluez
-d:pypanel
 d:fribidi
 d:rpcsvc-proto
 d:zeromq
@@ -519,8 +516,8 @@ f:4fcdbe3d280e2a8fb9c88de8a725d9ef:graphviz/spkgbuild
 f:dde6b899fb1a8e8bd9895aec233a71b6:texinfo/.pkgfiles
 f:344bcc0cb9cbd78f984334f57f9bee9d:texinfo/CHANGELOG
 f:1120c55985bc9cef774852353913f723:texinfo/spkgbuild
-f:b0d57b3ead1825eb16b32ff8a5b2cfcf:fluxbox/CHANGELOG
-f:325c32260ef8583ca16bf72e3b36930a:fluxbox/spkgbuild
+f:dbd2a6891a3b5557d05d980bb7be6837:fluxbox/CHANGELOG
+f:efdfa4c33fe023419747a2f22641c531:fluxbox/spkgbuild
 f:0c73d595eb78f159bea83f33bba15e80:dmenu/dmenu-4.5-xft.diff
 f:eeec3e11ff68f27ebbc3133ad6549f56:dmenu/dmenu-4.5-mouse-support.diff
 f:ed305e809760d532828063b70cec4995:dmenu/CHANGELOG
@@ -591,7 +588,7 @@ f:845ea3d47c233e70d7eca552e84cce71:iftop/spkgbuild
 f:e1a170d61f80094a7475cfba4b918c74:iftop/config-prototype.patch
 f:325fee7def417a0b8190141e89857edb:iftop/override
 f:243d6d02b2f28492cece53a3d086df65:opencl-headers/CHANGELOG
-f:38499968c617b5bae10b71f941545b56:opencl-headers/spkgbuild
+f:0110169e765ef41996a20c1462d6bb42:opencl-headers/spkgbuild
 f:69389bcb2af7371d9350fbb086ef1ad4:opencl-headers/override
 f:ed019f560bfce2aed874a9cf4b31425e:cairomm/CHANGELOG
 f:9b3086e7497683e0aff5d1898ffe5f17:cairomm/spkgbuild
@@ -745,7 +742,7 @@ f:01b4ad0dfb66865c4bfe6131904addbb:p11-kit/CHANGELOG
 f:9235ffdbc1054d2d7d4798841e76b0df:p11-kit/spkgbuild
 f:b6116517eb31b3c6835e1df85b98b1f4:p11-kit/override
 f:9a0031cab0e772ca6e487d161667241e:bamf/CHANGELOG
-f:2c90627e1b5f5df392ad1712060b991f:bamf/spkgbuild
+f:f92dfb374eb7d75de86dc15a6ae3b13c:bamf/spkgbuild
 f:7a75800196d32009ddfd644699a10287:blueman/CHANGELOG
 f:3c19f62250d0e9278196a5ea4454e3b4:blueman/spkgbuild
 f:cf493ad9675c10780919d7e2e9c1cecf:clipit/spkgbuild
@@ -842,8 +839,8 @@ f:b7a7e252833201c06074a78df29e2004:vontools/spkgbuild
 f:bc0eb9536e58d3d6fe6343eb194ede82:vontools/override
 f:991e21a15a6011214415c555dc0b26b7:vontools/outdated
 f:1be980d14f0c41b8db35220d6bf30cd4:upower/.pkgfiles
-f:adc362318147e7659ae2c8725733df4b:upower/CHANGELOG
-f:d0bf23bc4548d2c0096a4a1be4f4997d:upower/spkgbuild
+f:d16f3b73532cdaaecb567a2df5207406:upower/CHANGELOG
+f:2aa425a4dfff303975b3629a58627fe8:upower/spkgbuild
 f:45abd18a184ee871df92fd87c9fbec95:upower/override
 f:f1ac1e6e3e73be6ea3103795677d9d71:mpfr/.pkgfiles
 f:cae79c480fcc79d457fcc36806dab949:mpfr/spkgbuild
@@ -991,8 +988,8 @@ f:0c7ed67b433840cb7e7f8c6c201e5d72:accountsservice/override
 f:f8561b6aedb61fc3150cc2645b5538c4:cdrtools/CHANGELOG
 f:d22664ff5bd18f33ab17d84bfac8364d:cdrtools/spkgbuild
 f:12be4755290018952dab1e614034f345:mitkrb/.pkgfiles
-f:1f3ca4461ef2ac6fc1b768abe8955b66:mitkrb/CHANGELOG
-f:867099004e9da906d4b8e1ec12feab1a:mitkrb/spkgbuild
+f:b223639678b62c058f13f291746eb32e:mitkrb/CHANGELOG
+f:d6541dee99c933bc79da6dd4c717e228:mitkrb/spkgbuild
 f:f453652cba479b4303e440cdd8ac7f25:mitkrb/override
 f:135d8497f69cc9b5d0b3bccbe545e295:cabextract/CHANGELOG
 f:4034db4379f7f52b0b7b82773b8faf5a:cabextract/spkgbuild
@@ -1002,8 +999,8 @@ f:86b481048b8e04feb35b10bef941b023:gwenhywfar/override
 f:770f26510439c550832a292efbb286e4:runit/CHANGELOG
 f:1b1b53a2b238d0e2d91d718200bf1d3b:runit/spkgbuild
 f:3d5495c9db45828dea12d1241b9710ba:runit/override
-f:e4353e0d84d6acbba2d108b984c1ab88:webkitgtk/CHANGELOG
-f:d06a8b2d8f1a19b16d3969a7269a1b87:webkitgtk/spkgbuild
+f:99ed723b6b5d0143b9afeaa1cca07aaa:webkitgtk/CHANGELOG
+f:99b5b6167229f0fb8c17035b81f7cdf0:webkitgtk/spkgbuild
 f:6b1d975373f83466f03c9ce146cdc4ed:webkitgtk/override
 f:0889b34db3c8c6cc1bee2941c050513a:imagemagick6/CHANGELOG
 f:d3204d3a0d5b98c8b61a9ccd90b2583f:imagemagick6/spkgbuild
@@ -1077,7 +1074,7 @@ f:086df2fa0fbd6230700be289e13d23c0:book-stripper/verion_mod
 f:02eb5192a4d6aaf8536ae078fd7d32ba:book-stripper/spkgbuild
 f:bc0eb9536e58d3d6fe6343eb194ede82:book-stripper/override
 f:4d72ce72cbf5046b9e1bb25b03e87b35:mps-youtube/CHANGELOG
-f:1b8d925641a18f51d4da0528d393a660:mps-youtube/spkgbuild
+f:df34d52c7e0c2986d1eca50d55a9b015:mps-youtube/spkgbuild
 f:d8e25f1c3e018207a9622be23891197e:xapian/.pkgfiles
 f:5b7bf970d1e182bf5f737d224e2da9b6:xapian/CHANGELOG
 f:ff457c9f70065981d7173d263d55795d:xapian/spkgbuild
@@ -1098,7 +1095,7 @@ f:9152af24dad0cfee15da3094da963614:cowsay/CHANGELOG
 f:ef8003796a1ede4b0a100af932089017:cowsay/spkgbuild
 f:7091f9a6d97006299a1f27a665b638b6:cowsay/cowsay.patch
 f:9934f245a04686416a496a42340c93ee:terminator/CHANGELOG
-f:c8377d21bc349c5c08909b45874eb6ab:terminator/spkgbuild
+f:0f39008a9d7eda89b49ecd50e9b541de:terminator/spkgbuild
 f:c34e67d0e10d234583e06a8b73d77430:terminator/override
 f:d55e722d40c46c9e7497a50ddcfd81fb:weechat/CHANGELOG
 f:dface30f439d04eb4659d3459e5ec1bf:weechat/spkgbuild
@@ -1194,7 +1191,7 @@ f:37c44a3437c94e7925c5c345a0568b38:hicolor-icon-theme/CHANGELOG
 f:42409f4f6984e2610e02ac85af5b99e1:hicolor-icon-theme/spkgbuild
 f:27c0d1300177a8a7979610b72609df96:speedtest-cli/.pkgfiles
 f:f2d5afae36f9821bbe4a3e82207ffb61:speedtest-cli/CHANGELOG
-f:b60b74d102bfc53a9499a4f02017dbea:speedtest-cli/spkgbuild
+f:aae5a172d2548f98e7b60015a43cf8a6:speedtest-cli/spkgbuild
 f:0f72c3e4ecb2151b0e75edda5113ee96:qutebrowser/CHANGELOG
 f:573d146b490d02c1e72e64598e035549:qutebrowser/spkgbuild
 f:89105158c6582eea6efe69723360136d:playerctl/.pkgfiles
@@ -1239,7 +1236,7 @@ f:cadcb63b9bc269a457a70c58f0d97367:zstd/.pkgfiles
 f:9955cd43e1f9de5b8c8fd2f72f7e1ed6:zstd/CHANGELOG
 f:d7b271a68e60ed2967bd516c979b21b8:zstd/spkgbuild
 f:42668f29c45c9b3dd51ce28e1193a4d4:ranger/CHANGELOG
-f:26e5f89278d8b7225add9d42bb3ad64e:ranger/spkgbuild
+f:8b65eda09584f1bba815ef2b09f93c42:ranger/spkgbuild
 f:2417d60b9c3b3120185fd6ba9e944dc4:ranger/override
 f:544a0f79eafe37db2f4ef0bd52544fe9:inkscape/CHANGELOG
 f:7d92225b612700677cdfb353d1182965:inkscape/spkgbuild
@@ -1568,8 +1565,6 @@ f:5bc8a15b1f11f4e1b59f73e9c3120d67:cryptsetup/readme
 f:8b13adf2783b2edc1d8f800322366747:cryptsetup/CHANGELOG
 f:deedafd855d2828356d79fc05e573f36:cryptsetup/spkgbuild
 f:07c61fc3f1a280cd47ba971e0cbd7589:bzip2/spkgbuild
-f:cd1112c58df931bd11dd1e75d909141b:obmenu/spkgbuild
-f:4032aa371c3227645bc628a5cc2a198e:obmenu/override
 f:b8419160170a41ae01abab13a3b887df:filesystem/hostname
 f:c374459fd914c975b41e68902a40c9e1:filesystem/dircolors.sh
 f:aa116741c76ab220567c0771d2c7d718:filesystem/passwd
@@ -1681,8 +1676,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:b962d9adcbf2870da83024f3269da318:flex/CHANGELOG
-f:a05dfaa2a609e1dae83398a6388ed475:flex/spkgbuild
+f:ed6c18fba15b7d1569c44ad16529525e:flex/CHANGELOG
+f:7290a7187623c6625f198362611cd479:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:bbd7efe6783844098885cdaffa81adcb:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1809,7 +1804,6 @@ f:8f3ea2c1ec8a38957a6d7138b440bff2:xdo/spkgbuild
 f:c0a4d88f5a03e747eb9100df3b5a17c4:itstool/.pkgfiles
 f:64229d073ebfaaea96ed72b4d19ac1b1:itstool/CHANGELOG
 f:952361b55f22d58bb773e2c71fe88830:itstool/spkgbuild
-f:412cdffbc4b37ac962c326144fad13a9:obkey/spkgbuild
 f:5839075cae19030b5de27c8b23f6249b:reaver/spkgbuild
 f:2e02d9e5259bfbccdd04deda388471f5:dwm/CHANGELOG
 f:d1a6c26d64e1c1bcc6e1a5f62ae1ec8a:dwm/spkgbuild
@@ -1895,14 +1889,14 @@ f:0b6f30d003b193f49e0a2aa2850aac3b:makeself/CHANGELOG
 f:97a9142ca38493ad211d25cb66f40257:makeself/spkgbuild
 f:c9695ad50deb49c92aa332e830ccb83f:startup-notification/spkgbuild
 f:19f7c192d0099452972860c2ccea0410:icon-naming-utils/spkgbuild
-f:555b0ff8eaa8fe0af5b96cd26d4409b9:iotop-fukt/spkgbuild
+f:4cc598a60892eb79cf3497ca54d7101e:iotop-fukt/spkgbuild
 f:f6493461cd9eecd1e4dc01bcd2d39def:iotop-fukt/override
 f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild
 f:b59d5df853db897e4147a2a4c45a6d1f:faad2/override
-f:1eacb29045636240dd2bb1b808ff18c7:hugo/CHANGELOG
-f:b96e5f06ab9dd417cc9ebd5fcc048159:hugo/spkgbuild
+f:447885f386b8a5d0360a5b422edfcd96:hugo/CHANGELOG
+f:302abd4e1eea4d7d812f3314920a5f39:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG
@@ -2092,7 +2086,7 @@ f:fd861b2b16ec2201d33d4426c6b32be3:mtdev/.pkgfiles
 f:7c782b5dd1b2fbc839bcccfc4ce59c30:mtdev/CHANGELOG
 f:e9733233a9ece699a2d2f829493cc82e:mtdev/spkgbuild
 f:5a83b480638349d67fe3fddc94dd6bec:streamlink/CHANGELOG
-f:a62312d6d80643d98dd0077e9c700f83:streamlink/spkgbuild
+f:443f806019d1c8fdebdd7d3be522cc60:streamlink/spkgbuild
 f:8766719660dfce741002f1b276ae0543:hwdata/.pkgfiles
 f:22113d4c378af0c1876fcc8f17d14ea1:hwdata/CHANGELOG
 f:5a9c6a843ae13e52da099eea568b5343:hwdata/spkgbuild
@@ -2122,8 +2116,6 @@ f:f715f0b49a44a5764e9379ab3c99d9b1:bluez/run
 f:9303d27fbdbf92477b19f3e914d4bd40:bluez/spkgbuild
 f:ed5071c4a89231f23cbb341f533ac1b6:bluez/bluez-obexd_without_systemd-1.patch
 f:16baf2462c222b819504f9a9ce05300f:bluez/rc.bluetoothd
-f:eadf8809dfc6939ed16dd144d9f719be:pypanel/spkgbuild
-f:0550f1df6d63c5da37f78a562b47ac08:pypanel/override
 f:9a05d359695ccc9073facfe4c61c3565:fribidi/.pkgfiles
 f:918db198e45a69e1da9ba2969fffb515:fribidi/CHANGELOG
 f:0a935b931eb8a8d46c5646c644791843:fribidi/spkgbuild
@@ -2209,7 +2201,7 @@ f:966019be9bdb1097a5095eb9ae1d6c39:foltotar/spkgbuild
 f:bc0eb9536e58d3d6fe6343eb194ede82:foltotar/override
 f:36701c59fa6c88d0bf4ab8c90fb8afc6:foltotar/foltotar
 f:54ddd4adca1a3560ef75c13eb7c4ca53:scons/CHANGELOG
-f:5536b01929e5bd24f1604361888a3372:scons/spkgbuild
+f:b8b90292c6256a2c379457b74b1f36d0:scons/spkgbuild
 f:fd24b601fe2cf5779778da5f7521c917:kernel-prereq/NXP7164-2010-03-10.1.fw
 f:b9fa8f284483480675d29d19e704f62c:kernel-prereq/dvb-fe-tda10048-1.0.fw
 f:766e8169b048498f690be18569bc18a4:kernel-prereq/spkgbuild

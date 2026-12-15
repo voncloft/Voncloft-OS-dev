@@ -2181,8 +2181,8 @@ f:1eb6d58357e8f9bdcced11c9b72f5abf:perl-http-lite/CHANGELOG
 f:07d9f11140f05e6c98dd16de8bd864df:perl-http-lite/spkgbuild
 f:51b9382d4196a47fc3555bc5692b240d:perl-http-lite/override
 f:1f1022924cc824462718f3cd5ff8af64:perl-clone/.pkgfiles
-f:66d0fb180d3f93975074e541d9aee061:perl-clone/CHANGELOG
-f:44a00d6755a8087dc8d13cd5b68214ba:perl-clone/spkgbuild
+f:ea324f4a9e01eab8b9890468ac2d71cc:perl-clone/CHANGELOG
+f:ad5eee173a0c46c0e06b2cc34bf008eb:perl-clone/spkgbuild
 f:7ae68764c537f9b092838b651c5f4340:perl-clone/override
 f:7fb11d7eafc892f9a629d3fdb6df09e9:perl-locale-po/CHANGELOG
 f:4890e7474542bd496777437c7cabb2a1:perl-locale-po/spkgbuild

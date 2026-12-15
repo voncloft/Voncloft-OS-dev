@@ -55,10 +55,10 @@ f:7ff084677614b02915fa8e05e8817cfe:cups-old/run
 f:fe92fe73e29dd55d3f4d0bf55264be65:cups-old/spkgbuild
 f:485892b0c31bacd1d8f96e8d2d470a86:cups-old/pre-install.sh
 f:4b98bb5298da1372b544fa95e592d6c9:ansible-core/CHANGELOG
-f:fd8692a4e6a78d6ace4ad7ce636832cb:ansible-core/spkgbuild
+f:d1b15521a6a192d8d66e628bb780b856:ansible-core/spkgbuild
 f:53c5119ec070febac1de25277335f136:ansible-core/override
 f:0b1cca0c63bb5f782c0cb096867457f9:ansible/CHANGELOG
-f:53f26bbe2ad1b29c52db03e18627248c:ansible/spkgbuild
+f:e70dfc38116af0d535fa8f9408fd0a01:ansible/spkgbuild
 f:1d49537e83959b4d7120bb94589e2a37:.httpup-repo.current
 f:db0e87285cf441bca95ce88a0981efc7:tl-unx/CHANGELOG
 f:9d5d7cfcae9a0502d6fcabb70d077dd2:tl-unx/post-install.sh

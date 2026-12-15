@@ -12,5 +12,5 @@ build() {
 	sed -i 's|etc/bash_completion.d|share/bash-completion/completions|' setup.py
 	sed -i 's|etc/fish/completions|share/fish/completions|' setup.py
 
-	python setup.py install --root=$PKG --optimize=1
+	python3 setup.py install --root=$PKG --optimize=1
 }

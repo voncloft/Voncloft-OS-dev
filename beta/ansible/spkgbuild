@@ -9,6 +9,6 @@ source="https://pypi.python.org/packages/source/a/${name}/${name}-${version}.tar
 
 build() {
 	cd ansible-$version
-	python setup.py build
-	python setup.py install -O1 --root=$PKG
+	python3 setup.py build
+	python3 setup.py install -O1 --root=$PKG
 }

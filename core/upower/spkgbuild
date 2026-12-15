@@ -2,7 +2,7 @@
 # depends	: dbus-glib libgudev libusb
 
 name=upower
-version=1.91.5
+version=1.91.6
 release=1
 backup="etc/UPower/UPower.conf"
 

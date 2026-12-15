@@ -2,7 +2,7 @@
 # depends : python sqlite
 
 name=python-apsw
-version=3.54.1.0
+version=3.55.0.0
 release=1
 
 _name=${name#python-}
@@ -11,6 +11,6 @@ options="!checksum"
 
 build() {
    cd *
-   python setup.py build
-   python setup.py install --optimize=1 --root=$PKG
+   python3 setup.py build
+   python3 setup.py install --optimize=1 --root=$PKG
  }

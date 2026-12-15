@@ -13,8 +13,8 @@ options="!checksum"
 
 build() {
    cd $name-$name-$version$_tag
-   python setup.py build
-   python setup.py install --root=$PKG --optimize=1
+   python3 setup.py build
+   python3 setup.py install --root=$PKG --optimize=1
    ###INSTALL BOOT SCRIPTS###
    create_startup_directories deluged K99deluged S99deluged $SRC $PKG
    create_startup_directories deluge-web K99deluge-web S99deluge-web $SRC $PKG

@@ -10,6 +10,6 @@ source="https://github.com/bdraco/${_name}/archive/refs/tags/v${version}.tar.gz"
 
 build() {
 	cd *
-	python setup.py build
-	python setup.py install --root="${PKG}" --optimize=1
+	python3 setup.py build
+	python3 setup.py install --root="${PKG}" --optimize=1
 }

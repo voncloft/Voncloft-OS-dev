@@ -825,8 +825,8 @@ f:f8c8cb7af983e5527fbac8387303e028:libsndfile/spkgbuild
 f:e3c037aa2629b035c9446d18b8dae4dd:libsndfile/override
 f:cb6205cabfaaf011f071671a53587ef3:libfontenc/CHANGELOG
 f:abebd135d600139d0728862fcc598e99:libfontenc/spkgbuild
-f:152301461340e5b246dfda53572dc8ef:xapp/CHANGELOG
-f:62365c2cb51a83f2bae227b334379f80:xapp/spkgbuild
+f:9b514441ce342ab4b9549c6642c33293:xapp/CHANGELOG
+f:8b4b99e142957d04cc778cbda7e64226:xapp/spkgbuild
 f:ab8ca77860fb35bff9c409b0b1a24e89:libudfread/.pkgfiles
 f:6be33bc2f241870f39e0382e316ae4b8:libudfread/CHANGELOG
 f:61764330cc6547c33b17d38527e7b62b:libudfread/spkgbuild
@@ -1043,8 +1043,8 @@ f:69d3c0cb4f5aba868154ca85d1579e37:nng/CHANGELOG
 f:9f00b1ded0f73e3bcdc552214fe77069:nng/spkgbuild
 f:5b3aea7eb69a6555251b0e714f7b383c:nng/override
 f:e58c034da322ff1e9bca9ede536d6803:libinput/.pkgfiles
-f:2f77226d6fad3975cb99d27c11555406:libinput/CHANGELOG
-f:7755e760cef09dfba93081f9fbecae88:libinput/spkgbuild
+f:a9e6a5d4cfb7205219c211876c86cc50:libinput/CHANGELOG
+f:feefd385c38ebbb99016232dec89bfb0:libinput/spkgbuild
 f:7192e5285e60648290e2192a6a81fe88:libinput/override
 f:d308c65031880635e125678ea21cbb65:kirigami-app-components/spkgbuild
 f:9238463bace141a3d2d75282729ea1e7:pystring/spkgbuild
