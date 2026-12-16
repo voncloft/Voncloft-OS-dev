@@ -1,4 +1,4 @@
 source=local
 url=$source
-update_repo_skip='Locally maintained HVR2255 FM support; rebuild for the target kernel ABI.'
+update_repo_skip='Locally maintained HVR2255 FM patch and helper; applied during desktop kernel builds.'
 update_repo_skip_status='Local package'

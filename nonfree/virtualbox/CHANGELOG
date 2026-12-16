@@ -200,3 +200,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 7.1.16.172425 to version 7.2.22.175245
+
+----------------------------------------------------------------
+
+Date: Tue Dec 15 08:17:04 PM EST 2026
+
+Version=7.2.24.175303
+Release=2
+
+Synopsis:
+Changed from version 7.2.22.175245 to version 7.2.24.175303

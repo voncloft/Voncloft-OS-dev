@@ -404,7 +404,6 @@ d:efivar
 d:makeself
 d:startup-notification
 d:icon-naming-utils
-d:iotop-fukt
 d:potrace
 d:faad2
 d:hugo
@@ -566,14 +565,12 @@ f:10ba6844f54f0135a93e74fb59c3b7c1:cython3/override
 f:db997cc2587fe160f26cc40287befc04:busybox/CHANGELOG
 f:45de326e439ed1393f20b9cd5c55fa22:busybox/config
 f:634419ae0e17c0bc71654b3d195644f4:busybox/spkgbuild
-f:d8d72e4e60be9dfcf373208271818800:radio-support/.pkgfiles
+f:3788cb0f2a44db0fe2fec69448bd2c00:radio-support/.pkgfiles
 f:bef2071702553662bfb1aec74ffc23df:radio-support/apply-radio-support
-f:80974ec5e10a2ea38700be213ed9f0fa:radio-support/post-upgrade.sh
-f:80974ec5e10a2ea38700be213ed9f0fa:radio-support/post-install.sh
 f:cf60fbc0e50f5cc22baaf21400b44cef:radio-support/saa7164-fm.patch
-f:346e4696e9ef3670648a170b6abcb6e4:radio-support/README.md
-f:1be39626aceee060c88db31659c9f6fc:radio-support/spkgbuild
-f:2847b4ef6db49c7d395836d4d8fc2b8b:radio-support/override
+f:a79e144a0a9fe2d91ea7409cf3e186f0:radio-support/README.md
+f:1a7ed72bfdb07fe9faaed4b8c5a6cb28:radio-support/spkgbuild
+f:b3cbb51b5847800ffb4a8fc662122abc:radio-support/override
 f:e8b5cfabaa7b87c6dd5f1f74b8e38e70:gpm/conf
 f:4c2c53bedd7415f946c9e6c918cfd591:gpm/readme
 f:6e49c378ce5d1ee27cacbd833b646061:gpm/rc.gpm
@@ -1889,8 +1886,6 @@ f:0b6f30d003b193f49e0a2aa2850aac3b:makeself/CHANGELOG
 f:97a9142ca38493ad211d25cb66f40257:makeself/spkgbuild
 f:c9695ad50deb49c92aa332e830ccb83f:startup-notification/spkgbuild
 f:19f7c192d0099452972860c2ccea0410:icon-naming-utils/spkgbuild
-f:4cc598a60892eb79cf3497ca54d7101e:iotop-fukt/spkgbuild
-f:f6493461cd9eecd1e4dc01bcd2d39def:iotop-fukt/override
 f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild

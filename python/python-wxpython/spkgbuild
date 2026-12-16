@@ -2,7 +2,7 @@
 # depends : python wxwidgets python-numpy python-sip python-setuptools python-requests cython3
 
 name=python-wxpython
-version=4.3.2
+version=4.4.0
 release=2
 _name=${name#python-}
 source="https://files.pythonhosted.org/packages/source/w/${_name}/${_name}-${version}.tar.gz"

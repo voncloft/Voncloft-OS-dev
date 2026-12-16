@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 2.3.0 to version 2.8.0
+
+----------------------------------------------------------------
+
+Date: Tue Dec 15 08:17:04 PM EST 2026
+
+Version=2.8.1
+Release=1
+
+Synopsis:
+Changed from version 2.8.0 to version 2.8.1

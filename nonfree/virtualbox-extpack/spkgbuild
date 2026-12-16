@@ -2,7 +2,7 @@
 # depends : virtualbox
 
 name=virtualbox-extpack
-version=7.2.22
+version=7.2.24
 release=1
 _name=Oracle_VirtualBox_Extension_Pack
 source="https://download.virtualbox.org/virtualbox/$version/$_name-$version.vbox-extpack"

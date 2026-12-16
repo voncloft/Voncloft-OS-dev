@@ -1,15 +1,21 @@
 # description : IT automation platform
-# depends : python python-cryptography jinja2 python-packaging python-paramiko python-yaml python-resolvelib python-typing_extensions
+# depends : python python-cryptography jinja2 python-packaging python-paramiko python-yaml python-resolvelib python-typing_extensions python-setuptools python-wheel
 
 name=ansible-core
 version=2.22.1
-release=1
+release=2
 
 _name=ansible
 source="${name}-${version}.tar.gz::https://github.com/ansible/${_name}/archive/refs/tags/v${version}.tar.gz"
 
+options="!checksum"
+
 build() {
-	cd ansible-$version
-	python3 -m build --wheel --no-isolation
-	python3 -m installer --destdir=$PKG dist/*.whl
+    cd "ansible-$version"
+    export PYTHONNOUSERSITE=1
+    python3 -m pip wheel --no-cache-dir --no-index --no-deps \
+        --no-build-isolation --wheel-dir dist .
+    # Stage the wheel even when Ansible is already installed on the build host.
+    python3 -m pip install --no-cache-dir --no-index --no-deps --no-user \
+        --ignore-installed --root="$PKG" --prefix=/usr dist/ansible_core-"$version"-*.whl
 }

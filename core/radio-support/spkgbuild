@@ -1,28 +1,15 @@
-# description : Persistent HVR2255 FM driver support and desktop kernel integration
-# depends : tuner-firmware kmod patch
+# description : HVR2255 FM driver patch and desktop kernel patching helper
+# depends : patch
 
 name=radio-support
 version=1.0.0
-release=1
+release=2
 source="saa7164-fm.patch apply-radio-support README.md"
 options="!checksum"
-nostrip="saa7164.ko"
+# This package's documentation is part of its payload.
+KEEP_DOC=yes
 
 build() {
-    local radio_kernel="${RADIO_KERNEL_VERSION:-$(uname -r)}"
-    local radio_tree="/lib/modules/$radio_kernel/build"
-    test -f "$radio_tree/Module.symvers"
-    test "$(cat "$radio_tree/include/config/kernel.release")" = "$radio_kernel"
-    mkdir -p "$SRC/module/drivers/media/pci/saa7164"
-    cp "$radio_tree"/drivers/media/pci/saa7164/*.[ch] \
-       "$radio_tree"/drivers/media/pci/saa7164/Makefile \
-       "$SRC/module/drivers/media/pci/saa7164/"
-    RADIO_SUPPORT_DIR="$SRC" sh "$SRC/apply-radio-support" "$SRC/module"
-    make -C "$radio_tree" M="$SRC/module/drivers/media/pci/saa7164" \
-        CONFIG_VIDEO_SAA7164=m -j4 modules
-    test "$(modinfo -F vermagic "$SRC/module/drivers/media/pci/saa7164/saa7164.ko" | cut -d ' ' -f 1)" = "$radio_kernel"
-    install -Dm644 "$SRC/module/drivers/media/pci/saa7164/saa7164.ko" \
-        "$PKG/lib/modules/$radio_kernel/updates/voncloft-radio/saa7164.ko"
     install -Dm755 "$SRC/apply-radio-support" "$PKG/usr/bin/apply-radio-support"
     install -Dm644 "$SRC/saa7164-fm.patch" "$PKG/usr/share/voncloft-radio/saa7164-fm.patch"
     install -Dm644 "$SRC/README.md" "$PKG/usr/share/doc/radio-support/README.md"

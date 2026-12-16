@@ -16,26 +16,38 @@ FM ownership blocks new DVB feeds. The app releases FM and capture on Stop.
 The encoder's analog IF configuration is returned to digital mode on release.
 The TV Si2157 and LGDT3306A driver sources and firmware are unchanged.
 
-Build needs the prepared source and Module.symvers for the target kernel at
-/lib/modules/KERNEL/build. RADIO_KERNEL_VERSION may select a non-running kernel;
-otherwise uname -r is used. The package places a matching module in updates/
-and keeps the original kernel/drivers/media/pci/saa7164/saa7164.ko intact.
-Install/upgrade only run depmod; they never interrupt a TV session. Reboot once
-to pick up an installed module. Thereafter no unload/reload is needed to switch.
-The stock PCI alias handles boot loading; no SysV daemon or boot script is needed.
+radio-support installs only the FM driver patch, the apply-radio-support helper,
+and this documentation. It depends on patch. Building the package does not need
+an installed kernel, prepared kernel source, kernel headers, or Module.symvers.
+It does not select a kernel using uname, compile or install a module, apply the
+patch, run depmod, or load/unload drivers. There are no install/upgrade hooks.
 
-core/linux-desktop depends on this package and calls apply-radio-support on its
-build source before compiling. This builds support into every subsequent desktop
-kernel. The helper dry-runs the entire patch, tolerates an already-applied patch,
-and fails closed on incompatible source. The server kernel is not modified.
-Rebuild this package if you change to an older/unpatched kernel ABI.
+core/linux-desktop depends on this package and tuner-firmware. It calls
+apply-radio-support on its build source after make mrproper and before compiling.
+The helper dry-runs the entire patch, tolerates an already-applied patch, and
+fails closed on incompatible source. With CONFIG_VIDEO_SAA7164=m, the normal
+kernel build compiles the patched saa7164.ko and modules_install packages it.
+The server kernel is not modified.
 
-To undo the current-kernel override: remove only
-/lib/modules/KERNEL/updates/voncloft-radio/saa7164.ko, run depmod -a KERNEL, and
-reboot. The original module remains available. To undo future kernel integration,
-remove the radio-support dependency and apply-radio-support line from the desktop
-kernel recipe, then rebuild that kernel. Keep tuner-firmware for television.
+For a fresh system, install radio-support first, then build and install
+linux-desktop. No existing target kernel is required to build radio-support.
+On an existing system, installing this package alone does not enable FM in an
+unpatched kernel; build and boot the patched desktop kernel. The stock PCI alias
+handles driver loading at boot; no SysV daemon or boot script is needed.
+
+Release 1 also supplied an override under
+/lib/modules/KERNEL/updates/voncloft-radio/saa7164.ko. Release 2 supplies no module.
+For a manual migration, only remove a leftover override after confirming the
+matching kernel's normal saa7164.ko includes the FM patch, then run depmod -a
+KERNEL and reboot. Do not remove the sole FM-enabled module from an unpatched
+kernel. To undo future kernel integration, remove the radio-support dependency
+and apply-radio-support line from the desktop kernel recipe, then rebuild that
+kernel. Keep tuner-firmware for television.
 
 Verification must distinguish tune/readback and noise capture from reception of
 a broadcast: a connected FM antenna and actual station audio are needed for the
 latter. Signal strength of zero is not evidence of hearing 98.9 The Bear.
+
+Changelog:
+- 1.0.0-2: Package only the patch, helper, and documentation. Remove standalone
+  module compilation, kernel ABI requirements, and install/upgrade hooks.

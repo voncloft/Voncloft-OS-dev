@@ -2,7 +2,7 @@
   # depends : python-appdirs python-distlib python-filelock python-six
 
 name=python-virtualenv
-version=21.17.5
+version=21.18.1
 release=1
 
 _name=${name#python-}

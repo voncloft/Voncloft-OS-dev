@@ -2,7 +2,7 @@
 # depends	: virtualbox-ose
 
 name=virtualbox-ose-additions
-version=7.2.22
+version=7.2.24
 release=2
 source="https://download.virtualbox.org/virtualbox/$version/VBoxGuestAdditions_$version.iso"
 
