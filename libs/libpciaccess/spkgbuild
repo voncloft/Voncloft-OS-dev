@@ -2,7 +2,7 @@
 # description : X11 PCI access library
 
 name=libpciaccess
-version=0.19
+version=0.19.1
 release=3
 source="http://ftp.x.org/pub/individual/lib/${name}-$version.tar.xz"
 

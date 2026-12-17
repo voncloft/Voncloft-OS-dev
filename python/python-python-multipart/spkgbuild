@@ -2,7 +2,7 @@
 # depends : python python-six
 
 name=python-python-multipart
-version=0.0.34
+version=0.0.35
 release=3
 
 _name=${name#python-}

@@ -300,8 +300,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:9b898736679c8eb96ec9856e20aca6c3:flex/CHANGELOG
-f:a75aa38541cdf37228c97262b65baa2d:flex/spkgbuild
+f:cc06e332c95a9d79c2e9e6ca56456966:flex/CHANGELOG
+f:b39b0ddc429fa21895fb52b02c50d144:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild
@@ -395,8 +395,8 @@ f:5b82614a442b93fd8172e0283947f168:tar/CHANGELOG
 f:378b5d97c2968850d206f172ededc09c:tar/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:nano/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:nano/.nanorc
-f:5af43f44dcc056361a7646410bdb5d13:nano/CHANGELOG
-f:9f7f5b008e02dba835cbd4f11ee508f1:nano/spkgbuild
+f:602cc5eac48791e47d28a32040c971a1:nano/CHANGELOG
+f:efe380bda4db3c326f90d877cbc32b7c:nano/spkgbuild
 f:444462f933cb590a9b806c0188c8a562:nano/override
 f:5f02f7a74624cb351ba2027b8dfd9ed9:less/.pkgfiles
 f:21056887f5856ad1a9c9a9fc6fc58622:less/CHANGELOG
@@ -435,6 +435,6 @@ f:db74b1d4ac6285174de1adbe3e6c63d3:sysvinit/.pkgfiles
 f:7791663bc75a6cc875dfb9d680c5a197:sysvinit/CHANGELOG
 f:29aab96fb49a4d5c6bbc626e8b3cf3e3:sysvinit/spkgbuild
 f:3659389e9cc289225ff3c26ceb069f70:shadow/.pkgfiles
-f:0b89780e0a3a2dc4311af833978cd9f6:shadow/CHANGELOG
-f:de9dafaa288d6d0d42a8b69ccaf85a21:shadow/spkgbuild
+f:ba249c9c274072edb6e290569fd3c32c:shadow/CHANGELOG
+f:7a8df17a090170d5c03367c0702f2499:shadow/spkgbuild
 f:1730a9c510bd0476be8267ff6b2a3ac1:.httpup-repo.current

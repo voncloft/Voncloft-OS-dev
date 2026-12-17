@@ -2,7 +2,7 @@
 # description : New generation of the Perl Compatible Regular Expression libraries
 
 name=pcre2
-version=10.49
+version=10.50
 release=3
 source="https://github.com/PCRE2Project/${name}/releases/download/${name}-$version/${name}-$version.tar.bz2"
 

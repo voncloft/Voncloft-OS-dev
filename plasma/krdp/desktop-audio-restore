@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Restore the saved desktop audio route after the last RDP owner dies.
+
+Run independently of the RDP process group so SIGKILL cannot skip cleanup.
+The capture helper and this watcher serialize changes with the same lock.
+"""
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+REMOTE_SINK = 'krdp_remote_playback'
+
+
+def identity(pid):
+    try:
+        fields = Path(f'/proc/{int(pid)}/stat').read_text().rsplit(')', 1)[1].split()
+        return fields[19] if fields[0] not in ('Z', 'X') else None
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def pulse(*args, structured=False):
+    result = subprocess.run(
+        ['pactl'] + (['--format=json'] if structured else []) + list(args),
+        check=True, capture_output=True, text=True, timeout=4,
+    )
+    return json.loads(result.stdout) if structured else result.stdout.strip()
+
+
+def recover(runtime):
+    state_file = runtime / 'state.json'
+    if not state_file.exists():
+        return
+    with (runtime / 'lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not state_file.exists():
+            return
+        state = json.loads(state_file.read_text())
+        if any(started is not None and identity(pid) == started
+               for pid, started in state['owners'].items()):
+            return
+
+        sinks = pulse('list', 'sinks', structured=True)
+        names = {item['index']: item['name'] for item in sinks}
+        local = [name for name in names.values() if name != REMOTE_SINK]
+        if not local:
+            # Keep the saved route until a local output becomes available.
+            return
+        current = pulse('get-default-sink')
+        fallback = state['default']
+        if fallback not in local:
+            fallback = current if current in local else local[0]
+        pulse('set-default-sink', fallback)
+
+        for stream in pulse('list', 'sink-inputs', structured=True):
+            if names.get(stream['sink']) != REMOTE_SINK:
+                continue
+            target = state['streams'].get(str(stream['index']), fallback)
+            if target not in local:
+                target = fallback
+            try:
+                pulse('move-sink-input', str(stream['index']), target)
+            except subprocess.CalledProcessError:
+                # Short notifications can disappear between listing and moving.
+                # A surviving remote stream is checked before unloading below.
+                pass
+        remaining = pulse('list', 'sink-inputs', structured=True)
+        if any(names.get(stream['sink']) == REMOTE_SINK for stream in remaining):
+            raise RuntimeError('Some playback streams could not be restored; retrying')
+
+        for name, muted in state['mutes'].items():
+            if name in local:
+                pulse('set-sink-mute', name, '1' if muted else '0')
+        remote = next((sink for sink in sinks if sink['name'] == REMOTE_SINK), None)
+        if remote:
+            if remote['driver'] != 'module-null-sink.c':
+                raise RuntimeError('Unexpected remote sink driver; keeping saved state')
+            # Read the current module ID: the saved ID can be stale after a
+            # PulseAudio restart and must not unload an unrelated module.
+            pulse('unload-module', str(remote['owner_module']))
+        state_file.unlink()
+        print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} Restored local audio: {fallback}',
+              flush=True)
+
+
+def main():
+    os.umask(0o077)
+    session_runtime = Path(os.environ['XDG_RUNTIME_DIR'])
+    if sys.argv[1:] == ['--ensure-running']:
+        log_dir = Path(os.environ.get('XDG_STATE_HOME', str(Path.home() / '.local/state'))) / 'krdp'
+        log_dir.mkdir(parents=True, exist_ok=True)
+        with (log_dir / 'audio-restore.log').open('a') as log:
+            subprocess.Popen(
+                [sys.executable, str(Path(__file__).resolve())],
+                stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                start_new_session=True, close_fds=True,
+            )
+        return
+    if sys.argv[1:]:
+        raise SystemExit('Usage: desktop-audio-restore [--ensure-running]')
+
+    with (session_runtime / 'desktop-audio-restore.lock').open('a+') as singleton:
+        try:
+            fcntl.flock(singleton, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return
+        singleton.seek(0)
+        singleton.truncate()
+        singleton.write(str(os.getpid()) + '\n')
+        singleton.flush()
+        runtime = session_runtime / 'krdp-audio-routing'
+        last_error = 0.0
+        while session_runtime.is_dir():
+            try:
+                recover(runtime)
+            except (OSError, ValueError, KeyError, TypeError, RuntimeError,
+                    subprocess.SubprocessError) as error:
+                # Keep trying across temporary PulseAudio failures. Never discard
+                # the saved route until all cleanup operations have succeeded.
+                now = time.monotonic()
+                if now - last_error >= 30:
+                    print(f'Audio restore will retry: {error}', file=sys.stderr, flush=True)
+                    last_error = now
+            time.sleep(0.5)
+
+
+if __name__ == '__main__':
+    main()

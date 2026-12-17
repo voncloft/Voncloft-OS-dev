@@ -1203,8 +1203,8 @@ f:33a3950e1d49d895c69ad7989c8afe8f:perl-authen-radius/override
 f:f76d86572a135515dd65a113b238bfd4:perl-cpan-perl-releases/CHANGELOG
 f:bd9f0afe9ba41a758a1729932228d362:perl-cpan-perl-releases/spkgbuild
 f:7b6998744e31f17cab6337f20da8da46:perl-cpan-perl-releases/override
-f:68c1925b958d68b205c926c8570ad85b:perl-convert-asn1/CHANGELOG
-f:cd65439ff41e7a30d10b3a1bba529d95:perl-convert-asn1/spkgbuild
+f:b65b6027bd3f24e60b09fa144ca69ed2:perl-convert-asn1/CHANGELOG
+f:a9a61aa6d88d9ba786dc32ba96297eff:perl-convert-asn1/spkgbuild
 f:4f78f4627624e1edc9dbbebcf3b8a065:perl-convert-asn1/override
 f:24791892d7fe5c5259c7f818c013df6b:perl-io-tee/CHANGELOG
 f:cd8bb77910a639e64175f7107bfab67b:perl-io-tee/spkgbuild
@@ -1274,8 +1274,8 @@ f:b9306762c9757fab5d955b8fc5a2e4a2:perl-test-deep/CHANGELOG
 f:2a7836089ef56f0b5a6ddff6faf1acca:perl-test-deep/spkgbuild
 f:4e6f834da0e5a05eddc4d88f688ce325:perl-test-deep/override
 f:61c25fb5e302b1f3ec4e5102360d7f5b:perl-archive-zip/.pkgfiles
-f:6eef41b160484e0eb4533cac257a3465:perl-archive-zip/CHANGELOG
-f:316df7940aa5363e7ca6b21c39f7d83d:perl-archive-zip/spkgbuild
+f:8c172090af3ecbd2d3b3d4bd2fe4ab2b:perl-archive-zip/CHANGELOG
+f:40a4a37818d3c21066d82b782a47caf0:perl-archive-zip/spkgbuild
 f:571dd745db62baf778c0e73ee2d064ad:perl-archive-zip/override
 f:d13206afd2501e29ad7926f73fcf72d9:perl-xml-filter-buffertext/CHANGELOG
 f:d6c78dfb927c4adfbd7f572ed768abff:perl-xml-filter-buffertext/spkgbuild
@@ -1509,8 +1509,8 @@ f:8368bad059ad8c6cbdba4240aca437b4:perl-dir-self/override
 f:b67f11174c5b917b5a81aa769c67e187:perl-unicode-utf8simple/CHANGELOG
 f:af30cc2ccd5fd02146863c2644de79ec:perl-unicode-utf8simple/spkgbuild
 f:5a20533fd12b82514d018b843a099c3b:perl-unicode-utf8simple/override
-f:22591300844541668db45377b0986699:perl-template-toolkit/CHANGELOG
-f:d6dfb00b41bdc0bf9d669dd571ebdf51:perl-template-toolkit/spkgbuild
+f:9a7006f09fb36fef5668b133fb633cb9:perl-template-toolkit/CHANGELOG
+f:966124b09a5e9bcb33d747c0508c900f:perl-template-toolkit/spkgbuild
 f:fba6512906075548ffa3276d4d69bc9b:perl-template-toolkit/override
 f:759ddbd77aae8f39a7d4d048ec04aee2:perl-class-tiny/CHANGELOG
 f:dff206a5cccd1f66d8ce5bbba2ac6a48:perl-class-tiny/spkgbuild
@@ -1575,8 +1575,8 @@ f:21bec15bfe8f9b6f18f44a183dc3df42:perl-datetime-set/override
 f:17f1f4cab7b55ac3b8eac5a45dd1792f:perl-namespace-clean/CHANGELOG
 f:1372fefd8f089f5d3815fe03444a3567:perl-namespace-clean/spkgbuild
 f:0adf5335b0be52264d8e2ad15a84f253:perl-namespace-clean/override
-f:c6698921818fc6878030a5d5e6c5ffdf:perl-ppi/CHANGELOG
-f:3497c473532b6a364a05eea198476a62:perl-ppi/spkgbuild
+f:598e0d2bde72cd5857c2a1c5b3da30c9:perl-ppi/CHANGELOG
+f:45561f3e0a16b8bacbde794078574fad:perl-ppi/spkgbuild
 f:984a35a7fe20d739124622f46b5ced62:perl-ppi/override
 f:5572dde6db17a013906a2556ee95aedc:perl-sub-uplevel/CHANGELOG
 f:d83a5039dbbbcd878dc5fbe0bfebdaaf:perl-sub-uplevel/spkgbuild
@@ -1653,8 +1653,8 @@ f:a33006884ae6ce88bf4dc35fbf5efd13:perl-task-weaken/override
 f:d9b81cb5d13697b4e185cf0e10af9903:perl-module-install/CHANGELOG
 f:cdd4ae6fd4bef977c52329f61ecd96bf:perl-module-install/spkgbuild
 f:c99cf69bc13ad2809cab37e376c00280:perl-module-install/override
-f:8a5f66b4887a83fa38a5fefc9e783970:perl-error/CHANGELOG
-f:b3b793ef92f115800b05f425b120e6f3:perl-error/spkgbuild
+f:ba1f400497dab198a5da582f6540d8bc:perl-error/CHANGELOG
+f:23f95716b55185a84cab765190d442ab:perl-error/spkgbuild
 f:e9ea65554efc7ed6aff456795f409576:perl-error/override
 f:423fed96c766d10d72cb34b9c5e52202:perl-cgi-fast/CHANGELOG
 f:daa0f5675ff253fd7ade761e262c7a47:perl-cgi-fast/spkgbuild
@@ -2181,8 +2181,8 @@ f:1eb6d58357e8f9bdcced11c9b72f5abf:perl-http-lite/CHANGELOG
 f:07d9f11140f05e6c98dd16de8bd864df:perl-http-lite/spkgbuild
 f:51b9382d4196a47fc3555bc5692b240d:perl-http-lite/override
 f:1f1022924cc824462718f3cd5ff8af64:perl-clone/.pkgfiles
-f:ea324f4a9e01eab8b9890468ac2d71cc:perl-clone/CHANGELOG
-f:ad5eee173a0c46c0e06b2cc34bf008eb:perl-clone/spkgbuild
+f:aafeca0b96c4c11da87bad4bba4dc57f:perl-clone/CHANGELOG
+f:35438d3ff3f6c40722c6fc62206d44f0:perl-clone/spkgbuild
 f:7ae68764c537f9b092838b651c5f4340:perl-clone/override
 f:7fb11d7eafc892f9a629d3fdb6df09e9:perl-locale-po/CHANGELOG
 f:4890e7474542bd496777437c7cabb2a1:perl-locale-po/spkgbuild

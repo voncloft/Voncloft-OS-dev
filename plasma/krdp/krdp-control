@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Start and stop only the current user's KRdp desktop server."""
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+SESSION_KEYS = ('XDG_RUNTIME_DIR', 'XDG_SESSION_TYPE', 'XDG_CURRENT_DESKTOP',
+                'DBUS_SESSION_BUS_ADDRESS', 'WAYLAND_DISPLAY', 'DISPLAY',
+                'XAUTHORITY', 'PULSE_SERVER', 'XDG_STATE_HOME', 'XDG_CONFIG_HOME',
+                'XDG_DATA_HOME')
+
+
+def session_environment(uid):
+    # plasmashell has the Wayland socket name that KWin sets after it starts.
+    for command in ('plasmashell', 'kwin_wayland'):
+        for proc in Path('/proc').glob('[0-9]*'):
+            try:
+                if proc.stat().st_uid != uid or (proc / 'comm').read_text().strip() != command:
+                    continue
+                values = dict(part.split(b'=', 1) for part in (proc / 'environ').read_bytes().split(b'\0') if b'=' in part)
+                env = {key: os.fsdecode(values[os.fsencode(key)]) for key in SESSION_KEYS if os.fsencode(key) in values}
+                runtime = Path(env.get('XDG_RUNTIME_DIR', f'/run/user/{uid}'))
+                if runtime.stat().st_uid != uid or env.get('XDG_SESSION_TYPE') != 'wayland':
+                    continue
+                if not env.get('WAYLAND_DISPLAY'):
+                    sockets = sorted(path for path in runtime.glob('wayland-*') if path.is_socket())
+                    if len(sockets) != 1:
+                        continue
+                    env['WAYLAND_DISPLAY'] = sockets[0].name
+                if not (runtime / env['WAYLAND_DISPLAY']).is_socket() or not env.get('DBUS_SESSION_BUS_ADDRESS'):
+                    continue
+                env['XDG_RUNTIME_DIR'] = str(runtime)
+                return env
+            except (OSError, ValueError):
+                continue
+    return {}
+
+
+def identity(pid):
+    try:
+        proc = Path('/proc') / str(pid)
+        if proc.stat().st_uid != os.getuid() or (proc / 'comm').read_text().strip() != 'krdpserver':
+            return None
+        fields = (proc / 'stat').read_text().rsplit(')', 1)[1].split()
+        return fields[19] if fields[0] not in ('Z', 'X') else None
+    except OSError:
+        return None
+
+
+def servers():
+    return {int(proc.name): started for proc in Path('/proc').glob('[0-9]*')
+            if (started := identity(proc.name)) is not None}
+
+
+def stop():
+    running = servers()
+    for sig, timeout in ((signal.SIGTERM, 6), (signal.SIGKILL, 3)):
+        for pid, started in running.items():
+            if identity(pid) == started:
+                try:
+                    os.kill(pid, sig)
+                except ProcessLookupError:
+                    pass
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline and any(identity(pid) == started for pid, started in running.items()):
+            time.sleep(0.1)
+    if any(identity(pid) == started for pid, started in running.items()):
+        raise RuntimeError('KRdp did not stop')
+    runtime = os.environ.get('XDG_RUNTIME_DIR')
+    if runtime:
+        state = Path(runtime) / 'krdp-audio-routing/state.json'
+        deadline = time.monotonic() + 6
+        while state.exists() and time.monotonic() < deadline:
+            time.sleep(0.1)
+        if state.exists():
+            raise RuntimeError('KRdp stopped, but audio recovery is still pending')
+    print('KRdp stopped; local audio restored.')
+
+
+def start():
+    if servers():
+        print('KRdp is already running.')
+        return
+    if not session_environment(os.getuid()):
+        raise RuntimeError('No active KDE Wayland session; KRdp will start at the next KDE login')
+    launcher = Path.home() / '.local/bin/krdp-session'
+    child = subprocess.Popen([str(launcher)], stdin=subprocess.DEVNULL,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True, close_fds=True)
+    time.sleep(1)
+    if child.poll() is not None and not servers():
+        raise RuntimeError('KRdp failed to start; see ~/.local/state/krdp/server.log')
+    if not servers():
+        raise RuntimeError('KRdp has not started; see ~/.local/state/krdp/server.log')
+    print('KRdp started on port 3390.')
+
+
+def main():
+    if os.getuid() == 0:
+        raise SystemExit('Run krdp-control as your desktop user, without sudo.')
+    action = sys.argv[1] if len(sys.argv) == 2 else ''
+    if action not in ('start', 'stop', 'restart', 'status'):
+        raise SystemExit('Usage: krdp-control {start|stop|restart|status}')
+    os.environ.update(session_environment(os.getuid()))
+    if action == 'status':
+        print('KRdp is running.' if servers() else 'KRdp is stopped.')
+        return
+    if os.environ.get('XDG_RUNTIME_DIR'):
+        subprocess.run([str(Path.home() / '.local/bin/desktop-audio-restore'), '--ensure-running'], check=True)
+    if action in ('stop', 'restart'):
+        stop()
+    if action in ('start', 'restart'):
+        start()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.SubprocessError) as error:
+        raise SystemExit(str(error))

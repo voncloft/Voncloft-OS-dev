@@ -151,9 +151,9 @@ f:fc6c2a77cc57f005937557fae6dc8a48:xlsatoms/spkgbuild
 f:584d0b17a08848b82fe09b141b87f889:nitrogen/spkgbuild
 f:580b14b249f80768bd4a73fea219cd07:xorg-server/.pkgfiles
 f:5e263e1c42bc24fbdc1f9da4b7a62ee9:xorg-server/0001-v2-FS-58644.patch
-f:553a6cb29293cb2c5d16b57c35b10b22:xorg-server/CHANGELOG
+f:25fa51a42f9ddbd3525cf6c03160f509:xorg-server/CHANGELOG
 f:295fc2a9cf201d13b9d69044211b99ba:xorg-server/glvnd-arch.patch
-f:a54b258a7c690882b80782b765e4bbb0:xorg-server/spkgbuild
+f:19eb3f07eaf8deadcc1af6c8797bbe3c:xorg-server/spkgbuild
 f:bf9ad45b6fe50b9776b38c4125b3a6fb:xorg-server/0002-fix-libshadow-2.patch
 f:295fc2a9cf201d13b9d69044211b99ba:xorg-server/glvnd.patch
 f:383da1b4a17e168ccf2896c4d6d805b7:xorg-server/override
@@ -168,8 +168,8 @@ f:cb758efc57a8832b5b4b131ba1f745a9:setxkbmap/.pkgfiles
 f:1d45f3edf7a1c367517f6e55b37825b3:setxkbmap/CHANGELOG
 f:c17897d896ad9c2a3a25d96757e05fd5:setxkbmap/spkgbuild
 f:88c1a427574a1e1a8339cdfdfd032bc8:xdg-desktop-portal/.pkgfiles
-f:2a16dc2a630b9c6d7f56da2b75be2ef3:xdg-desktop-portal/CHANGELOG
-f:e354153cca842caad7b6ee663c2470a5:xdg-desktop-portal/spkgbuild
+f:fd47531a4715c797ed701070eacc1bc6:xdg-desktop-portal/CHANGELOG
+f:5dfacfdcbbd435fd8464a594c0d87830:xdg-desktop-portal/spkgbuild
 f:0fc1e80b1a275fe4b82e1bb5e00347db:xdg-desktop-portal/override
 f:f70be43fc0cf5cd7ddc2d43d8735ee01:xcb-utilities/.pkgfiles
 f:34798c154169e99f3a2b29188040b5b0:xcb-utilities/CHANGELOG

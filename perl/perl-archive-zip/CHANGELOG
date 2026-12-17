@@ -7,3 +7,13 @@ release=3
 Synopsis:
 Added Changelog to package
 Fixed URL
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=1.70
+Release=3
+
+Synopsis:
+Changed from version 1.68 to version 1.70

@@ -606,3 +606,17 @@ Release=2
 
 Synopsis:
 Changed from version 6.8.3 to version 6.8.4
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 2026
+
+Version=6.8.4
+Release=3
+
+Synopsis:
+Package the tested VonOS KRdp input, two-screen, video and 44.1 kHz audio fixes
+as a matched private server/library profile in the desktop user home.
+Add local audio recovery after forced RDP termination, KDE home autostart,
+krdp-start/krdp-stop bash aliases, and home setup/start on install and upgrade.
+Preserve existing settings and TLS identity; generate certificates on fresh installs.

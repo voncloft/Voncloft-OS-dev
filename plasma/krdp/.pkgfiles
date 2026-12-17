@@ -1,4 +1,4 @@
-krdp-6.8.1-2
+krdp-6.8.4-3
 drwxr-xr-x root/root    usr/
 drwxr-xr-x root/root    usr/bin/
 -rwxr-xr-x root/root    usr/bin/krdpserver
@@ -8,8 +8,8 @@ drwxr-xr-x root/root    usr/lib64/cmake/
 drwxr-xr-x root/root    usr/lib64/cmake/KRdp/
 -rw-r--r-- root/root    usr/lib64/cmake/KRdp/KRdpConfig.cmake
 -rw-r--r-- root/root    usr/lib64/cmake/KRdp/KRdpConfigVersion.cmake
--rwxr-xr-x root/root    usr/lib64/libKRdp.so.6.8.1
-lrwxrwxrwx root/root    usr/lib64/libKRdp.so.6 -> libKRdp.so.6.8.1
+-rwxr-xr-x root/root    usr/lib64/libKRdp.so.6.8.4
+lrwxrwxrwx root/root    usr/lib64/libKRdp.so.6 -> libKRdp.so.6.8.4
 lrwxrwxrwx root/root    usr/lib64/libKRdp.so -> libKRdp.so.6
 drwxr-xr-x root/root    usr/lib64/qt6/
 drwxr-xr-x root/root    usr/lib64/qt6/plugins/
@@ -28,6 +28,16 @@ drwxr-xr-x root/root    usr/share/applications/
 -rw-r--r-- root/root    usr/share/applications/org.kde.krdpserver.desktop
 drwxr-xr-x root/root    usr/share/config.kcfg/
 -rw-r--r-- root/root    usr/share/config.kcfg/krdpserversettings.kcfg
+drwxr-xr-x root/root    usr/share/krdp/
+drwxr-xr-x root/root    usr/share/krdp/home-setup/
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/desktop-audio-restore
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/install-home.py
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/krdp-audio-capture
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/krdp-control
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/krdpserver
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/krdp-session
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/libKRdp.so.6
+-rw-r--r-- root/root    usr/share/krdp/home-setup/README.md
 drwxr-xr-x root/root    usr/share/qlogging-categories6/
 -rw-r--r-- root/root    usr/share/qlogging-categories6/kcm_krdpserver.categories
 -rw-r--r-- root/root    usr/share/qlogging-categories6/krdp.categories

@@ -137,3 +137,23 @@ Release=6
 
 Synopsis:
 Upgraded from version 8.0 to version 8.2
+
+----------------------------------------------------------------
+
+Date: Wed Dec 16 03:58:57 EST 2026
+
+Version=8.3
+Release=6
+
+Synopsis:
+Changed from version 8.2 to version 8.3
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=8.3.1
+Release=6
+
+Synopsis:
+Changed from version 8.3 to version 8.3.1

@@ -437,3 +437,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 0.36.0 to version 0.43.0
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=0.43.2
+Release=1
+
+Synopsis:
+Changed from version 0.43.0 to version 0.43.2

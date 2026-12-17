@@ -39,8 +39,8 @@ f:c1dd4004c63edaeaa829e01be5413cfc:tor/torrc
 f:d33c8c6139e48ff9481bd584d44ec436:tor/spkgbuild
 f:f58147f876effca915152f5ca8b60f0f:tor/mkdirs
 f:7d36366889907a378f46922b63e280be:tor/pre-install.sh
-f:0d88c27a77c3a2f2909333215c98739f:wireshark/CHANGELOG
-f:637f48a357c8ef597d4c1d81ad73a54e:wireshark/spkgbuild
+f:afc4525f1d2eb2c17ef5127da4d79563:wireshark/CHANGELOG
+f:e73107288c065bb0896e285b2af18162:wireshark/spkgbuild
 f:1f314102f6de5698a25681d1a290db2c:wireshark/override
 f:6736b07aea5c8a1239a964908036ff95:wireshark/pre-install.sh
 f:837ec239d83abfd2ed4d5cfc78245026:nftables/CHANGELOG
@@ -92,12 +92,12 @@ f:d99f87761f3044c63f07bb5b3d137329:subversion/CHANGELOG
 f:15bf91541dcfa285c8d096b19e42dff1:subversion/spkgbuild
 f:320310f6302f72e228028e6669342d46:hexchat/CHANGELOG
 f:d43ca277ffa8039548a279a4c114b81b:hexchat/spkgbuild
-f:faa60b6cd5d866eb8381a2002a58637e:bind/CHANGELOG
+f:41dcd92b4043bd2722c4b50d8fa58359:bind/CHANGELOG
 f:cd9b62908a6be2bd13619dcda7edcdd4:bind/named.conf
 f:3a7bdc9221be6f91b1b96ba0fe382667:bind/root.hints
 f:78eda3f14608136647796bfb82dd7402:bind/post-install.sh
 f:e868838f27ab81c82dcb63b06155bbb1:bind/127.0.0
-f:1aa7d5950aaec60e6ef3d7cd7341af2b:bind/spkgbuild
+f:ff685863e9fe33ef2167ec70741e8c0c:bind/spkgbuild
 f:15337d7f22033ef0b202e71be64e8960:bind/override
 f:05cc26def44480c59e62f87a78868977:tcpdump/CHANGELOG
 f:94a18eebd3b29fdcdfa96c729c16b7dd:tcpdump/spkgbuild

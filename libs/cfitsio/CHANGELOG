@@ -1,0 +1,9 @@
+Date: Thu Dec 17 03:41:15 EST 2026
+
+cfitsio
+Version=4.8.0
+Release=2
+
+Synopsis:
+Added Changelog to package
+Changed from version 4.7.0 to version 4.8.0

@@ -5507,3 +5507,23 @@ Release=1
 
 Synopsis:
 Changed from version 1.44.23 to version 1.45.0
+
+----------------------------------------------------------------
+
+Date: Wed Dec 16 03:58:57 EST 2026
+
+Version=1.45.1
+Release=1
+
+Synopsis:
+Changed from version 1.45.0 to version 1.45.1
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=1.45.2
+Release=1
+
+Synopsis:
+Changed from version 1.45.1 to version 1.45.2

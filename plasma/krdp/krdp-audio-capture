@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Keep desktop playback remote-only while one or more RDP audio clients exist."""
+import contextlib
+import fcntl
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+os.umask(0o077)
+runtime = Path(os.environ['XDG_RUNTIME_DIR']) / 'krdp-audio-routing'
+runtime.mkdir(mode=0o700, exist_ok=True)
+state_file = runtime / 'state.json'
+sink_name = 'krdp_remote_playback'
+stopping = False
+
+
+def identity(pid):
+    try:
+        text = Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()
+        return text[19] if text[0] != 'Z' else None
+    except (OSError, IndexError):
+        return None
+
+
+parent = os.getppid()
+parent_identity = identity(parent)
+owner = str(os.getpid())
+
+
+def pulse(*args, structured=False):
+    command = ['pactl'] + (['--format=json'] if structured else []) + list(args)
+    result = subprocess.run(command, check=True, capture_output=True, text=True, timeout=4)
+    return json.loads(result.stdout) if structured else result.stdout.strip()
+
+
+def save(state):
+    temp = state_file.with_suffix('.new')
+    temp.write_text(json.dumps(state))
+    os.replace(temp, state_file)
+
+
+@contextlib.contextmanager
+def locked():
+    with (runtime / 'lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def route(state):
+    sinks = pulse('list', 'sinks', structured=True)
+    names = {item['index']: item['name'] for item in sinks}
+    remote = next(item['index'] for item in sinks if item['name'] == sink_name)
+    for item in sinks:
+        name = item['name']
+        if name == sink_name:
+            continue
+        if name not in state['mutes']:
+            state['mutes'][name] = item['mute']
+            save(state)
+        if not item['mute']:
+            pulse('set-sink-mute', name, '1')
+    if pulse('get-default-sink') != sink_name:
+        pulse('set-default-sink', sink_name)
+    for stream in pulse('list', 'sink-inputs', structured=True):
+        if stream['sink'] == remote:
+            continue
+        state['streams'].setdefault(str(stream['index']), names[stream['sink']])
+        save(state)
+        try:
+            pulse('move-sink-input', str(stream['index']), sink_name)
+        except subprocess.CalledProcessError:
+            # A short notification may finish between list and move.
+            pass
+
+
+def restore(state):
+    sinks = pulse('list', 'sinks', structured=True)
+    names = {item['index']: item['name'] for item in sinks}
+    available = set(names.values())
+    fallback = state['default']
+    if fallback not in available:
+        fallback = next((name for name in available if name != sink_name), None)
+    if fallback:
+        pulse('set-default-sink', fallback)
+        for stream in pulse('list', 'sink-inputs', structured=True):
+            if names.get(stream['sink']) != sink_name:
+                continue
+            destination = state['streams'].get(str(stream['index']), fallback)
+            if destination not in available:
+                destination = fallback
+            try:
+                pulse('move-sink-input', str(stream['index']), destination)
+            except subprocess.CalledProcessError:
+                pass
+    if sink_name in available:
+        pulse('unload-module', state['module'])
+    for name, muted in state['mutes'].items():
+        if name in available:
+            pulse('set-sink-mute', name, '1' if muted else '0')
+    state_file.unlink(missing_ok=True)
+
+
+def update(acquire=False, release=False):
+    with locked():
+        state = json.loads(state_file.read_text()) if state_file.exists() else None
+        if state:
+            state['owners'] = {pid: started for pid, started in state['owners'].items()
+                               if identity(pid) == started}
+        if acquire and not state:
+            state = {'default': pulse('get-default-sink'), 'mutes': {}, 'streams': {}, 'owners': {}}
+            state['module'] = pulse('load-module', 'module-null-sink', 'sink_name=' + sink_name,
+                                    'rate=48000', 'channels=2',
+                                    'sink_properties=device.description=Remote_Desktop_Audio')
+        if not state:
+            return
+        if acquire:
+            state['owners'][owner] = identity(owner)
+        if release:
+            state['owners'].pop(owner, None)
+        save(state)
+        if state['owners']:
+            route(state)
+        else:
+            restore(state)
+
+
+def stop(signum, frame):
+    global stopping
+    stopping = True
+
+
+for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+    signal.signal(sig, stop)
+
+capture = None
+try:
+    update(acquire=True)
+    arguments = [arg for arg in sys.argv[1:] if not arg.startswith('--device=')]
+    capture = subprocess.Popen(['parec', '--device=' + sink_name + '.monitor', *arguments])
+    print('RDP audio: home outputs muted; remote playback active', file=sys.stderr, flush=True)
+    while not stopping and identity(parent) == parent_identity and capture.poll() is None:
+        time.sleep(0.5)
+        update()
+finally:
+    if capture and capture.poll() is None:
+        capture.terminate()
+        try:
+            capture.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            capture.kill()
+            capture.wait()
+    update(release=True)
+    print('RDP audio: routing lease released; last client restores home output', file=sys.stderr, flush=True)

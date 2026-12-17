@@ -2927,3 +2927,23 @@ Release=1
 
 Synopsis:
 Changed from version 6.173.3 to version 6.174.1
+
+----------------------------------------------------------------
+
+Date: Wed Dec 16 03:58:57 EST 2026
+
+Version=6.177.0
+Release=1
+
+Synopsis:
+Changed from version 6.174.1 to version 6.177.0
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=6.177.1
+Release=1
+
+Synopsis:
+Changed from version 6.177.0 to version 6.177.1

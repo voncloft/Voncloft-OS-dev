@@ -2,7 +2,7 @@
 # depends : cmake ninja
 
 name=spirv-headers
-version=1.4.363.0
+version=1.4.370.0
 release=2
 
 #source="https://github.com/KhronosGroup/SPIRV-Headers/archive/vulkan-sdk-$version/SPIRV-Headers-vulkan-sdk-$version.tar.gz"

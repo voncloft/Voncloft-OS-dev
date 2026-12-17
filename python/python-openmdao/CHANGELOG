@@ -337,3 +337,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 3.45.1 to version 3.45.2
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=3.46.0
+Release=1
+
+Synopsis:
+Changed from version 3.45.2 to version 3.46.0

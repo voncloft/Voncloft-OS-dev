@@ -1,16 +1,37 @@
 # description : Remote desktop server and libraries for sharing a Plasma session over RDP
-# depends : extra-cmake-modules freerdp kcmutils kconfig kcoreaddons kcrash kdbusaddons kde-deps-installer kguiaddons ki18n kirigami-addons kpipewire kstatusnotifieritem libei libxkbcommon linux-pam pkgconf plasma-wayland-protocols qt6 qtkeychain
+# depends : extra-cmake-modules freerdp kcmutils kconfig kcoreaddons kcrash kdbusaddons kde-deps-installer kguiaddons ki18n kirigami-addons kpipewire kstatusnotifieritem libei libxkbcommon linux-pam openssl pkgconf plasma-wayland-protocols pulseaudio python qt6 qtkeychain util-linux
 
 name=krdp
 version=6.8.4
-release=2
+release=3
 
-source="https://download.kde.org/stable/plasma/$version/${name}-$version.tar.xz"
+source="https://download.kde.org/stable/plasma/$version/${name}-$version.tar.xz
+        krdp-vonos.patch
+        krdp-session
+        krdp-control
+        krdp-audio-capture
+        desktop-audio-restore
+        install-home.py
+        README.md"
 options="!checksum"
 
 build() {
     cd "krdp-$version"
-    plasma-package-installer
-    cd build
-    make DESTDIR="$PKG" install
+    # Keep the normal system package intact. All custom runtime files are
+    # deployed to the selected user's home by the Scratch transaction hooks.
+    patch --dry-run --fuzz=0 -p1 < "$SRC/krdp-vonos.patch"
+    plasma-package-installer -DBUILD_EXAMPLES=OFF -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON
+    make -C build DESTDIR="$PKG" install
+
+    # Rebuild the matched server/library pair with this host's tested fixes.
+    patch --fuzz=0 -p1 < "$SRC/krdp-vonos.patch"
+    cmake --build build --target KRdp krdpserver
+    payload="$PKG/usr/share/krdp/home-setup"
+    install -d "$payload"
+    install -m755 build/bin/krdpserver "$payload/krdpserver"
+    install -m755 "build/bin/libKRdp.so.$version" "$payload/libKRdp.so.6"
+    for file in krdp-session krdp-control krdp-audio-capture desktop-audio-restore install-home.py; do
+        install -m755 "$SRC/$file" "$payload/$file"
+    done
+    install -m644 "$SRC/README.md" "$payload/README.md"
 }

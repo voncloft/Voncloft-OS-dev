@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Upgraded from version 20200413 to version 20260918
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 03:41:15 EST 2026
+
+Version=20261216
+Release=1
+
+Synopsis:
+Changed from version 20260918 to version 20261216

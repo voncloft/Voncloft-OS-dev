@@ -1,7 +1,7 @@
 # description	: Large, sparse array mapping each unicode code point to the annotation data for it
 
 name=libuninameslist
-version=20260918
+version=20261216
 release=1
 source="https://github.com/fontforge/${name}/releases/download/${version}/libuninameslist-dist-${version}.tar.gz"
 

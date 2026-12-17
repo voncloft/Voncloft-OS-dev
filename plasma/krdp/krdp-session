@@ -1,0 +1,25 @@
+#!/bin/sh
+# Share this user's existing KDE Wayland desktop with the private, matched build.
+set -eu
+umask 077
+test "${XDG_SESSION_TYPE:-}" = wayland || exit 0
+: "${XDG_RUNTIME_DIR:?KDE session runtime directory is missing}"
+: "${DBUS_SESSION_BUS_ADDRESS:?KDE session bus is missing}"
+"$HOME/.local/bin/desktop-audio-restore" --ensure-running
+profile="$HOME/.local/lib/krdp-vonos"
+export LD_LIBRARY_PATH="$profile${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export KRDP_AUDIO_CAPTURE="$profile/krdp-audio-capture"
+export QT_QPA_PLATFORM=wayland
+export KRDP_DISABLE_H264=1
+export KRDP_TWO_SCREEN_VIEW=1
+export KRDP_VIEW_OUTPUTS=DP-3,HDMI-A-1,DP-1
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/krdp"
+mkdir -p "$state_dir"
+exec 9>"$XDG_RUNTIME_DIR/krdpserver-session.lock"
+flock -n 9 || exit 0
+if test -f "$state_dir/server.log"; then
+    mv -f "$state_dir/server.log" "$state_dir/server.previous.log"
+fi
+exec >>"$state_dir/server.log" 2>&1
+printf 'Starting KRdp for the current KDE session.\n'
+exec "$profile/krdpserver" --plasma --mode SharedAccess --address 0.0.0.0 --port 3390

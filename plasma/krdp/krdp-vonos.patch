@@ -1,0 +1,1212 @@
+--- /dev/null
++++ b/src/AudioPlaybackFeedback.h
+@@ -0,0 +1,114 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++#pragma once
++
++#include <array>
++#include <cstdint>
++#include <mutex>
++
++namespace KRdp
++{
++// The second WaveConfirm reports render latency in its timestamp. It may
++// arrive before playback, so arrival/block order alone cannot bound the queue.
++class AudioPlaybackFeedback
++{
++public:
++    void sent(uint8_t block, uint64_t now)
++    {
++        std::lock_guard lock(m_mutex);
++        m_blocks[block] = {now, ++m_sequence, 0, 0, true};
++    }
++
++    void confirmed(uint8_t block, uint16_t timestamp, uint64_t now)
++    {
++        std::lock_guard lock(m_mutex);
++        auto &entry = m_blocks[block];
++        if (!entry.valid || now < entry.sentAt || now - entry.sentAt >= 5000) {
++            return;
++        }
++        if (entry.confirmations == 0) {
++            entry.firstTimestamp = timestamp;
++            entry.confirmations = 1;
++            return;
++        }
++        const uint16_t heldMs = uint16_t(timestamp - entry.firstTimestamp);
++        if (entry.confirmations > 1 || heldMs == 0 || heldMs >= 5000) {
++            return;
++        }
++        entry.confirmations = 2;
++        if (entry.sequence < m_latestSequence) {
++            return;
++        }
++        m_latestSequence = entry.sequence;
++        m_queueMs = heldMs;
++        m_lastFeedback = now;
++        if (heldMs > 300) {
++            if (m_highSince == 0) {
++                m_highSince = now;
++            }
++        } else {
++            m_highSince = 0;
++            m_failedRecoveries = 0;
++            m_disabledUntil = 0;
++            m_evaluateAfter = 0;
++        }
++    }
++
++    unsigned recoveryPackets(uint64_t now)
++    {
++        std::lock_guard lock(m_mutex);
++        // Evaluate the result after the drain has finished and fresh playback
++        // feedback has arrived. Successful catch-ups must not exhaust retries.
++        if (m_evaluateAfter && now >= m_evaluateAfter && m_lastFeedback >= m_evaluateAfter) {
++            const int minimumImprovement = (m_beforeRecovery - 200) / 2;
++            if (m_queueMs <= 300 || m_beforeRecovery - m_queueMs >= minimumImprovement) {
++                m_failedRecoveries = 0;
++            } else if (++m_failedRecoveries >= 3) {
++                m_disabledUntil = now + 300000;
++            }
++            m_evaluateAfter = 0;
++        }
++        if (m_disabledUntil && now >= m_disabledUntil) {
++            m_disabledUntil = 0;
++            m_failedRecoveries = 0;
++        }
++        if (m_highSince == 0 || now - m_highSince < 2000
++            || now - m_lastFeedback > 1000 || m_evaluateAfter || m_disabledUntil
++            || (m_lastRecovery && now - m_lastRecovery < 10000)) {
++            return 0;
++        }
++        m_lastRecovery = now;
++        m_highSince = 0;
++        m_beforeRecovery = m_queueMs;
++        const unsigned packets = unsigned(m_queueMs - 200 + 19) / 20;
++        m_evaluateAfter = now + packets * 20 + 1000;
++        return packets;
++    }
++
++    int queueMs() const
++    {
++        std::lock_guard lock(m_mutex);
++        return m_queueMs;
++    }
++
++private:
++    struct Block {
++        uint64_t sentAt = 0;
++        uint64_t sequence = 0;
++        uint16_t firstTimestamp = 0;
++        uint8_t confirmations = 0;
++        bool valid = false;
++    };
++    mutable std::mutex m_mutex;
++    std::array<Block, 256> m_blocks{};
++    uint64_t m_sequence = 0;
++    uint64_t m_latestSequence = 0;
++    uint64_t m_lastFeedback = 0;
++    uint64_t m_highSince = 0;
++    uint64_t m_lastRecovery = 0;
++    uint64_t m_evaluateAfter = 0;
++    uint64_t m_disabledUntil = 0;
++    unsigned m_failedRecoveries = 0;
++    int m_beforeRecovery = 0;
++    int m_queueMs = -1;
++};
++}
+--- /dev/null
++++ b/src/AudioStream.cpp
+@@ -0,0 +1,281 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++#include "AudioStream.h"
++#include "AudioPlaybackFeedback.h"
++#include "PeerContext_p.h"
++#include "RdpConnection.h"
++#include "krdp_logging.h"
++
++#include <QProcess>
++#include <QStandardPaths>
++#include <freerdp/server/rdpsnd.h>
++#include <freerdp/peer.h>
++#include <winpr/sysinfo.h>
++#include <atomic>
++#include <cstdlib>
++#include <cstdio>
++#include <mutex>
++#include <thread>
++
++using namespace Qt::StringLiterals;
++
++namespace KRdp
++{
++class AudioStream::Private
++{
++public:
++    RdpConnection *connection;
++    RdpsndServerContext *context = nullptr;
++    AUDIO_FORMAT sourceFormat{};
++    UINT32 sampleRate = 44100;
++    QString recorder = QStandardPaths::findExecutable(qEnvironmentVariable("KRDP_AUDIO_CAPTURE", u"parec"_s));
++    QString source = qEnvironmentVariable("KRDP_AUDIO_SOURCE", u"@DEFAULT_MONITOR@"_s);
++    bool attempted = false;
++    std::atomic_bool stopping = false;
++    std::atomic<quint8> confirmedBlock = 255;
++    AudioPlaybackFeedback playbackFeedback;
++    std::mutex workerMutex;
++    std::jthread worker;
++
++    static UINT confirm(RdpsndServerContext *context, BYTE block, UINT16 timestamp)
++    {
++        auto self = static_cast<Private *>(context->data);
++        self->playbackFeedback.confirmed(block, timestamp, GetTickCount64());
++        auto &confirmed = self->confirmedBlock;
++        auto previous = confirmed.load();
++        while (quint8(block - previous) > 0 && quint8(block - previous) < 128) {
++            if (confirmed.compare_exchange_weak(previous, block)) {
++                break;
++            }
++        }
++        return CHANNEL_RC_OK;
++    }
++
++    static void activated(RdpsndServerContext *context)
++    {
++        auto self = static_cast<Private *>(context->data);
++        std::lock_guard lock(self->workerMutex);
++        if (self->stopping.load() || self->worker.joinable()) {
++            return;
++        }
++        constexpr UINT16 wave2Version = 0x08; // MS-RDPEA: Windows 8 and newer.
++        if (context->clientVersion < wave2Version) {
++            qCWarning(KRDP) << "RDP audio needs a client supporting Wave2 audio packets";
++            return;
++        }
++        // Prefer 44.1 kHz PCM for mstsc: some Windows endpoints accept
++        // 48 kHz but render it at 44.1 kHz, lowering pitch and accumulating lag.
++        for (const UINT32 preferredRate : {44100u, 48000u}) {
++            for (UINT16 i = 0; i < context->num_client_formats; ++i) {
++                const auto &format = context->client_formats[i];
++                if (format.wFormatTag != WAVE_FORMAT_PCM || format.nChannels != 2
++                    || format.wBitsPerSample != 16 || format.nBlockAlign != 4
++                    || format.nAvgBytesPerSec != format.nSamplesPerSec * 4
++                    || format.nSamplesPerSec != preferredRate) {
++                    continue;
++                }
++                self->sourceFormat = format;
++                if (context->SelectFormat(context, i) != CHANNEL_RC_OK) {
++                    continue;
++                }
++                qCInfo(KRDP) << "RDP desktop audio activated:" << format.nSamplesPerSec << "Hz stereo PCM";
++                self->sampleRate = format.nSamplesPerSec;
++                std::fprintf(stderr, "RDP audio low-latency: format=%u rate=%u channels=%u bits=%u client_pitch=%u\n",
++                             unsigned(i), self->sampleRate, unsigned(format.nChannels),
++                             unsigned(format.wBitsPerSample), context->initialPitch);
++                self->worker = std::jthread([self](std::stop_token stop) { self->capture(stop); });
++                return;
++            }
++        }
++        qCWarning(KRDP) << "RDP client did not offer a compatible stereo PCM audio format";
++    }
++
++    void capture(std::stop_token stop)
++    {
++        // Explicitly record a sink monitor, never the default microphone.
++        QProcess process;
++        process.setProgram(recorder);
++        process.setArguments({u"--device="_s + source, u"--raw"_s, u"--format=s16le"_s,
++                              u"--rate="_s + QString::number(sampleRate), u"--channels=2"_s,
++                              u"--volume=65536"_s,
++                              u"--channel-map=front-left,front-right"_s,
++                              u"--latency-msec=20"_s, u"--process-time-msec=10"_s,
++                              u"--client-name=KRdp desktop audio"_s,
++                              u"--stream-name=Remote desktop playback"_s});
++        process.start();
++        if (!process.waitForStarted(3000)) {
++            qCWarning(KRDP) << "Unable to start RDP desktop audio capture:" << process.errorString();
++            return;
++        }
++        const qsizetype packetBytes = (sampleRate / 50) * 4; // 20 ms, stereo s16le
++        QByteArray pending;
++        quint64 sent = 0;
++        quint64 dropped = 0;
++        unsigned drainPackets = 0;
++        quint64 audioTimestamp = 0;
++        auto lastReport = GetTickCount64();
++        while (!stop.stop_requested()) {
++            process.waitForReadyRead(10);
++            pending += process.readAllStandardOutput();
++            if (process.state() == QProcess::NotRunning) {
++                qCWarning(KRDP) << "RDP audio capture stopped:" << process.readAllStandardError().left(300);
++                break;
++            }
++            // Prefer current sound over a growing stale-audio backlog.
++            if (pending.size() > 6 * packetBytes) {
++                const qsizetype discard = ((pending.size() - 2 * packetBytes) / packetBytes) * packetBytes;
++                pending.remove(0, discard);
++                dropped += discard / packetBytes;
++                audioTimestamp = 0;
++            }
++            if (drainPackets == 0) {
++                drainPackets = playbackFeedback.recoveryPackets(GetTickCount64());
++                if (drainPackets) {
++                    std::fprintf(stderr, "RDP audio: draining client backlog %d ms by skipping %u ms\n",
++                                 playbackFeedback.queueMs(), drainPackets * 20);
++                }
++            }
++            while (pending.size() >= packetBytes && !stop.stop_requested()) {
++                const quint8 inFlight = quint8(context->block_no - confirmedBlock.load() - 1);
++                // Keep the audio clock running through silence, as with local
++                // playback. Restarting after quiet periods causes the receiver
++                // to reopen and rebuffer its device on each new sound.
++                if (audioTimestamp == 0) {
++                    // Prime once at connection/recovery, including silence, so
++                    // the playback device has a small jitter reserve already
++                    // available when an application starts making sound.
++                    if (pending.size() < 3 * packetBytes) {
++                        break;
++                    }
++                    audioTimestamp = GetTickCount64() - (pending.size() / packetBytes) * 20;
++                }
++                // Confirmations include playback time and network RTT. Allow
++                // one second for acknowledgments, but retain at most 120 ms locally
++                // so a transport stall cannot build a stale-audio backlog.
++                if (drainPackets) {
++                    pending.remove(0, packetBytes);
++                    audioTimestamp += 20;
++                    --drainPackets;
++                    ++dropped;
++                    continue;
++                }
++                if (inFlight >= 50) {
++                    break;
++                }
++                {
++                    // PCM is already in the negotiated wire format. Avoid the
++                    // FreeRDP FFmpeg PCM encoder, which maps 16-bit PCM to U16LE.
++                    const auto timestamp = GetTickCount64();
++                    playbackFeedback.sent(context->block_no, timestamp);
++                    const UINT result = context->SendSamples2(context, context->selected_client_format,
++                                                             pending.constData(), packetBytes,
++                                                             UINT16(timestamp & 0xffff), UINT32(audioTimestamp));
++                    if (result != CHANNEL_RC_OK) {
++                        qCWarning(KRDP) << "RDP audio send stopped:" << result;
++                        stopping.store(true);
++                        break;
++                    }
++                    ++sent;
++                    audioTimestamp += 20;
++                }
++                pending.remove(0, packetBytes);
++            }
++            if (GetTickCount64() - lastReport >= 10000) {
++                std::fprintf(stderr, "RDP audio: rate=%u sent=%llu dropped=%llu queued_ms=%lld in_flight=%u client_queue_ms=%d\n",
++                             sampleRate, static_cast<unsigned long long>(sent),
++                             static_cast<unsigned long long>(dropped),
++                             static_cast<long long>(pending.size() / packetBytes * 20),
++                             unsigned(quint8(context->block_no - confirmedBlock.load() - 1)), playbackFeedback.queueMs());
++                lastReport = GetTickCount64();
++            }
++            if (stopping.load()) {
++                break;
++            }
++        }
++        process.terminate();
++        if (!process.waitForFinished(5000)) {
++            process.kill();
++            process.waitForFinished(1000);
++        }
++        qCInfo(KRDP) << "RDP desktop audio stopped; packets sent" << sent << "dropped" << dropped;
++    }
++};
++
++AudioStream::AudioStream(RdpConnection *connection)
++    : d(std::make_unique<Private>())
++{
++    d->connection = connection;
++}
++
++AudioStream::~AudioStream()
++{
++    close();
++}
++
++bool AudioStream::initialize()
++{
++    if (d->attempted) {
++        return d->context != nullptr;
++    }
++    d->attempted = true;
++    if (d->recorder.isEmpty()
++        || (d->source != u"@DEFAULT_MONITOR@" && !d->source.endsWith(u".monitor"))) {
++        qCWarning(KRDP) << "RDP audio needs parec and an output-monitor source";
++        return false;
++    }
++    auto peer = contextForPeer(d->connection->rdpPeer());
++    d->context = rdpsnd_server_context_new(peer->virtualChannelManager);
++    if (!d->context) {
++        return false;
++    }
++    auto context = d->context;
++    context->data = d.get();
++    context->rdpcontext = d->connection->rdpPeer()->context;
++    context->use_dynamic_virtual_channel = FALSE;
++    context->latency = 20;
++    context->server_formats = static_cast<AUDIO_FORMAT *>(std::calloc(2, sizeof(AUDIO_FORMAT)));
++    if (!context->server_formats) {
++        rdpsnd_server_context_free(context);
++        d->context = nullptr;
++        return false;
++    }
++    context->num_server_formats = 2;
++    for (int i = 0; i < 2; ++i) {
++        auto &format = context->server_formats[i];
++        format.wFormatTag = WAVE_FORMAT_PCM;
++        format.nChannels = 2;
++        format.nSamplesPerSec = i == 0 ? 44100 : 48000;
++        format.nAvgBytesPerSec = format.nSamplesPerSec * 4;
++        format.nBlockAlign = 4;
++        format.wBitsPerSample = 16;
++    }
++    d->sourceFormat = context->server_formats[0];
++    context->src_format = &d->sourceFormat;
++    context->Activated = Private::activated;
++    context->ConfirmBlock = Private::confirm;
++    const UINT result = context->Initialize(context, TRUE);
++    if (result != CHANNEL_RC_OK) {
++        qCWarning(KRDP) << "Unable to initialize RDP audio channel:" << result;
++        rdpsnd_server_context_free(context);
++        d->context = nullptr;
++        return false;
++    }
++    return true;
++}
++
++void AudioStream::close()
++{
++    d->stopping.store(true);
++    {
++        std::lock_guard lock(d->workerMutex);
++        if (d->worker.joinable()) {
++            d->worker.request_stop();
++            d->worker.join();
++        }
++    }
++    if (d->context) {
++        // Stop and join capture before releasing the RDP virtual-channel owner.
++        rdpsnd_server_context_free(d->context);
++        d->context = nullptr;
++    }
++}
++}
+--- /dev/null
++++ b/src/AudioStream.h
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++#pragma once
++
++#include <memory>
++
++namespace KRdp
++{
++class RdpConnection;
++
++// Desktop-output audio over the authenticated RDP session's rdpsnd channel.
++class AudioStream
++{
++public:
++    explicit AudioStream(RdpConnection *connection);
++    ~AudioStream();
++    bool initialize();
++    void close();
++
++private:
++    class Private;
++    std::unique_ptr<Private> d;
++};
++}
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -16,6 +16,8 @@
+ 
+ target_sources(KRdp PRIVATE
+     AbstractSession.cpp
++    AudioStream.cpp
++    AudioStream.h
+     Clipboard.cpp
+     Clipboard.h
+     DisplayControl.cpp
+@@ -23,6 +25,8 @@
+     EiConnection.cpp
+     EiConnection.h
+     RdpConnection.cpp
++    ScreenView.cpp
++    ScreenView.h
+     Server.cpp
+     Server.h
+     InputHandler.cpp
+--- a/src/InputHandler.cpp
++++ b/src/InputHandler.cpp
+@@ -3,12 +3,15 @@
+ // SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+ 
+ #include "InputHandler.h"
++#include "RdpConnection.h"
++#include "ScreenView.h"
+ 
+ #include <QKeyEvent>
+ #include <QMetaObject>
+ #include <QSet>
+ 
+ #include <xkbcommon/xkbcommon.h>
++#include <linux/input-event-codes.h>
+ 
+ #include "PeerContext_p.h"
+ 
+@@ -70,6 +73,8 @@
+     // Keycodes the client currently holds, so they can be released if a key-release
+     // is lost and the client re-synchronizes its keyboard state.
+     QSet<quint32> pressedKeys;
++    QSet<quint32> navigationKeys;
++    QPointF lastClientPosition;
+ };
+ 
+ InputHandler::InputHandler(KRdp::RdpConnection *session)
+@@ -99,6 +104,7 @@
+     // believe are held so a lost key-release does not leave a key stuck down.
+     const auto stuck = d->pressedKeys;
+     d->pressedKeys.clear();
++    d->navigationKeys.clear();
+     if (!stuck.isEmpty()) {
+         qCDebug(KRDP) << "Keyboard synchronize: releasing" << stuck.size() << "held key(s)";
+     }
+@@ -111,11 +117,24 @@
+ 
+ bool InputHandler::mouseEvent(uint16_t x, uint16_t y, uint16_t flags)
+ {
+-    QPointF position = QPointF(x, y);
++    auto view = d->session->screenView();
++    const bool wheel = flags & (PTR_FLAGS_WHEEL | PTR_FLAGS_HWHEEL);
++    if (wheel && view->enabled() && navigationModifiers()) {
++        // Wheel down/right advances one home screen, up/left goes back.
++        if ((flags & WheelRotationMask) != 0) {
++            int direction = flags & PTR_FLAGS_WHEEL_NEGATIVE ? 1 : -1;
++            if (flags & PTR_FLAGS_HWHEEL) direction = -direction;
++            slideView(direction);
++        }
++        return true;
++    }
++    const QPointF clientPosition(x, y);
++    QPointF position = view->mapPosition(clientPosition);
+ 
+     // Track last known mouse position for wheel events from clients
+     // that send (0,0) as the position (e.g. Microsoft Remote Desktop)
+     if (flags & PTR_FLAGS_MOVE) {
++        d->lastClientPosition = clientPosition;
+         d->lastMousePosition = position;
+     }
+ 
+@@ -130,7 +149,7 @@
+ 
+     if (flags & PTR_FLAGS_WHEEL || flags & PTR_FLAGS_HWHEEL) {
+         // Use last known mouse position if the client sends (0,0)
+-        if (position.isNull() && !d->lastMousePosition.isNull()) {
++        if (clientPosition.isNull() && !d->lastMousePosition.isNull()) {
+             position = d->lastMousePosition;
+         }
+         auto axis = flags & WheelRotationMask;
+@@ -196,11 +215,12 @@
+     }
+ 
+     std::shared_ptr<QMouseEvent> event;
++    const auto position = d->session->screenView()->mapPosition(QPointF(x, y));
+     if (flags & PTR_XFLAGS_DOWN) {
+-        event = std::make_shared<QMouseEvent>(QEvent::MouseButtonPress, QPointF(x, y), QPointF{}, button, button, Qt::KeyboardModifiers{});
+-
+-    } else {
+-        event = std::make_shared<QMouseEvent>(QEvent::MouseButtonRelease, QPointF(x, y), QPointF{}, button, button, Qt::KeyboardModifiers{});
++        event = std::make_shared<QMouseEvent>(QEvent::MouseButtonPress, position, QPointF{}, button, button, Qt::KeyboardModifiers{});
++
++    } else {
++        event = std::make_shared<QMouseEvent>(QEvent::MouseButtonRelease, position, QPointF{}, button, button, Qt::KeyboardModifiers{});
+     }
+     Q_EMIT inputEvent(event);
+ 
+@@ -215,6 +235,17 @@
+     quint32 keycode = GetKeycodeFromVirtualKeyCode(virtualCode, WINPR_KEYCODE_TYPE_EVDEV);
+ 
+     auto type = flags & KBD_FLAGS_RELEASE ? QEvent::KeyRelease : QEvent::KeyPress;
++
++    if (d->navigationKeys.contains(keycode)) {
++        if (type == QEvent::KeyRelease) d->navigationKeys.remove(keycode);
++        return true;
++    }
++    if (type == QEvent::KeyPress && d->session->screenView()->enabled() && navigationModifiers()
++        && (keycode == KEY_LEFT || keycode == KEY_RIGHT) && !d->pressedKeys.contains(keycode)) {
++        d->navigationKeys.insert(keycode);
++        slideView(keycode == KEY_RIGHT ? 1 : -1);
++        return true;
++    }
+ 
+     if (type == QEvent::KeyRelease) {
+         d->pressedKeys.remove(keycode);
+@@ -244,6 +275,25 @@
+     return true;
+ }
+ 
++bool InputHandler::navigationModifiers() const
++{
++    // Right Alt is deliberately excluded: it may be AltGr for text entry.
++    return (d->pressedKeys.contains(KEY_LEFTCTRL) || d->pressedKeys.contains(KEY_RIGHTCTRL))
++        && d->pressedKeys.contains(KEY_LEFTALT);
++}
++
++void InputHandler::slideView(int direction)
++{
++    auto view = d->session->screenView();
++    if (!view->slide(direction)) return;
++    // A click immediately after navigation must hit the newly visible screen,
++    // even if the pointer has not moved on the client.
++    d->lastMousePosition = view->mapPosition(d->lastClientPosition);
++    Q_EMIT inputEvent(std::make_shared<QMouseEvent>(QEvent::MouseMove, d->lastMousePosition,
++                     QPointF{}, Qt::NoButton, Qt::NoButton, Qt::NoModifier));
++    qCInfo(KRDP) << "Remote view:" << view->visibleOutputs();
++}
++
+ }
+ 
+ #include "moc_InputHandler.cpp"
+--- a/src/InputHandler.h
++++ b/src/InputHandler.h
+@@ -70,6 +70,8 @@
+     bool extendedMouseEvent(uint16_t x, uint16_t y, uint16_t flags);
+     bool keyboardEvent(uint16_t code, uint16_t flags);
+     bool unicodeKeyboardEvent(uint16_t code, uint16_t flags);
++    bool navigationModifiers() const;
++    void slideView(int direction);
+ 
+     class Private;
+     const std::unique_ptr<Private> d;
+--- a/src/PlasmaScreencastV1Session.cpp
++++ b/src/PlasmaScreencastV1Session.cpp
+@@ -13,6 +13,7 @@
+ #include <QDBusPendingReply>
+ #include <QDBusUnixFileDescriptor>
+ #include <QGuiApplication>
++#include <QScreen>
+ 
+ using namespace Qt::StringLiterals;
+ 
+@@ -28,6 +29,7 @@
+     std::unique_ptr<ScreencastingStream> request;
+     std::unique_ptr<EiConnection> eiConnection;
+     int eisCookie = 0;
++    QString mappingId;
+ };
+ 
+ PlasmaScreencastV1Session::PlasmaScreencastV1Session()
+@@ -73,6 +75,7 @@
+ {
+     if (auto vm = virtualMonitor()) {
+         d->request.reset(d->m_screencasting.createVirtualMonitorStream(vm->name, vm->size, vm->dpr, Screencasting::Metadata));
++        d->mappingId = "Virtual-"_L1 + vm->name;
+     } else if (const auto streamIndex = activeStream()) {
+         if (*streamIndex >= qApp->screens().size()) {
+             qCWarning(KRDP) << "Invalid monitor index" << *streamIndex;
+@@ -80,6 +83,7 @@
+         }
+         auto screen = qApp->screens().at(*streamIndex);
+         d->request.reset(d->m_screencasting.createOutputStream(screen, Screencasting::Metadata));
++        d->mappingId = screen->name();
+     } else {
+         d->request.reset(d->m_screencasting.createWorkspaceStream(Screencasting::Metadata));
+     }
+@@ -100,7 +104,7 @@
+ void PlasmaScreencastV1Session::sendEvent(const std::shared_ptr<QEvent> &event)
+ {
+     if (isStarted() && d->eiConnection) {
+-        d->eiConnection->sendEvent(event, size(), {});
++        d->eiConnection->sendEvent(event, size(), d->mappingId);
+     }
+ }
+ }
+--- /dev/null
++++ b/src/RasterDamage.h
+@@ -0,0 +1,51 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++#pragma once
++
++#include <QImage>
++#include <QRegion>
++#include <algorithm>
++#include <cstring>
++
++namespace KRdp
++{
++// Workspace capture may report full-screen damage even for an unchanged image.
++// Compare with the last successfully submitted frame, so dropped intermediate
++// frames and missing compositor damage cannot leave stale pixels at the client.
++inline QRegion changedRasterTiles(const QImage &image, const QImage &previous)
++{
++    if (image.isNull()) {
++        return {};
++    }
++    if (previous.size() != image.size() || previous.format() != image.format()
++        || image.format() != QImage::Format_RGB32) {
++        return QRegion(image.rect());
++    }
++    constexpr int tileSize = 64; // RemoteFX tile size
++    QRegion damage;
++    for (int y = 0; y < image.height(); y += tileSize) {
++        const int height = std::min(tileSize, image.height() - y);
++        int runStart = -1;
++        for (int x = 0; x < image.width(); x += tileSize) {
++            const int width = std::min(tileSize, image.width() - x);
++            bool changed = false;
++            for (int row = y; row < y + height; ++row) {
++                if (std::memcmp(image.constScanLine(row) + x * 4,
++                                previous.constScanLine(row) + x * 4, width * 4) != 0) {
++                    changed = true;
++                    break;
++                }
++            }
++            if (changed && runStart < 0) {
++                runStart = x;
++            } else if (!changed && runStart >= 0) {
++                damage += QRect(runStart, y, x - runStart, height);
++                runStart = -1;
++            }
++        }
++        if (runStart >= 0) {
++            damage += QRect(runStart, y, image.width() - runStart, height);
++        }
++    }
++    return damage;
++}
++}
+--- a/src/RdpConnection.cpp
++++ b/src/RdpConnection.cpp
+@@ -8,6 +8,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include "RdpConnection.h"
++#include "ScreenView.h"
+ 
+ #include <filesystem>
+ #include <optional>
+@@ -25,9 +26,11 @@
+ #include <freerdp/server/cliprdr.h>
+ 
+ #include <freerdp/channels/drdynvc.h>
++#include <freerdp/channels/rdpsnd.h>
+ 
+ #include "AbstractSession.h"
+ #include "Clipboard.h"
++#include "AudioStream.h"
+ #include "Cursor.h"
+ #include "DisplayControl.h"
+ #include "InputHandler.h"
+@@ -247,11 +250,13 @@
+ 
+     qintptr socketHandle;
+ 
++    std::unique_ptr<ScreenView> screenView;
+     std::unique_ptr<InputHandler> inputHandler;
+     std::unique_ptr<VideoStream> videoStream;
+     std::unique_ptr<Cursor> cursor;
+     std::unique_ptr<NetworkDetection> networkDetection;
+     std::unique_ptr<Clipboard> clipboard;
++    std::unique_ptr<AudioStream> audio;
+     std::unique_ptr<DisplayControl> displayControl;
+ 
+     freerdp_peer *peer = nullptr;
+@@ -283,6 +288,7 @@
+     d->server = server;
+     d->socketHandle = socketHandle;
+ 
++    d->screenView = std::make_unique<ScreenView>();
+     d->inputHandler = std::make_unique<InputHandler>(this);
+     d->videoStream = std::make_unique<VideoStream>(this);
+     connect(d->videoStream.get(), &VideoStream::closed, this, [this]() {
+@@ -294,6 +300,7 @@
+     d->cursor = std::make_unique<Cursor>(this);
+     d->networkDetection = std::make_unique<NetworkDetection>(this);
+     d->clipboard = std::make_unique<Clipboard>(this);
++    d->audio = std::make_unique<AudioStream>(this);
+     d->displayControl = std::make_unique<DisplayControl>(this);
+ 
+     QMetaObject::invokeMethod(this, &RdpConnection::initialize, Qt::QueuedConnection);
+@@ -314,6 +321,8 @@
+         d->peer->Close(d->peer);
+     }
+ 
++    d->audio->close();
++
+     if (d->peer) {
+         // freerdp_peer_free() does not free the context allocated by
+         // freerdp_peer_context_new_ex().
+@@ -367,6 +376,11 @@
+     return d->inputHandler.get();
+ }
+ 
++ScreenView *RdpConnection::screenView() const
++{
++    return d->screenView.get();
++}
++
+ KRdp::VideoStream *RdpConnection::videoStream() const
+ {
+     return d->videoStream.get();
+@@ -458,8 +472,8 @@
+     // PSEUDO_XSERVER is apparently required for things to work properly.
+     freerdp_settings_set_uint32(settings, FreeRDP_OsMinorType, OSMINORTYPE_PSEUDO_XSERVER);
+ 
+-    // TODO: Implement audio support
+-    freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, false);
++    // Desktop output is forwarded over the authenticated rdpsnd channel.
++    freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, true);
+ 
+     freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32);
+ 
+@@ -552,6 +566,12 @@
+             break;
+         }
+ 
++        if (d->peer->connected && (d->state == State::Activated || d->state == State::Streaming)
++            && freerdp_settings_get_bool(d->peer->context->settings, FreeRDP_AudioPlayback)
++            && WTSVirtualChannelManagerIsChannelJoined(context->virtualChannelManager, RDPSND_CHANNEL_NAME)) {
++            d->audio->initialize(); // Audio failure must not tear down desktop sharing.
++        }
++
+         const bool cliprdrJoined = WTSVirtualChannelManagerIsChannelJoined(context->virtualChannelManager, CLIPRDR_SVC_CHANNEL_NAME);
+         const bool drdynvcJoined = WTSVirtualChannelManagerIsChannelJoined(context->virtualChannelManager, DRDYNVC_SVC_CHANNEL_NAME);
+         const BYTE drdynvcState = WTSVirtualChannelManagerGetDrdynvcState(context->virtualChannelManager);
+@@ -607,6 +627,7 @@
+     // Close the peer here, on the thread that owns it. Every other close path
+     // just asks this thread to stop, so once a run thread exists this is the
+     // only place the transport is driven - keeping teardown single-threaded.
++    d->audio->close();
+     if (d->peer) {
+         d->peer->Close(d->peer);
+     }
+@@ -715,6 +736,7 @@
+ 
+ bool RdpConnection::onClose()
+ {
++    d->audio->close();
+     d->displayControl->close();
+     d->clipboard->close();
+     d->videoStream->close();
+--- a/src/RdpConnection.h
++++ b/src/RdpConnection.h
+@@ -24,6 +24,7 @@
+ class NetworkDetection;
+ class Clipboard;
+ class DisplayControl;
++class ScreenView;
+ 
+ /**
+  * An RDP session.
+@@ -93,6 +94,7 @@
+      * The VideoStream instance associated with this session.
+      */
+     VideoStream *videoStream() const;
++    ScreenView *screenView() const;
+     /**
+      * The Cursor instance associated with this session.
+      */
+@@ -115,6 +117,7 @@
+     friend class VideoStreamSurface;
+     friend class NetworkDetection;
+     friend class Clipboard;
++    friend class AudioStream;
+     friend class DisplayControl;
+ 
+     void setState(State newState);
+--- /dev/null
++++ b/src/ScreenView.cpp
+@@ -0,0 +1,123 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#include "ScreenView.h"
++
++#include <algorithm>
++#include <QGuiApplication>
++#include <QPainter>
++#include <QScreen>
++
++namespace KRdp
++{
++ScreenView::ScreenView(QObject *parent) : QObject(parent)
++{
++    m_enabled = qEnvironmentVariableIntValue("KRDP_TWO_SCREEN_VIEW") == 1;
++    if (!m_enabled) {
++        return;
++    }
++    const auto watch = [this](QScreen *screen) {
++        connect(screen, &QScreen::geometryChanged, this, [this] { refreshScreens(); });
++    };
++    for (auto screen : QGuiApplication::screens()) {
++        watch(screen);
++    }
++    connect(qGuiApp, &QGuiApplication::screenAdded, this, [this, watch](QScreen *screen) {
++        watch(screen);
++        refreshScreens();
++    });
++    connect(qGuiApp, &QGuiApplication::screenRemoved, this, [this] { refreshScreens(); });
++    refreshScreens();
++}
++
++void ScreenView::refreshScreens()
++{
++    QList<Output> outputs;
++    for (auto screen : QGuiApplication::screens()) {
++        outputs.append({screen->name(), screen->geometry()});
++    }
++    const auto order = qEnvironmentVariable("KRDP_VIEW_OUTPUTS").split(QLatin1Char(','), Qt::SkipEmptyParts);
++    std::sort(outputs.begin(), outputs.end(), [&order](const Output &a, const Output &b) {
++        const int ai = order.indexOf(a.name), bi = order.indexOf(b.name);
++        if (ai != bi && (ai >= 0 || bi >= 0)) {
++            return ai >= 0 && (bi < 0 || ai < bi);
++        }
++        if (a.geometry.x() != b.geometry.x()) return a.geometry.x() < b.geometry.x();
++        if (a.geometry.y() != b.geometry.y()) return a.geometry.y() < b.geometry.y();
++        return a.name < b.name;
++    });
++    setOutputs(outputs);
++}
++
++void ScreenView::setOutputs(const QList<Output> &outputs)
++{
++    if (m_outputs == outputs) return;
++    m_outputs = outputs;
++    m_workspace = {};
++    for (const auto &output : m_outputs) m_workspace = m_workspace.united(output.geometry);
++    m_cell = m_outputs.isEmpty() ? QSize{} : m_outputs.first().geometry.size();
++    m_first = std::clamp(m_first, 0, std::max(0, int(m_outputs.size()) - 2));
++    Q_EMIT changed();
++}
++
++bool ScreenView::enabled() const
++{
++    return m_enabled && !m_outputs.isEmpty();
++}
++
++QSize ScreenView::size() const
++{
++    return {m_cell.width() * std::min(2, int(m_outputs.size())), m_cell.height()};
++}
++
++QRectF ScreenView::destination(int pane) const
++{
++    const QSize fitted = m_outputs[m_first + pane].geometry.size().scaled(m_cell, Qt::KeepAspectRatio);
++    return {QPointF(pane * m_cell.width() + (m_cell.width() - fitted.width()) / 2.0,
++                    (m_cell.height() - fitted.height()) / 2.0), QSizeF(fitted)};
++}
++
++QImage ScreenView::render(const QImage &workspace) const
++{
++    if (!enabled() || workspace.isNull() || m_workspace.isEmpty()) return workspace;
++    QImage result(size(), QImage::Format_RGB32);
++    result.fill(Qt::black);
++    QPainter painter(&result);
++    const double sx = double(workspace.width()) / m_workspace.width();
++    const double sy = double(workspace.height()) / m_workspace.height();
++    for (int pane = 0; pane < std::min(2, int(m_outputs.size())); ++pane) {
++        const auto source = m_outputs[m_first + pane].geometry.translated(-m_workspace.topLeft());
++        painter.drawImage(destination(pane), workspace,
++                          QRectF(source.x() * sx, source.y() * sy, source.width() * sx, source.height() * sy));
++    }
++    return result;
++}
++
++QPointF ScreenView::mapPosition(const QPointF &position) const
++{
++    if (!enabled() || m_cell.isEmpty()) return position;
++    const int pane = std::clamp(int(position.x() / m_cell.width()), 0, std::min(2, int(m_outputs.size())) - 1);
++    const auto target = destination(pane);
++    const auto source = m_outputs[m_first + pane].geometry;
++    const double x = std::clamp((position.x() - target.x()) * source.width() / target.width(), 0.0, double(source.width() - 1));
++    const double y = std::clamp((position.y() - target.y()) * source.height() / target.height(), 0.0, double(source.height() - 1));
++    return source.topLeft() + QPointF(x, y);
++}
++
++bool ScreenView::slide(int direction)
++{
++    if (!enabled()) return false;
++    const int first = std::clamp(m_first + (direction > 0 ? 1 : -1), 0, std::max(0, int(m_outputs.size()) - 2));
++    if (first == m_first) return false;
++    m_first = first;
++    Q_EMIT changed();
++    return true;
++}
++
++QStringList ScreenView::visibleOutputs() const
++{
++    QStringList names;
++    for (int pane = 0; pane < std::min(2, int(m_outputs.size())); ++pane) names.append(m_outputs[m_first + pane].name);
++    return names;
++}
++}
++
++#include "moc_ScreenView.cpp"
+--- /dev/null
++++ b/src/ScreenView.h
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#pragma once
++
++#include <QImage>
++#include <QList>
++#include <QObject>
++#include <QPointF>
++#include <QRect>
++#include <QString>
++
++#include "krdp_export.h"
++
++namespace KRdp
++{
++// Each connection has its own view; changing it never reconfigures the host outputs.
++class KRDP_EXPORT ScreenView : public QObject
++{
++    Q_OBJECT
++public:
++    struct Output {
++        QString name;
++        QRect geometry;
++        bool operator==(const Output &) const = default;
++    };
++
++    explicit ScreenView(QObject *parent = nullptr);
++    bool enabled() const;
++    QSize size() const;
++    QImage render(const QImage &workspace) const;
++    QPointF mapPosition(const QPointF &position) const;
++    bool slide(int direction);
++    QStringList visibleOutputs() const;
++    void setOutputs(const QList<Output> &outputs);
++    Q_SIGNAL void changed();
++
++private:
++    void refreshScreens();
++    QRectF destination(int pane) const;
++    bool m_enabled = false;
++    QList<Output> m_outputs;
++    QRect m_workspace;
++    QSize m_cell;
++    int m_first = 0;
++};
++}
+--- a/src/VideoStream.cpp
++++ b/src/VideoStream.cpp
+@@ -8,6 +8,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include "VideoStream.h"
++#include "RasterDamage.h"
+ #include "VideoStreamSurface.h"
+ 
+ #include <algorithm>
+@@ -183,6 +184,9 @@
+     bool hasBaseRtt = false;
+ 
+     bool initialized = false;
++    QImage lastSubmittedRaster;
++    clk::steady_clock::time_point lastFullRaster;
++
+     quint8 quality = 100;
+     quint8 qualityCap = 100;
+     bool adaptiveQuality = true;
+@@ -202,7 +206,8 @@
+ 
+ bool VideoStream::h264Disabled()
+ {
+-    static const bool h264Disabled = qEnvironmentVariableIntValue("KRDP_DISABLE_H264") != 0;
++    static const bool h264Disabled = qEnvironmentVariableIntValue("KRDP_DISABLE_H264") != 0
++        || qEnvironmentVariableIntValue("KRDP_TWO_SCREEN_VIEW") == 1;
+     return h264Disabled;
+ }
+ 
+@@ -285,6 +290,11 @@
+ void VideoStream::failVideoInitialization()
+ {
+     d->session->close(RdpConnection::CloseReason::VideoInitFailed);
++}
++
++ScreenView *VideoStream::screenView() const
++{
++    return d->session->screenView();
+ }
+ 
+ VideoStream::~VideoStream()
+@@ -702,6 +712,7 @@
+ 
+ void VideoStream::performReset(QSize newSize)
+ {
++    d->lastSubmittedRaster = {};
+     auto &surface = d->surface->surface;
+     if (!d->gfxContext) {
+         auto settings = d->session->rdpPeerContext()->settings;
+@@ -1018,7 +1029,17 @@
+ 
+     QImage image = frame.image.convertToFormat(QImage::Format_RGB32);
+     const QRect frameRect(QPoint(0, 0), image.size());
+-    auto invalidRegion = toRegion16(frame.damage, frameRect);
++    const auto nowSteady = clk::steady_clock::now();
++    // A reconnecting Windows client can discard its initial framebuffer during
++    // resize/cache setup. Periodic full refreshes recover it even if capture
++    // reports no further changes in those pixels.
++    const bool fullRefresh = d->lastSubmittedRaster.isNull()
++        || nowSteady - d->lastFullRaster >= clk::seconds(2);
++    const QRegion damage = fullRefresh ? QRegion(frameRect) : changedRasterTiles(image, d->lastSubmittedRaster);
++    if (damage.isEmpty()) {
++        return;
++    }
++    auto invalidRegion = toRegion16(damage, frameRect);
+     if (!invalidRegion) {
+         qCWarning(KRDP) << "Failed to build invalid region for progressive frame";
+         return;
+@@ -1083,6 +1104,12 @@
+     if (status != CHANNEL_RC_OK) {
+         qCWarning(KRDP) << "SurfaceFrameCommand failed" << status << "frameId" << frameId << "surface" << d->surface->surface.id << "encodedBytes"
+                         << encodedSize << "damageRects" << rectCount;
++    } else {
++        d->lastSubmittedRaster = image;
++        if (fullRefresh) {
++            d->lastFullRaster = nowSteady;
++        }
++        qCDebug(KRDP) << "Raster update bytes" << encodedSize << "rects" << rectCount;
+     }
+ 
+     region16_uninit(&*invalidRegion);
+--- a/src/VideoStream.h
++++ b/src/VideoStream.h
+@@ -23,6 +23,7 @@
+ 
+ class RdpConnection;
+ class VideoStreamSurface;
++class ScreenView;
+ 
+ /**
+  * A class that encapsulates an RdpGfx video stream.
+@@ -53,6 +54,7 @@
+     ~VideoStream() override;
+ 
+     static bool h264Disabled();
++    ScreenView *screenView() const;
+ 
+     bool initialize();
+     void close();
+--- a/src/VideoStreamSurface.cpp
++++ b/src/VideoStreamSurface.cpp
+@@ -4,6 +4,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include "VideoStreamSurface.h"
++#include "ScreenView.h"
+ 
+ #include <chrono>
+ 
+@@ -18,6 +19,7 @@
+     : QObject(stream)
+     , m_stream(stream)
+ {
++    connect(stream->screenView(), &ScreenView::changed, this, &VideoStreamSurface::publishView);
+ }
+ 
+ void VideoStreamSurface::setActiveEncodingMode(VideoStream::EncodingMode mode, quint8 quality, int requestedFrameRate)
+@@ -39,7 +41,7 @@
+         encodedStream->setQuality(quality);
+         encodedStream->setMaxFramerate(requestedFrameRate, 1);
+         encodedStream->setMaxPendingFrames(requestedFrameRate);
+-        if (requestedSize.isValid()) {
++        if (requestedSize.isValid() && !m_stream->screenView()->enabled()) {
+             encodedStream->setRequestedSize(requestedSize);
+         }
+ 
+@@ -65,7 +67,7 @@
+         sourceStream->setAllowDmaBuf(true);
+         sourceStream->setDamageEnabled(true);
+         sourceStream->setMaxFramerate({static_cast<quint32>(requestedFrameRate), 1});
+-        if (requestedSize.isValid()) {
++        if (requestedSize.isValid() && !m_stream->screenView()->enabled()) {
+             sourceStream->setRequestedSize(requestedSize);
+         }
+         QObject::connect(
+@@ -77,7 +79,7 @@
+             },
+             Qt::QueuedConnection);
+         QObject::connect(sourceStream.get(), &PipeWireSourceStream::streamParametersChanged, this, [this]() {
+-            m_stream->setSize(sourceStream->size());
++            m_stream->setSize(m_stream->screenView()->enabled() ? m_stream->screenView()->size() : sourceStream->size());
+         });
+         QObject::connect(
+             sourceStream.get(),
+@@ -102,7 +104,7 @@
+                 m_stream->failVideoInitialization();
+                 return;
+             }
+-            size = sourceStream->size();
++            m_stream->setSize(m_stream->screenView()->enabled() ? m_stream->screenView()->size() : sourceStream->size());
+         }
+         sourceStream->setActive(m_stream->streamingEnabled() && nodeId != 0);
+     }
+@@ -140,6 +142,9 @@
+ 
+ void VideoStreamSurface::setRequestedSize(const QSize &newSize)
+ {
++    // Keep capturing the full workspace at native resolution so the hidden output
++    // is immediately available when the user moves the two-screen view.
++    if (m_stream->screenView()->enabled()) return;
+     requestedSize = newSize;
+     if (encodedStream) {
+         encodedStream->setRequestedSize(newSize);
+@@ -181,7 +186,7 @@
+         return;
+     }
+ 
+-    m_stream->setSize(sourceStream->size());
++    m_stream->setSize(m_stream->screenView()->enabled() ? m_stream->screenView()->size() : sourceStream->size());
+     sourceStream->setActive(m_stream->streamingEnabled());
+ }
+ 
+@@ -217,6 +222,25 @@
+         return;
+     }
+ 
+-    queueFrame(frameData);
+-}
+-}
++    if (m_stream->screenView()->enabled()) {
++        // Retain independent storage: PipeWire may reuse its source buffer before
++        // an idle desktop receives another frame or a navigation key is pressed.
++        m_workspaceImage = frameData.image.copy();
++        publishView();
++    } else {
++        queueFrame(frameData);
++    }
++}
++
++void VideoStreamSurface::publishView()
++{
++    if (m_workspaceImage.isNull()) return;
++    VideoFrame frame;
++    frame.image = m_stream->screenView()->render(m_workspaceImage);
++    frame.size = frame.image.size();
++    frame.damage = QRegion(QRect(QPoint{}, frame.size));
++    frame.presentationTimeStamp = clk::system_clock::now();
++    m_stream->setSize(frame.size);
++    queueFrame(frame);
++}
++}
+--- a/src/VideoStreamSurface.h
++++ b/src/VideoStreamSurface.h
+@@ -49,6 +49,8 @@
+     bool pendingReset = true;
+ 
+ private:
++    void publishView();
++    QImage m_workspaceImage;
+     VideoStream *const m_stream;
+ };
+ }

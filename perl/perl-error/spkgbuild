@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-error
-version=0.17031
+version=0.17032
 release=2
 
 _name=Error

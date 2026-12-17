@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-clone
-version=0.52
+version=0.53
 release=1
 
 _name=Clone
