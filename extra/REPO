@@ -251,8 +251,8 @@ f:b4ebede4a81674a49211919f8595a2f3:inotify-tools/spkgbuild
 f:e10125f78449ccedbf2b06f976ed31c0:clazy/CHANGELOG
 f:36bdf7180586d2e28d35d6f424c3fe11:clazy/spkgbuild
 f:5f0d9b274c7362384367a6199d32b199:session-desktop/.pkgfiles
-f:1b22ac45a3839b9a4bbac0345553da66:session-desktop/CHANGELOG
-f:47bbc2713b3aad0249ed93df3203aa58:session-desktop/spkgbuild
+f:217a6e4304dd6b1e36e8ae7cf7dfbe25:session-desktop/CHANGELOG
+f:23b8f33afcb94bd938bdcdcbb25524ef:session-desktop/spkgbuild
 f:bcf2116c679abcca8a6610e1b565a6dc:wine-mono/CHANGELOG
 f:235508c0c0ab9b5ce8778db0b321d285:wine-mono/spkgbuild
 f:47e480f53f600a0e8368903f65b6b0e0:wayland-protocols/.pkgfiles

@@ -1801,8 +1801,8 @@ f:b6c7110d218cff9825bcad03ee158e58:python-jsonpickle/CHANGELOG
 f:01734fa7199156768768a176c792ace3:python-jsonpickle/spkgbuild
 f:b3adf7864037fb515c5a6ea2b518dacf:python-migen/CHANGELOG
 f:46b0103b2836ba72f234d25cc7f05c3b:python-migen/spkgbuild
-f:0b4d0d4ef90eefe32911e3f8085d8df6:python-cftime/CHANGELOG
-f:34a79fd1b3ce6bcf92c08fe02f447005:python-cftime/spkgbuild
+f:cd446d7e78a5a6423846aebb0e017917:python-cftime/CHANGELOG
+f:f1e3042d5aead959fb3bd2073a61c968:python-cftime/spkgbuild
 f:dedf136fd928413ff15b25d31f149a75:python-css-parser/CHANGELOG
 f:360c4542ecbd3a4a97be0e4f51d8cc33:python-css-parser/spkgbuild
 f:82e409e8dffa6088269f57b72b793ed2:python-typer/CHANGELOG
@@ -2840,8 +2840,8 @@ f:e3a8e31623d92b8271423bcdd663c8cd:python-litescope/CHANGELOG
 f:ec83367b540719fae0e1a0ce6319b742:python-litescope/spkgbuild
 f:88d670ecc8a4563ad7fc2d6d41a1e2f1:python-sympy/CHANGELOG
 f:fa3267874595a70b788d759cb48be5ef:python-sympy/spkgbuild
-f:dfcc4cdfd8fbf558c5e94dcc628921d2:python-filelock/CHANGELOG
-f:01b1715386060647ad34129aef73358f:python-filelock/spkgbuild
+f:5f733d206b766264fbc587e24d6f9e7d:python-filelock/CHANGELOG
+f:d413319d7e0f8e47ad4be631dbe3508c:python-filelock/spkgbuild
 f:cfb5be53a4891d95d9543ca7e729fcab:python-dephell-markers/CHANGELOG
 f:275fbfef2fdd8d50174db9b923a96458:python-dephell-markers/spkgbuild
 f:2c21adcfb7842f5033d15f6173d835e0:python-dephell-markers/override
@@ -3424,8 +3424,8 @@ f:4b9e492acb436dc57c35e09aec422eee:python-numpy/.pkgfiles
 f:75a57574a67a900d789c36848028a88f:python-numpy/CHANGELOG
 f:bb676e650be18c1cfa6063928321b573:python-numpy/spkgbuild
 f:2ed9421ce24b6d6ef61c59c7c3b8d369:python-numpy/override
-f:7b6d93dfbfa0d1408bc9175128f13a62:python-sphinx-autodoc-typehints/CHANGELOG
-f:4a1078ffb80e8dd695879280cdbf71d5:python-sphinx-autodoc-typehints/spkgbuild
+f:ecd7aa244033768026e4d03e4379f307:python-sphinx-autodoc-typehints/CHANGELOG
+f:5791fc3f5e9ecd64f29c1adc1b0e0d54:python-sphinx-autodoc-typehints/spkgbuild
 f:595fbb0a7d935c8b4b81c2ca7e5ca5c9:python-sphinx-autodoc-typehints/override
 f:fd17a9f4a52ec5620708b152497731a1:python-snowballstemmer/CHANGELOG
 f:48b2b6457a1e374c1250f5564f058a4c:python-snowballstemmer/spkgbuild
@@ -3615,8 +3615,8 @@ f:64e02627ce44ea82c77e11bb9075f227:python-pytest-xprocess/CHANGELOG
 f:1682b651709315ffe672e7b784c0310c:python-pytest-xprocess/spkgbuild
 f:8207f1302e3f9d56d01d45bb113daaaa:python-signedjson/CHANGELOG
 f:5992b85356e64911e6737936ea6c9871:python-signedjson/spkgbuild
-f:99f2d929ec322e054328d28740b7c0f3:python-pikepdf/CHANGELOG
-f:921646d4e28b7f69e7827450223e1134:python-pikepdf/spkgbuild
+f:6f5f1584e514878bff26d65cc3006603:python-pikepdf/CHANGELOG
+f:1437f8e69d0ac09982da017eadbdb3fd:python-pikepdf/spkgbuild
 f:8673de2c204224916051a526738481b8:python-mocket/CHANGELOG
 f:27dcee151ed0b3fcd5acde74d85b6e34:python-mocket/spkgbuild
 f:9be56965b874de9f62ecea1f8f6ed946:python-flake8-typing-imports/CHANGELOG
@@ -3919,8 +3919,8 @@ f:bb54b7f3a35cd5751f19284b03b93586:python-redbaron/spkgbuild
 f:ad252f75e08425f7f3b2ebd9cb5dd53b:python-keyutils/CHANGELOG
 f:781b755a91e9667a15b4e0b946e65e2d:python-keyutils/spkgbuild
 f:d581dd3a685c78544ea6b866bb624076:python-keyutils/override
-f:fb7a4dbcf68eafc03c971bf5a4093e2c:python-pipx/CHANGELOG
-f:5e8165280fbae68e299d02f29d9c3e7a:python-pipx/spkgbuild
+f:9e6620ad608c2f663bf6b302a52bfbb4:python-pipx/CHANGELOG
+f:ac294193cd0f33ca53dfab307a264eb3:python-pipx/spkgbuild
 f:b0850a5c6cbe81c39e6a07590a8ec574:python-pywinrm/CHANGELOG
 f:dbdea13674edaf47e7f1818caaf43e61:python-pywinrm/spkgbuild
 f:81acb52c0c7b538b8e13dace3a04dba3:python-poyo/CHANGELOG
@@ -4246,8 +4246,8 @@ f:97dfd6b16038bf0ec8a28c335ebab149:python-json-logger/CHANGELOG
 f:e97befc53aaf1c62e6cf2fd36e0ade08:python-json-logger/spkgbuild
 f:1e5b55663eb499971f28f5ab4814c40d:python-func-timeout/CHANGELOG
 f:d33b6c0d58ab1136729d87935c50e31d:python-func-timeout/spkgbuild
-f:37f5fc9c9a9c6e24ad353e5cb6b593e9:python-virtualenv/CHANGELOG
-f:bcbdfe53f92bfbb8bfc0394045c8774a:python-virtualenv/spkgbuild
+f:4c0e74c14600255a612c2a489606946a:python-virtualenv/CHANGELOG
+f:65676244ea2a2aa6d9f877b6de95aa32:python-virtualenv/spkgbuild
 f:0de26b26e361252934eaf9e645add621:python-u-msgpack/CHANGELOG
 f:003cf474599c8cd49425c8f0712e51b6:python-u-msgpack/spkgbuild
 f:eb86ac889f9e7ad292d89843ca8a2f54:python-u-msgpack/override
