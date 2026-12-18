@@ -1,7 +1,7 @@
 # description	: Intel ACPI Source Language compiler
 
 name=iasl
-version=20260930
+version=20261217
 release=1
 _name=acpica
 source="https://github.com/open-acpica/${_name}/archive/refs/tags/${version}.tar.gz"

@@ -51,9 +51,9 @@ f:901281fc384dea63a384ef8af2777efc:samba/.pkgfiles
 f:98abcdacd06a8e4210d34c58b93464d4:samba/samba
 f:c65f2e42ce19954986906299c2b8851f:samba/post-upgrade.sh
 f:67bd17721c463cecde9859bcb091a50a:samba/smb.conf
-f:c571fe10d2b3d340639ae1fd60bf8796:samba/CHANGELOG
+f:3d97458f005234b2f2cd3056f2d60046:samba/CHANGELOG
 f:c3d3a1a2a1520401ce5c91b9b9cf431d:samba/post-install.sh
-f:78c076d7423c427df9fe8245cf43eb52:samba/spkgbuild
+f:d7f3312d43bc7e85dfac1a03ffdf6011:samba/spkgbuild
 f:ebc5d4213d353aaa5aaf12fc5a9229f4:plex-media-server/.pkgfiles
 f:9322a10019c0226e3f9b8d1e0a3c22f3:plex-media-server/plexmediaserver.conf.d
 f:561722f0631737ca172ce54ab9413bb3:plex-media-server/plex.tmpfiles
@@ -126,9 +126,9 @@ f:2a424710304fdd98868c6511c4814d41:httpd/pre-install.sh
 f:db198aa502f71742e5768904a88ecd30:php/.pkgfiles
 f:44d2be15152b16a9dddf9113ab2c80cb:php/php-fpm
 f:3c11643c3f50fc89aaf0a6f75987d71c:php/post-upgrade.sh
-f:5cd67115740de55468551b4e3f7441c7:php/CHANGELOG
+f:bb07fa5d1c21377f7ce8220122f95206:php/CHANGELOG
 f:2198e71661171aba95734cf94ffb58fe:php/post-install.sh
-f:899921e0fb02d57e451c7d64f278873c:php/spkgbuild
+f:b3f6c1209ae71345baa7bb3cf8183a63:php/spkgbuild
 f:ccee3b154facffac0d200a451f231f92:php/override
 f:cdbf9b3e951732f764bfbdbbf72f1fc9:radicale/post-upgrade.sh
 f:0e7902fbd6b8cd1b26a46da42660a30e:radicale/CHANGELOG
@@ -173,11 +173,11 @@ f:a3ff08bd47351d46202719a46207f6c8:postfix/pre-install.sh
 f:edd34e233104f53f208ffb3bfe3b0188:berkeley-db/spkgbuild
 f:6c35104ff84e08d3de4da53accb7b82e:berkeley-db/override
 f:946e97fedba898fcf6a69a4d94e0a5f8:minecraft-server/.pkgfiles
-f:1b476eed223887b36a2e29357d148332:minecraft-server/CHANGELOG
+f:b1104c82eb42b700b5efd4a83e077aaf:minecraft-server/CHANGELOG
 f:c4c005f3e32c1dd39f2290f95ba3063d:minecraft-server/post-install.sh
 f:ecc63553466d7d6321650763d35c9cfe:minecraft-server/fetch-source.py
 f:cd19656cc7c340287eddf072d0dfd13f:minecraft-server/minecraft.sh
-f:d198f3bd21e7af42e9a3b43dfac5bd50:minecraft-server/spkgbuild
+f:934bd36811fc58eb66c6b79393615a9e:minecraft-server/spkgbuild
 f:a77cdf295263d744302164efb18a164a:minecraft-server/override
 f:8ccc5d8d6561305ba34ecd1664d2be17:nginx/CHANGELOG
 f:1f63e999a62a3be448214a0b7df56b8b:nginx/spkgbuild

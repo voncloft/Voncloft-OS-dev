@@ -2,7 +2,7 @@
 # depends : python-uc-micro-py
 
 name=python-linkify-it-py
-version=2.2.1
+version=2.2.2
 release=1
 
 _name=${name#python-}

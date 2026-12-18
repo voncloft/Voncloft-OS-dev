@@ -1071,8 +1071,8 @@ f:9bebdbd777ff9273f1579d09a9b94819:perl-universal-isa/CHANGELOG
 f:f343e1df12cec9acb65dd8847f6424dc:perl-universal-isa/spkgbuild
 f:07da903b78aabd0ddd0613a07addd165:perl-universal-isa/override
 f:606905fe2353283667754a82f86d5e48:perl-libintl-perl/.pkgfiles
-f:1eac54dfcf0629d1fed2ffff2c140587:perl-libintl-perl/CHANGELOG
-f:e402bebe002713d4c1e1df2f5e16dff2:perl-libintl-perl/spkgbuild
+f:65ed5fbfd7ceddc0584f36ac7a9d35fe:perl-libintl-perl/CHANGELOG
+f:ea5bb7b16f6515a15af5968207ee735e:perl-libintl-perl/spkgbuild
 f:f2395e2251f7cabd5c39d7ffc9b4561d:perl-libintl-perl/override
 f:55ee73de7d414dac8a8769cb69f383f1:perl-http-message/.pkgfiles
 f:77481cfb002e747831d8960134cbb508:perl-http-message/CHANGELOG
@@ -1575,8 +1575,8 @@ f:21bec15bfe8f9b6f18f44a183dc3df42:perl-datetime-set/override
 f:17f1f4cab7b55ac3b8eac5a45dd1792f:perl-namespace-clean/CHANGELOG
 f:1372fefd8f089f5d3815fe03444a3567:perl-namespace-clean/spkgbuild
 f:0adf5335b0be52264d8e2ad15a84f253:perl-namespace-clean/override
-f:598e0d2bde72cd5857c2a1c5b3da30c9:perl-ppi/CHANGELOG
-f:45561f3e0a16b8bacbde794078574fad:perl-ppi/spkgbuild
+f:f6c997d38058526e41c810b9258f2df3:perl-ppi/CHANGELOG
+f:a3b2f1c1a78103b730c286d2c29c6d07:perl-ppi/spkgbuild
 f:984a35a7fe20d739124622f46b5ced62:perl-ppi/override
 f:5572dde6db17a013906a2556ee95aedc:perl-sub-uplevel/CHANGELOG
 f:d83a5039dbbbcd878dc5fbe0bfebdaaf:perl-sub-uplevel/spkgbuild

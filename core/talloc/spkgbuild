@@ -2,7 +2,7 @@
 # depends       : 
 
 name=talloc
-version=2.5.0    
+version=2.6.0
 release=2
 source="https://www.samba.org/ftp/${name}/${name}-${version}.tar.gz"
 

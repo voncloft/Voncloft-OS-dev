@@ -76,3 +76,75 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.21.4\| xfce/xfce4-panel
 bash /usr/libexec/update-repo/changelog xfce/xfce4-panel/spkgbuild Changed\ from\ version\ 4.21.3\ to\ version\ 4.21.4
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=26.1.0\| xorg/xorg-server/spkgbuild # update-repo-version 21.1.26 26.1.0
 bash /usr/libexec/update-repo/changelog xorg/xorg-server/spkgbuild Changed\ from\ version\ 21.1.26\ to\ version\ 26.1.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=20261217\| compilers/iasl/spkgbuild # update-repo-version 20260930 20261217
+bash /usr/libexec/update-repo/changelog compilers/iasl/spkgbuild Changed\ from\ version\ 20260930\ to\ version\ 20261217
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.7.23\| core/flex/spkgbuild # update-repo-version 2.7.22 2.7.23
+bash /usr/libexec/update-repo/changelog core/flex/spkgbuild Changed\ from\ version\ 2.7.22\ to\ version\ 2.7.23
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.0.r48.3cf5103\| core/lsb-release/spkgbuild # update-repo-version 1.4 2.0.r48.3cf5103
+bash /usr/libexec/update-repo/changelog core/lsb-release/spkgbuild Changed\ from\ version\ 1.4\ to\ version\ 2.0.r48.3cf5103
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2026.12.17\| core/ntfs-3g/spkgbuild # update-repo-version 2026.11.30 2026.12.17
+bash /usr/libexec/update-repo/changelog core/ntfs-3g/spkgbuild Changed\ from\ version\ 2026.11.30\ to\ version\ 2026.12.17
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.6.0\| core/talloc/spkgbuild # update-repo-version 2.5.0 2.6.0
+bash /usr/libexec/update-repo/changelog core/talloc/spkgbuild Changed\ from\ version\ 2.5.0\ to\ version\ 2.6.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=263\| core/udev/spkgbuild # update-repo-version 262.2 263
+bash /usr/libexec/update-repo/changelog core/udev/spkgbuild Changed\ from\ version\ 262.2\ to\ version\ 263
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=26.1215.22330\| extra/chatgpt-desktop/spkgbuild # update-repo-version 26.1212.42035 26.1215.22330
+bash /usr/libexec/update-repo/changelog extra/chatgpt-desktop/spkgbuild Changed\ from\ version\ 26.1212.42035\ to\ version\ 26.1215.22330
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=26.15.1\| extra/nodejs/spkgbuild # update-repo-version 26.15.0 26.15.1
+bash /usr/libexec/update-repo/changelog extra/nodejs/spkgbuild Changed\ from\ version\ 26.15.0\ to\ version\ 26.15.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.25.4\| extra/samba/spkgbuild # update-repo-version 4.25.3 4.25.4
+bash /usr/libexec/update-repo/changelog extra/samba/spkgbuild Changed\ from\ version\ 4.25.3\ to\ version\ 4.25.4
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.19.1\| extra/session-desktop/spkgbuild # update-repo-version 1.19.0 1.19.1
+bash /usr/libexec/update-repo/changelog extra/session-desktop/spkgbuild Changed\ from\ version\ 1.19.0\ to\ version\ 1.19.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.7.23\| lfs-base-install/flex/spkgbuild # update-repo-version 2.7.22 2.7.23
+bash /usr/libexec/update-repo/changelog lfs-base-install/flex/spkgbuild Changed\ from\ version\ 2.7.22\ to\ version\ 2.7.23
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=164.0a1.20261217094530\| nonfree/firefox-bin/spkgbuild # update-repo-version 164.0a1.20261216214702 164.0a1.20261217094530
+bash /usr/libexec/update-repo/changelog nonfree/firefox-bin/spkgbuild Changed\ from\ version\ 164.0a1.20261216214702\ to\ version\ 164.0a1.20261217094530
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=159.0.8154.112\| nonfree/google-chrome/spkgbuild # update-repo-version 159.0.8154.107 159.0.8154.112
+bash /usr/libexec/update-repo/changelog nonfree/google-chrome/spkgbuild Changed\ from\ version\ 159.0.8154.107\ to\ version\ 159.0.8154.112
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=164.0a1.20261217103230\| nonfree/thunderbird-bin/spkgbuild # update-repo-version 164.0a1.20261216105332 164.0a1.20261217103230
+bash /usr/libexec/update-repo/changelog nonfree/thunderbird-bin/spkgbuild Changed\ from\ version\ 164.0a1.20261216105332\ to\ version\ 164.0a1.20261217103230
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.38\| perl/perl-libintl-perl/spkgbuild # update-repo-version 1.37 1.38
+bash /usr/libexec/update-repo/changelog perl/perl-libintl-perl/spkgbuild Changed\ from\ version\ 1.37\ to\ version\ 1.38
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.294\| perl/perl-ppi/spkgbuild # update-repo-version 1.293 1.294
+bash /usr/libexec/update-repo/changelog perl/perl-ppi/spkgbuild Changed\ from\ version\ 1.293\ to\ version\ 1.294
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.45.3\| python/python-boto3/spkgbuild # update-repo-version 1.45.2 1.45.3
+bash /usr/libexec/update-repo/changelog python/python-boto3/spkgbuild Changed\ from\ version\ 1.45.2\ to\ version\ 1.45.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.45.3\| python/python-botocore/spkgbuild # update-repo-version 1.45.2 1.45.3
+bash /usr/libexec/update-repo/changelog python/python-botocore/spkgbuild Changed\ from\ version\ 1.45.2\ to\ version\ 1.45.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.64.0\| python/python-cfn-lint/spkgbuild # update-repo-version 1.63.0 1.64.0
+bash /usr/libexec/update-repo/changelog python/python-cfn-lint/spkgbuild Changed\ from\ version\ 1.63.0\ to\ version\ 1.64.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=65.23.2\| python/python-django-allauth/spkgbuild # update-repo-version 65.23.1 65.23.2
+bash /usr/libexec/update-repo/changelog python/python-django-allauth/spkgbuild Changed\ from\ version\ 65.23.1\ to\ version\ 65.23.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.23.2\| python/python-docutils/spkgbuild # update-repo-version 0.23.1 0.23.2
+bash /usr/libexec/update-repo/changelog python/python-docutils/spkgbuild Changed\ from\ version\ 0.23.1\ to\ version\ 0.23.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=40.83.0\| python/python-faker/spkgbuild # update-repo-version 40.69.0 40.83.0
+bash /usr/libexec/update-repo/changelog python/python-faker/spkgbuild Changed\ from\ version\ 40.69.0\ to\ version\ 40.83.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.168.3\| python/python-fastapi/spkgbuild # update-repo-version 0.168.1 0.168.3
+bash /usr/libexec/update-repo/changelog python/python-fastapi/spkgbuild Changed\ from\ version\ 0.168.1\ to\ version\ 0.168.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.28.0\| python/python-levenshtein/spkgbuild # update-repo-version 0.27.6 0.28.0
+bash /usr/libexec/update-repo/changelog python/python-levenshtein/spkgbuild Changed\ from\ version\ 0.27.6\ to\ version\ 0.28.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.2.2\| python/python-linkify-it-py/spkgbuild # update-repo-version 2.2.1 2.2.2
+bash /usr/libexec/update-repo/changelog python/python-linkify-it-py/spkgbuild Changed\ from\ version\ 2.2.1\ to\ version\ 2.2.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=5.2.1\| python/python-myst-parser/spkgbuild # update-repo-version 5.2.0 5.2.1
+bash /usr/libexec/update-repo/changelog python/python-myst-parser/spkgbuild Changed\ from\ version\ 5.2.0\ to\ version\ 5.2.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.27.0\| python/python-openstacksdk/spkgbuild # update-repo-version 4.26.0 4.27.0
+bash /usr/libexec/update-repo/changelog python/python-openstacksdk/spkgbuild Changed\ from\ version\ 4.26.0\ to\ version\ 4.27.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.21.7\| python/python-pipx/spkgbuild # update-repo-version 1.21.5 1.21.7
+bash /usr/libexec/update-repo/changelog python/python-pipx/spkgbuild Changed\ from\ version\ 1.21.5\ to\ version\ 1.21.7
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.0.36\| python/python-python-multipart/spkgbuild # update-repo-version 0.0.35 0.0.36
+bash /usr/libexec/update-repo/changelog python/python-python-multipart/spkgbuild Changed\ from\ version\ 0.0.35\ to\ version\ 0.0.36
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.16.0\| python/python-pytorch/spkgbuild # update-repo-version 2.15.0 2.16.0
+bash /usr/libexec/update-repo/changelog python/python-pytorch/spkgbuild Changed\ from\ version\ 2.15.0\ to\ version\ 2.16.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.29.1\| python/python-qasync/spkgbuild # update-repo-version 0.28.0 0.29.1
+bash /usr/libexec/update-repo/changelog python/python-qasync/spkgbuild Changed\ from\ version\ 0.28.0\ to\ version\ 0.29.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=5.4.0\| python/python-urwid/spkgbuild # update-repo-version 5.3.1 5.4.0
+bash /usr/libexec/update-repo/changelog python/python-urwid/spkgbuild Changed\ from\ version\ 5.3.1\ to\ version\ 5.4.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.2.8\| python/python-wheezy-template/spkgbuild # update-repo-version 3.2.7 3.2.8
+bash /usr/libexec/update-repo/changelog python/python-wheezy-template/spkgbuild Changed\ from\ version\ 3.2.7\ to\ version\ 3.2.8
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=26.4.1\| server/minecraft-server/spkgbuild # update-repo-version 26.4 26.4.1
+bash /usr/libexec/update-repo/changelog server/minecraft-server/spkgbuild Changed\ from\ version\ 26.4\ to\ version\ 26.4.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=8.4.29\| server/php/spkgbuild # update-repo-version 8.4.28 8.4.29
+bash /usr/libexec/update-repo/changelog server/php/spkgbuild Changed\ from\ version\ 8.4.28\ to\ version\ 8.4.29
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.25.4\| server/samba/spkgbuild # update-repo-version 4.25.3 4.25.4
+bash /usr/libexec/update-repo/changelog server/samba/spkgbuild Changed\ from\ version\ 4.25.3\ to\ version\ 4.25.4

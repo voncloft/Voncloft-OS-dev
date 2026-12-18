@@ -86,3 +86,13 @@ Release=4
 
 Synopsis:
 Upgraded from version 2.14.1 to version 2.15.0
+
+----------------------------------------------------------------
+
+Date: Thu Dec 17 08:40:53 PM EST 2026
+
+Version=2.16.0
+Release=5
+
+Synopsis:
+Changed from version 2.15.0 to version 2.16.0

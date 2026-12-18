@@ -112,8 +112,8 @@ f:62c0709a5f05274657662ff9dd3fd3b6:autoconf/.pkgfiles
 f:1010b011eb07ab59fae7738cd25ecf1a:autoconf/CHANGELOG
 f:e7ffc09c9a8446b948c12e6f7b9498b1:autoconf/spkgbuild
 f:79e9dafa948dcc6edf27ee5c69bc9bd1:autoconf/override
-f:15df9c269cbb53fdafeeb2835a43973b:iasl/CHANGELOG
-f:19c3fcc752ca552f22cba6b495fbedc9:iasl/spkgbuild
+f:19f8a4e0a8794e120d3b4959fec9b39e:iasl/CHANGELOG
+f:30615a34298db11d9e2815e56e6fbd56:iasl/spkgbuild
 f:457f8f9f0760c139a5e532e288e60e91:iasl/override
 f:05270afc9b5aa02ee314a204f4500f9b:ccache/.pkgfiles
 f:c506bd8e562bc26fe21e8091937552cc:ccache/readme

@@ -2,7 +2,7 @@
 # depends : google-glog gflags openmp nccl pybind11 python python-yaml libuv
 
 name=python-pytorch
-version=2.15.0
+version=2.16.0
 release=5
 
 _name=${name#python-}
