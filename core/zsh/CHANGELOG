@@ -27,3 +27,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 5.9 to version 5.9.2
+
+----------------------------------------------------------------
+
+Date: Fri Dec 18 21:44:30 EST 2026
+
+Version=5.9.3
+Release=1
+
+Synopsis:
+Changed from version 5.9.2 to version 5.9.3

@@ -34,9 +34,9 @@ f:6a195189fd1ef09641c34e6ee43cd5f5:veracrypt/CHANGELOG
 f:8ffd41278185f358f934435ad6d72ffa:veracrypt/spkgbuild
 f:1bf572c10e5012159ad528f38ece74cc:veracrypt/override
 f:245bc9b7b3c504d8962e417a2eb8d56d:firefox-bin/.pkgfiles
-f:3233043dafb9cf7a4e0d4954a987c977:firefox-bin/CHANGELOG
+f:10c11340d15e5fe7a05f52899be60e29:firefox-bin/CHANGELOG
 f:4752384683559bd2f99eeffadd562fd8:firefox-bin/firefox.sh
-f:5dcdce5493b0accabdee0c61e9e070ba:firefox-bin/spkgbuild
+f:05449fe2e713ad1c54fd00c863714717:firefox-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:firefox-bin/test.sh
 f:264f0a8917320c778e970b9fde7ebc32:firefox-bin/override
 f:7f63cf72653d9333387424148067a4a9:firefox-bin/firefox.desktop
@@ -88,8 +88,8 @@ f:1ff9dba1386ff2bdc674ee85611fc8aa:virtualbox-extpack/spkgbuild
 f:c4f42c28ce27f98b4dc9b32e21657882:virtualbox-extpack/override
 f:3b71d64afb426ccbefd0d66d06279c4a:virtualbox-extpack/pre-install.sh
 f:76e5fb76ed1bb9e020a82fe5cbe3ba97:discord/.pkgfiles
-f:a7590a244750d9c88612866c9ae42471:discord/CHANGELOG
-f:65fd46e985837ed8046b7a1926f37e95:discord/spkgbuild
+f:d330519eac00f8bd642c6d846a43746d:discord/CHANGELOG
+f:d906cb725d5283852347f6af1e3a692b:discord/spkgbuild
 f:9a4184349c8a0766d970edd695eebc78:discord/override
 f:ba242fab78cbe303b08fd3cd5f288dbb:virtualbox-guest-utils/CHANGELOG
 f:9710904e9e86ec3da272cbe9fe48dbf8:virtualbox-guest-utils/60-vboxguest.rules
@@ -97,9 +97,9 @@ f:042b965bc2dfdc054267109922b99035:virtualbox-guest-utils/spkgbuild
 f:22ddedc71b0342aca887499b5789c416:virtualbox-guest-utils/override
 f:119f437d4911f637fa586b5eda9aab29:virtualbox-guest-utils/pre-install.sh
 f:89fb28a484e7f5126839e83f10de377a:firefox/pre-upgrade.sh
-f:23742eb27b62a54bfec7675095ac304f:firefox/CHANGELOG
+f:8e669160e495a5f0fd211e56a6c350da:firefox/CHANGELOG
 f:37db9ec3cc336d3a09ede8becec2ad69:firefox/fix-ftbfs-newer-cbindgen.patch
-f:92374875098e1d1ed6fa69a95574fe5e:firefox/spkgbuild
+f:824409b060c155f4d040f4ba12fa6e5c:firefox/spkgbuild
 f:a4a0f7c9c1e3424463670d031976aa67:firefox/override
 f:971c77648caea312fca2d9340c4382a6:firefox/firefox.desktop
 f:75aae82b7b33d79bcec25c8783f3ed5c:spotify/spotify
@@ -137,8 +137,8 @@ f:f1cbcac961f006f8442e698de30f32bc:webtorrent-desktop-bin/spkgbuild
 f:aa18de49bc5722d70ff79518c951d1ca:webtorrent-desktop-bin/webtorrent-desktop.desktop
 f:245bc9b7b3c504d8962e417a2eb8d56d:thunderbird-bin/.pkgfiles
 f:d37290df93e059605b7c699918494d51:thunderbird-bin/thunderbird.sh
-f:45b85ba26102ebeff90784fa943a0584:thunderbird-bin/CHANGELOG
-f:769b2e0a9c380aafbe5e481d92f359f3:thunderbird-bin/spkgbuild
+f:01fb2fd595a20df07b658a54e92e9ae2:thunderbird-bin/CHANGELOG
+f:1d2e6b950a58137693d5dc521f035082:thunderbird-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:thunderbird-bin/test.sh
 f:f01b732a1fd84881006e7771f28911c1:thunderbird-bin/override
 f:1d10560b4fa80518df3c516a6c0b7156:thunderbird-bin/thunderbird.desktop
@@ -187,8 +187,8 @@ f:5468a271f8dd7467a74ca5fad373d61a:tuner/test/hcw85bda.inf
 f:3cacc7260237251c571f96d0c2d2c032:tuner/spkgbuild
 f:8e144e8be84d549ca2c26ec0537ab820:tuner/override
 f:c771d5a17259a49b46e4fb5fdaa6556f:.httpup-repo.current
-f:2452f2e1d2600339aef13dfd5ce997d1:dropbox/CHANGELOG
+f:c7e71cb73983a5349fc6b858eea308b0:dropbox/CHANGELOG
 f:2be5a57e477adf82a7d9b7fe77f22086:dropbox/dropbox.png
 f:f3350cc0fb7b5f4fb6f2c0adda7e1260:dropbox/dropbox.desktop
-f:ed8f028eadd882e45715247fa8771a54:dropbox/spkgbuild
+f:94d8dfdb5937179cd0657627bcc6ad59:dropbox/spkgbuild
 f:079ec530bf52604c0a14099ebba01248:dropbox/override

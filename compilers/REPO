@@ -125,9 +125,9 @@ f:8ace17af17ea4bba59c69d616c0319c8:automake/CHANGELOG
 f:5685d46b96bfd64121fad31152bb5b4e:automake/spkgbuild
 f:ea5da686b6900b091e339d75b056d48c:automake/override
 f:e976867c08a51955dbcf2a3a808290dc:cmake/.pkgfiles
-f:3a99e34f519bd0817b2c50195ef7b794:cmake/CHANGELOG
+f:55a405f717f35131dc8f2e04c68a3b4c:cmake/CHANGELOG
 f:8ba3c9f07f4f88b451083053325a1552:cmake/override-old
-f:f02686bc7b31b998841e5383231ad237:cmake/spkgbuild
+f:1d494c38af005d9700149c153c434205:cmake/spkgbuild
 f:4f6f8e00ae4fe46df19791b5183c3c11:cmake/override
 f:cea1e92da5e154b5f073e610a3ee238a:.httpup-repo.current
 f:277b0ccff30b904ac06222a46022afeb:luajit/.pkgfiles

@@ -7,3 +7,13 @@ Release=2
 Synopsis:
 Added Changelog to package
 Changed from version 13.13.0 to version 13.13.1
+
+----------------------------------------------------------------
+
+Date: Fri Dec 18 21:44:31 EST 2026
+
+Version=13.13.2
+Release=2
+
+Synopsis:
+Changed from version 13.13.1 to version 13.13.2

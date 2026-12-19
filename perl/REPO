@@ -704,8 +704,8 @@ f:1a142889657749714db321f364181483:perl-io-tty/override
 f:b60592423eadbf1985e3317e3feaf741:perl-pod-coverage/CHANGELOG
 f:da9a60df7c89cee355dfdc77a612c556:perl-pod-coverage/spkgbuild
 f:c3bef2b2b032290fe842a839479a5a87:perl-pod-coverage/override
-f:ab73421d20a82094eeb105867ad4cbed:perl-business-isbn-data/CHANGELOG
-f:f86daa283b1c456ab8d02be7d763d398:perl-business-isbn-data/spkgbuild
+f:8f34bd2a02e978e9691e9ca21e62d96b:perl-business-isbn-data/CHANGELOG
+f:3c6b1ecb7b9aec0180fd57e20221f039:perl-business-isbn-data/spkgbuild
 f:1611f1e223d28ec76386256ea36156a4:perl-business-isbn-data/override
 f:cf30d3fcb6e88730db18d3aee00ff464:perl-role-tiny/.pkgfiles
 f:a586bca3f605d5aa06aede4de748399a:perl-role-tiny/CHANGELOG
@@ -879,8 +879,8 @@ f:3c8b5c99a3967fcf38860899790059a5:perl-email-mime-attachment-stripper/CHANGELOG
 f:f891ffec584366ae769d23da8aa63e70:perl-email-mime-attachment-stripper/spkgbuild
 f:27e9bf6ff204ed6ec32a4b9a45d1170a:perl-email-mime-attachment-stripper/override
 f:7de311afbcea2c3fc1024cdca9495edd:perl-net-ssleay/.pkgfiles
-f:d3917bfd0f90c982c3a2264b813cd1ca:perl-net-ssleay/CHANGELOG
-f:d40382beeaa7d9151afefe0319daf040:perl-net-ssleay/spkgbuild
+f:ddd4707d264d0132b0a8ab6104bf319d:perl-net-ssleay/CHANGELOG
+f:23a74ea1eb5e6734e2cac155df852068:perl-net-ssleay/spkgbuild
 f:83331f8d4c61af668fa82a46750fb3d6:perl-net-ssleay/override
 f:eabb2151a2d082fab86ebd7ef86233a8:perl-class-method-modifiers/.pkgfiles
 f:211c3d7161489acc63eb1f8d7ff4b76d:perl-class-method-modifiers/CHANGELOG
@@ -910,8 +910,8 @@ f:7c7365f69968ea4423ec13efd9f62a2c:perl-locale-maketext-lexicon/override
 f:74a77015db035c70cf567d919dd27360:perl-soap-lite/CHANGELOG
 f:9df755098cdaa91ef5c5f9cca196cb58:perl-soap-lite/spkgbuild
 f:e60c11f7942f9d027d007c1422a4438b:perl-soap-lite/override
-f:b4bb1d9e863acea574f37a2afed03159:perl-readonly/CHANGELOG
-f:21f529e40440e50c0f5866a30c7301df:perl-readonly/spkgbuild
+f:c7588891eadc1aa8473e56f94480a421:perl-readonly/CHANGELOG
+f:b4a66158f7301f35ec9e07d21611bd5c:perl-readonly/spkgbuild
 f:188b26e2826752b70e09ebf0f904d5f7:perl-readonly/override
 f:4b56c98fbc2ce1a066e14cf904211ca5:perl-ipc-run3/CHANGELOG
 f:7b56803c299d26e8978eb65ee8d4bfc7:perl-ipc-run3/spkgbuild

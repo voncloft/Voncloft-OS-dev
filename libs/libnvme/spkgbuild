@@ -2,7 +2,7 @@
 # depends:	
 
 name=libnvme
-version=1.16.2
+version=1.17
 release=2
 
 source="https://github.com/linux-nvme/${name}/archive/v${version}/${name}-$version.tar.gz"

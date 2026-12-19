@@ -573,8 +573,8 @@ f:2788c686cf1da69e605b9ae9ba2edd1a:eigen/CHANGELOG
 f:4d402ce6ce511717709f1b3d4c3bb5c7:eigen/spkgbuild
 f:ba13f2560160c8bfd38025281c4b577d:libdbusmenu-glib/spkgbuild
 f:6a67a7d3aa1df02f3013ddf95f856fd9:libdbusmenu-glib/override
-f:d22d34ffb67b6491fee71346062e0111:glib/CHANGELOG
-f:120ef06c68dcda6c016e42f2a38323ec:glib/spkgbuild
+f:5c09bfd3b68598af6e98dc70298004df:glib/CHANGELOG
+f:fdd16b6ce57af14f12c0f44074db402b:glib/spkgbuild
 f:386f5c3e1bd2afff268c61a34fa65ef8:glib/override
 f:a221652c98575179869f27ae19231dfa:libcanberra/.pkgfiles
 f:caca0514904fac7d3d5ceacf4884a8a3:libcanberra/CHANGELOG
@@ -718,8 +718,8 @@ f:9bb0d06aec36a57c17be31b3186a1ac5:lensfun/CHANGELOG
 f:227973ee01ea2275e81e51cfb3aebe4b:lensfun/spkgbuild
 f:bc7bb3a1bbeaf8a82c46a0767427aff7:md4c/spkgbuild
 f:3769d268f598d84c520ea22c062f261a:libpwquality/system-password
-f:0b2f1ff1bedfb169888ffbe8e37cb8f6:libpwquality/CHANGELOG
-f:97c5bdf5d285f862a00d1e39ece0315b:libpwquality/spkgbuild
+f:8e4d72aabd8c80a09d839efd0f3523cf:libpwquality/CHANGELOG
+f:5a84121958ba211da7c530a079da1959:libpwquality/spkgbuild
 f:c4cd913d199be38568eb4d0c62799ec3:libpwquality/override
 f:0e0698c0f15eb8265cf2adc31417ea64:libsigc++/CHANGELOG
 f:ea987fe91835e227f1307d17ff3f5503:libsigc++/spkgbuild
@@ -1027,8 +1027,8 @@ f:931611e0a05874fb05a248ba8673b047:libtorrent/CHANGELOG
 f:e4ea060a5287b6dc181f43ab2f69d503:libtorrent/fix-build-with-boost-1.72.0.patch
 f:0c508d18a72790337a9c6e6523b48d14:libtorrent/spkgbuild
 f:7cf4f54e3aaf07b3979731654c5f19da:libnvme/.pkgfiles
-f:df55389b9d7c041b374ed616baa5578b:libnvme/CHANGELOG
-f:310e11599d0baed5f15e46c83393c669:libnvme/spkgbuild
+f:bdc65de25a612debefd78c6bf26bce13:libnvme/CHANGELOG
+f:c25e93e2cc852d1ba0a6480adb2db0ef:libnvme/spkgbuild
 f:af96b310b72195121560f7ba3b4b2e4b:libnvme/override
 f:a7ca226f93c67945d4cf81c1a7191fbc:opentimelineio/spkgbuild
 f:26893a1d4902fcf320c5c25e03ba08af:p8-platform/.pkgfiles
@@ -1107,8 +1107,8 @@ f:6e54d485422fa42d105fbf620505f15a:libzip/spkgbuild
 f:c770e59ff0a87e16af797b578d094a75:kquickimageeditor/.pkgfiles
 f:dde8b5377e58d7c3b403538b40df94a4:kquickimageeditor/spkgbuild
 f:1a005716a0c1a0280af8563c1879ae5d:freerdp/.pkgfiles
-f:ad0f518c8535eec29003cc60930ad4a6:freerdp/CHANGELOG
-f:181a030d1ddef9df5c71bba7563b7aaa:freerdp/spkgbuild
+f:f725e6a31c336376fbc7116d2889f3f4:freerdp/CHANGELOG
+f:cbc40de7b2c40f9efe9d5fd4b93506bd:freerdp/spkgbuild
 f:da0e79ef8ca25dc6499a74d1b5ff2ee9:freerdp/override
 f:af726e977eed101a30b847d222acd9f6:poppler/.pkgfiles
 f:ffe7902a6ded56c15f1d3c5171123593:poppler/CHANGELOG

@@ -2,7 +2,7 @@
 # depends : openssl
 
 name=perl-net-ssleay
-version=1.96
+version=2.00
 release=3
 
 _name=Net-SSLeay

@@ -985,8 +985,8 @@ f:0c7ed67b433840cb7e7f8c6c201e5d72:accountsservice/override
 f:f8561b6aedb61fc3150cc2645b5538c4:cdrtools/CHANGELOG
 f:d22664ff5bd18f33ab17d84bfac8364d:cdrtools/spkgbuild
 f:12be4755290018952dab1e614034f345:mitkrb/.pkgfiles
-f:b223639678b62c058f13f291746eb32e:mitkrb/CHANGELOG
-f:d6541dee99c933bc79da6dd4c717e228:mitkrb/spkgbuild
+f:6faef716c15d4b17e0d08a4710ed7dc0:mitkrb/CHANGELOG
+f:3dc34a0919859349f20a1336e6fb25b5:mitkrb/spkgbuild
 f:f453652cba479b4303e440cdd8ac7f25:mitkrb/override
 f:135d8497f69cc9b5d0b3bccbe545e295:cabextract/CHANGELOG
 f:4034db4379f7f52b0b7b82773b8faf5a:cabextract/spkgbuild
@@ -1593,9 +1593,9 @@ f:2f82d018eb036ca3a2b66b68ad52ef63:grsync/override
 f:fe3d806c8308b9b0649fb0e7b565f4f5:wxgtk3/CHANGELOG
 f:e6c5470547c2729a31f0c6042f3aca9b:wxgtk3/spkgbuild
 f:e71ac89e0ed2562d821cfbf1263ce4cb:wxgtk3/make-abicheck-non-fatal.patch
-f:5144db5ccd5d2376b60616da9601bbaa:zsh/CHANGELOG
+f:1dcfeaaa5c06c87fca4720233e44dc94:zsh/CHANGELOG
 f:16281798e9d7e95ab09cf94a67820613:zsh/post-install.sh
-f:0109244afaedab81bd0c974527292fd5:zsh/spkgbuild
+f:39f3939e0a5b6be235864ffb465a51db:zsh/spkgbuild
 f:677ca609cef3828ee60c250e4ec97ad5:aspell/.pkgfiles
 f:58a183b19ba22a2eb0871d92862b8e6c:aspell/CHANGELOG
 f:820fad5d643851793dbbddfbae5ab1e9:aspell/post-install.sh
@@ -1644,8 +1644,8 @@ f:c3a4b6177f96024fc2945926c15e4619:make/.pkgfiles
 f:33cc4a8dff1fb684eba8df54b0d5b96b:make/CHANGELOG
 f:c9ef724abcc2f5d4633a63fa0843a758:make/spkgbuild
 f:7afe3d13464ae7d20dbe5e6f0fb8ccd3:systemd/systemd-247-upstream_fixes-2.patch
-f:f5f2bc322f1902cd342e5314844dafed:systemd/CHANGELOG
-f:2e4bd8042d2cec759e76ccf306f433ac:systemd/spkgbuild
+f:8afb03dab9cc9136d3d2c70e13e20870:systemd/CHANGELOG
+f:3eded83d0a0c7fb607da3b3243fd22ac:systemd/spkgbuild
 f:2ed1a44d40ca63d724b9491eaa7a1dc1:popt/.pkgfiles
 f:29af5fbe7de6ec066a47304e9d947b89:popt/spkgbuild
 f:89a8c4916cf6e3975058f806e326870f:popt/override
@@ -1673,8 +1673,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:a166e8d22c781573cd84a35b6cba8cb1:flex/CHANGELOG
-f:77fb0085c6132d6c96e53e3a7d9b968e:flex/spkgbuild
+f:a9d64de3a6c89237fae97eda7895d1b3:flex/CHANGELOG
+f:09f3c0136b0b2b93cdcd30b10a7e7dc6:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:3259233434bf762d8357309e912576fd:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1812,9 +1812,9 @@ f:d22a8b6910dcf4f4d08fb658fa78e999:acpid/rc.acpid
 f:ce4f3e20c87e2ea4570c7af224b10239:brotli/CHANGELOG
 f:ccdf2eba9fcee832da8a381a19878754:brotli/spkgbuild
 f:be2f5966e3a2216b71148530415096dc:brotli/override
-f:c6031bca5173d6babb96437d608c8892:cronie/CHANGELOG
+f:8a0e000035ce38371cfac4f333d05111:cronie/CHANGELOG
 f:1f0ab4b9116a4a3dcfb34e87ef784ebb:cronie/run
-f:2d2f39e019bcd79c0c5c8564fcca0487:cronie/spkgbuild
+f:e9027a92d100b7bb4c5fbd3d987799e3:cronie/spkgbuild
 f:bc467f8038f933c87be1c4003f212fc6:cronie/rc.crond
 f:0e150d97845e078efd599951c389b83a:cronie/cronie.pam
 f:2962d9812fbbbdee1bd7f1c1ccb5e372:cronie/cronie.deny
@@ -1890,8 +1890,8 @@ f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild
 f:b59d5df853db897e4147a2a4c45a6d1f:faad2/override
-f:447885f386b8a5d0360a5b422edfcd96:hugo/CHANGELOG
-f:302abd4e1eea4d7d812f3314920a5f39:hugo/spkgbuild
+f:16d3980f1c2523159b7a891905c9fad4:hugo/CHANGELOG
+f:8d49d36d7f0ef232ebdfc86fef304a5b:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG

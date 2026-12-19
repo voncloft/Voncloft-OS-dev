@@ -28,8 +28,8 @@ f:6912799edf45bc2421a7e81d646fdf0d:xf86-video-nouveau/readme
 f:d02c81a0ef2c5c2209529689b375297b:xf86-video-nouveau/CHANGELOG
 f:4e2f9fef4b2a2b070fdf925067052c09:xf86-video-nouveau/spkgbuild
 f:f754bb3d513b19809b1aaabeeca2edc4:vulkan-headers/.pkgfiles
-f:33b038321b5d0ad9deb6d3191117ed31:vulkan-headers/CHANGELOG
-f:47c882970c8fa94cb8a405075bcc6723:vulkan-headers/spkgbuild
+f:3c78e6013c2db1fcc1187db34bf60d21:vulkan-headers/CHANGELOG
+f:91d839046914390d94d2de54466e4d88:vulkan-headers/spkgbuild
 f:cc2996282c11caaa8fe95ccd81424c3f:vulkan-headers/override
 f:98002aa12a48bc71b3c48b6e64ef9e17:xf86-video-vmware/.pkgfiles
 f:3c1279952caa185185ffd035e48aae04:xf86-video-vmware/readme
@@ -42,8 +42,8 @@ f:54a9e4f59f6265d1fff05a3f3a74a301:xf86-input-wacom/spkgbuild
 f:a71565792751cc8d703603c4eea82060:xf86-input-wacom/override
 f:8d258dcf834016d2e46854c88ad3fca2:.httpup-urlinfo
 f:8b6c79b5055f99289b6927f44cfca71e:gavl/spkgbuild
-f:6788d2a235b6f334f6b977aaa06e9da0:vulkan-loader/CHANGELOG
-f:5b73cd37faaaa3c21cd134fa77d73a17:vulkan-loader/spkgbuild
+f:e092b65a58e4bd09d70271a2237c22fb:vulkan-loader/CHANGELOG
+f:3383bcdcaf54d96ebde9d39f83ac36fb:vulkan-loader/spkgbuild
 f:ab084642ec76c608c1513e5b308e5715:vulkan-loader/override
 f:c3e93c1b71b15096e7a1cf380f3e43a3:xf86-video-fbdev/CHANGELOG
 f:5b2e96ff5d87c3bfdddf12f401c0a498:xf86-video-fbdev/gcc8.diff

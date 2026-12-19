@@ -2,7 +2,7 @@
 # depends	: libxslt libsm libxmu glib xdg-utils
 
 name=dropbox
-version=282.4.9012
+version=284.3.5266
 release=1
 options="!strip"
 _name=dropbox-lnx.x86_64

@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Changed from version 8.6.16 to version 8.6.18
+
+----------------------------------------------------------------
+
+Date: Fri Dec 18 21:44:30 EST 2026
+
+Version=8.6.19
+Release=1
+
+Synopsis:
+Changed from version 8.6.18 to version 8.6.19

@@ -2,7 +2,7 @@
 # depends : tk zlib
 
 name=scid_vs_pc
-version=4.27
+version=5.0
 release=1
 
 url="https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=scid_vs_pc"

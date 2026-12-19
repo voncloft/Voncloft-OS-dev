@@ -2,7 +2,7 @@
 # depends : autoconf automake gcc libiconv linux-api-headers make
 
 name=w_scan2
-version=1.0.17.git20261105184505.gd7ff9dbcbc691d4d158d272ee6de698f13fa80d9
+version=1.0.17.git20261218152540.g0138754d89eef824e295bb1f444f6b4a46c756e5
 release=2
 _commit=${version##*.g}
 source="$name-$_commit.tar.gz::https://github.com/stefantalpalaru/${name}/archive/$_commit.tar.gz"

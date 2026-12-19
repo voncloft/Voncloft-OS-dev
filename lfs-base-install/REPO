@@ -300,8 +300,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:c9527f93d05908e3fd49df2e6541685b:flex/CHANGELOG
-f:0d6bbfd9ef43a29cd88034f0910ba30d:flex/spkgbuild
+f:983922fead390d77e8893e1b91616a86:flex/CHANGELOG
+f:a0b3a5fe6c9fff76c240559e5edb1f9a:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild
@@ -325,8 +325,8 @@ f:39b8c34dd6e96414798e78540bc5396f:tuner-firmware/v4l-saa7164-1.0.2.fw
 f:bc0eb9536e58d3d6fe6343eb194ede82:tuner-firmware/override
 f:ba8194afd8105969a536cb881899200b:tuner-firmware/v4l-saa7164-1.0.3.fw
 f:82487e43d74d33bd68582f7fede63421:tcl/.pkgfiles
-f:6f9df4f72bbef5541426a2166a199c0b:tcl/CHANGELOG
-f:6ff9e4cef86de46dd8258a855a64a02e:tcl/spkgbuild
+f:e7cf5766b8d6f484f8bc334705bc3bef:tcl/CHANGELOG
+f:c00bb02e96f760cdb592591ef757e8c4:tcl/spkgbuild
 f:b706e00e6b0a3210feb2c6b575a8d4ab:tcl/override
 f:fa1ab5f5a8003c1b0e1faeada8560d8f:libffi/.pkgfiles
 f:2ff21a0529a9906519b68bdc9f417131:libffi/CHANGELOG
@@ -370,8 +370,8 @@ f:3d50ef4c9d00b719e6fba414cfd7b810:binutils/CHANGELOG
 f:6a9a00a75a78fcb7fa032af1893fc9ca:binutils/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:udev/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:udev/.nanorc
-f:0814669ad56bcde6a93b39ea5da7d990:udev/CHANGELOG
-f:96e5c6a6ac32df67c16e0dc809e32885:udev/spkgbuild
+f:73f2fb7cf5058bdfc3ba7cb81f87b19f:udev/CHANGELOG
+f:1c53a763063df67bc768c7b764ead67a:udev/spkgbuild
 f:dc97f4255fe3835e2aad5c50d203321e:iproute2/.pkgfiles
 f:9f544e37c4ffb4b63c2ab720099cfa9d:iproute2/CHANGELOG
 f:1382f707b5aed4539f0b8b223cfe05ee:iproute2/spkgbuild
