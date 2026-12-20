@@ -2450,8 +2450,8 @@ f:93ec915857ef4b92a367a47907e91dac:python-whoosh/spkgbuild
 f:3883f09f24f77af55a91c0b7cdb7b06b:python-whoosh/override
 f:ac8ae0ade27316ffb2bfe5e3b64b598a:python-salsa20/CHANGELOG
 f:1ee22eb6ac10b6f9efa048c2d207f458:python-salsa20/spkgbuild
-f:e36d7e10523c0de0b31fa35cf1e65244:python-starlette/CHANGELOG
-f:c5af47382733b7118d6cb026e2dc0323:python-starlette/spkgbuild
+f:291c9d6df69140d1d1ee90bf11fe9594:python-starlette/CHANGELOG
+f:c6aa3cd1a52c64d356f683022c73357a:python-starlette/spkgbuild
 f:d62a9e2e1a4ba2fbaea61cfd2fb109bf:python-uc-micro-py/CHANGELOG
 f:ecdb5199769d84dd702b994dceb5fe55:python-uc-micro-py/spkgbuild
 f:00cac5ccf5c09ee8198fd205a593bd45:python-dae/CHANGELOG
@@ -2740,8 +2740,8 @@ f:3c18d90c591b973eb9da153c91bd4466:python-cppy/CHANGELOG
 f:2490dfadc325c971d6a5ff0d176ebf46:python-cppy/spkgbuild
 f:42510baa6c283cc9a188196bfa94cd12:python-rope/CHANGELOG
 f:d137fa1cc8e192610d2680abb769577f:python-rope/spkgbuild
-f:6c9691131d57af52aeaa134bae5b7981:python-linkify-it-py/CHANGELOG
-f:2b30f9318c28ead100efdbb35c8f6924:python-linkify-it-py/spkgbuild
+f:c82fccab8ef97100d551d0e0e662dfee:python-linkify-it-py/CHANGELOG
+f:af2c8183ba448fd3ca5f9e80bbc0a9a9:python-linkify-it-py/spkgbuild
 f:7ba3b9a0099eed5b7426ad4ef91f126d:python-marshmallow/CHANGELOG
 f:31ecf10a6cea3552fe22ec6d6cd6c312:python-marshmallow/spkgbuild
 f:1d6186566f8fc1b5e5e24a024665d7f3:python-zope-event/CHANGELOG
@@ -3491,8 +3491,8 @@ f:fb1201222b302a344a9e0515159ed3bd:python-gnuplot/spkgbuild
 f:a2d7d1a755071269a5eb15a31e2a59f8:python-gnuplot/override
 f:bb4e2000b4055b5cda4ab0170608f5cb:python-tappy/CHANGELOG
 f:80cda60625b6beacab61beb2c66c617c:python-tappy/spkgbuild
-f:7c9bd9344190074678787697aaeefcea:python-argcomplete/CHANGELOG
-f:2a5ed720b442e8cd4c59a2514da8fd6d:python-argcomplete/spkgbuild
+f:5d514ab77975be2a289c40b19f32aaca:python-argcomplete/CHANGELOG
+f:a88c83829d869fa0d06b4b7bada80092:python-argcomplete/spkgbuild
 f:160e6c50a26b2cc220baa6255cc227d3:python-argcomplete/override
 f:3199517e1becb66dd71a83cff14b08fb:python-binaryornot/CHANGELOG
 f:572c338698f860aaa090b50d0902c6d5:python-binaryornot/spkgbuild
@@ -3784,8 +3784,8 @@ f:b230108e1ad04dce286d087a6cfd0267:python-requests-kerberos/spkgbuild
 f:91feffc46fbe3690ed607c4dab46ab75:python-django/CHANGELOG
 f:007687c761cd968d852df99cda02050f:python-django/spkgbuild
 f:4f8dbddbcb22ac2918fffe51c3d95c91:python-django/override
-f:8b404a2ebf106f4690eb94ba45bc3c4f:python-pook/CHANGELOG
-f:51fc6a8d475302660daaf679de64aead:python-pook/spkgbuild
+f:8afd700275f15effaf5c6e58f52f6b0e:python-pook/CHANGELOG
+f:9e2888f9c3a7ad6792bc5c7c4586c7e3:python-pook/spkgbuild
 f:460319304e79a9fd2b25ad6273ca1184:python-pyqt6-sip/CHANGELOG
 f:752fba0f0a57ec53679fbe56c115326b:python-pyqt6-sip/spkgbuild
 f:d352fee147bde18a39016de5fea1f06b:python-sphinxcontrib-seqdiag/CHANGELOG

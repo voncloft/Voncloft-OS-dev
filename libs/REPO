@@ -497,8 +497,8 @@ f:3dfbdf3b91b0ec315cc8ffe4b459eeb2:libpipeline/spkgbuild
 f:6ca34f8210ed856a1aeb18d3d23cc520:libspectre/.pkgfiles
 f:81a6c6c2cfa799b0fbb2d933d3bbdc8f:libspectre/CHANGELOG
 f:18eecc4cc02f7a3726ad96ca97d967dc:libspectre/spkgbuild
-f:3bf3eab7102bddd9ad5f452afe875553:simdutf/CHANGELOG
-f:ad878e8f1541a211bdfc790f9941b42a:simdutf/spkgbuild
+f:c1ec579c38932b53eab2a8b593e7a61c:simdutf/CHANGELOG
+f:4ab352eecd032b434006ba2d038c1ba8:simdutf/spkgbuild
 f:ab5490fc41ec6d5a0fc62e9c2197e29a:simdutf/override
 f:546b98da6946f7c38ea2107f381a7c16:libspnav/spkgbuild
 f:927af33215eff1be7ee372da43e3342f:libspnav/override

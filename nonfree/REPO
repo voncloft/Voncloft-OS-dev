@@ -34,9 +34,9 @@ f:6a195189fd1ef09641c34e6ee43cd5f5:veracrypt/CHANGELOG
 f:8ffd41278185f358f934435ad6d72ffa:veracrypt/spkgbuild
 f:1bf572c10e5012159ad528f38ece74cc:veracrypt/override
 f:245bc9b7b3c504d8962e417a2eb8d56d:firefox-bin/.pkgfiles
-f:10c11340d15e5fe7a05f52899be60e29:firefox-bin/CHANGELOG
+f:5f86fad21cffd9b5ad5268e406c37860:firefox-bin/CHANGELOG
 f:4752384683559bd2f99eeffadd562fd8:firefox-bin/firefox.sh
-f:05449fe2e713ad1c54fd00c863714717:firefox-bin/spkgbuild
+f:a825fe1c1ff6025d7775b4c9f8c0e669:firefox-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:firefox-bin/test.sh
 f:264f0a8917320c778e970b9fde7ebc32:firefox-bin/override
 f:7f63cf72653d9333387424148067a4a9:firefox-bin/firefox.desktop
@@ -148,9 +148,9 @@ f:4b1645c2d3f85426435736c60f928375:wps-office/override
 f:e789b2bbe298d6fd6871456ec10570b1:pandoc-bin/CHANGELOG
 f:d39302e8e79752fb558a2706d04a1f0b:pandoc-bin/spkgbuild
 f:893d63e191bf450550d28cdb864170f0:vscode-bin/visual-studio-code-url-handler.desktop
-f:36b4055114d33421fc2631c443301f59:vscode-bin/CHANGELOG
+f:e2ccb6cb9c611214c0a6d08834eb1c09:vscode-bin/CHANGELOG
 f:afe04352e57ca51932e0a1b8eb32e25b:vscode-bin/visual-studio-code.desktop
-f:8aaceabd586f37806900bb466d223af1:vscode-bin/spkgbuild
+f:eaa0ab35fa53e7b4f575b5cece163764:vscode-bin/spkgbuild
 f:93babcf9e9fc18636c2ddcff63a99440:vscode-bin/override
 f:2965d6561c4c4473e1e392a20f5e61cb:icecat-bin/icecat.desktop
 f:5c498b31bd52c1f1d92c8d7da27c5d6f:icecat-bin/icecat-safe.desktop

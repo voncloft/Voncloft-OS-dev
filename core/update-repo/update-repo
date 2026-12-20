@@ -591,6 +591,11 @@ fetch() {
 	# Never reuse an earlier package's listing after a failed fetch.
 	rm -f index.html
 	local fetch_status=0
+	# Retry transient HTTP failures before treating an upstream listing as missing.
+	local -a curl_options=(
+		-fLsS --max-time 20
+		--retry 2 --retry-delay 1 --retry-max-time 30
+	)
 	case "${update_repo_fetch_kind:-http}" in
 		git-tags)
 			GIT_TERMINAL_PROMPT=0 timeout 30 git ls-remote --tags --refs "$url" > index.html || fetch_status=$?
@@ -603,9 +608,9 @@ with urllib.request.urlopen(urllib.request.Request(sys.argv[1],headers={'Range':
 PYCONTROL
 			;;
 		headers)
-			curl -fLsS -I --max-time 20 "$url" -o index.html || fetch_status=$?
+			curl "${curl_options[@]}" -I "$url" -o index.html || fetch_status=$?
 			;;
-		*) curl -fLsS --max-time 20 "$url" -o index.html || fetch_status=$? ;;
+		*) curl "${curl_options[@]}" "$url" -o index.html || fetch_status=$? ;;
 	esac
 	if [ "$fetch_status" != 0 ]; then
 		rm -f index.html
