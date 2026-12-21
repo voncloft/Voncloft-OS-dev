@@ -2,7 +2,7 @@
 # depends : python
 
 name=python-hyperframe
-version=6.1.0
+version=6.2.0
 release=1
 
 _name=${name#python-}

@@ -2,7 +2,7 @@
 # depends : glibc cmake
 
 name=wolfssl
-version=5.9.4
+version=5.9.6
 release=4
 source="${name}-${version}.tar.gz::https://github.com/wolfssl/${name}/archive/refs/tags/v${version}-stable.tar.gz"
 

@@ -928,8 +928,8 @@ f:9c2502cb477b5ee0af643dd2e422dce4:isl/spkgbuild
 f:1e816219c02a346c9377f880f8a78cf7:volume_key/spkgbuild
 f:6896076b6e77ae878d75f513b5448de7:volume_key/override
 f:8af009c9dc0484439d819ad4228cd0a6:man-pages/.pkgfiles
-f:488f27378ecc305e31a7de5bc8f97f5c:man-pages/CHANGELOG
-f:284174719d1170761e9c970d2cff8b4b:man-pages/spkgbuild
+f:ff13ce352ca839215efb5f3c14dec3da:man-pages/CHANGELOG
+f:a21234853ad085fdc1e46cb1d268642b:man-pages/spkgbuild
 f:4d2ec0c7cd4fac46a8ff3319b0a38398:wifite/spkgbuild
 f:6fc41ba06b472538e059a21e3190c75c:wifite/override
 f:1e64066f34e168cf26a6d25bfb57cbd9:bash/.pkgfiles
@@ -1012,9 +1012,9 @@ f:133693fab2bd010a5213309f6192fd40:dash/spkgbuild
 f:e180301a32ea424f1eeffd066eaa1df7:iana-etc/.pkgfiles
 f:f20f387259d20577e4ab57239994bfcb:iana-etc/protocols
 f:85bd5b886c1f93353f3a885fa05bbdc3:iana-etc/services
-f:8deef378c03a6e8c3e7520f5b4efa700:iana-etc/CHANGELOG
+f:98b96aa87ce621db3ce5370270f07c48:iana-etc/CHANGELOG
 f:d6b011b611df75cfa3b42b933250c1a8:iana-etc/update.sh
-f:0545fd74d5507c430ff0ff40938817ac:iana-etc/spkgbuild
+f:802615207526ff69e6cbd3a5fed3d2a5:iana-etc/spkgbuild
 f:7c58c2ddc8d578edfb75f92c103b5428:iana-etc/override
 f:3ed68d1e2536e259ed784b698e558da5:fcron/.pkgfiles
 f:9d68dd3a9dc9b6fa6d16dae91d9bd2e2:fcron/fcron_start

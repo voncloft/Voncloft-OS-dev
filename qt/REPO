@@ -83,8 +83,8 @@ f:0d14afa1e402d81968fc4cdd043aa6f4:qxmpp/spkgbuild
 f:746106f73ca5c841800ab998b915a23a:qxmpp/override
 f:9145de8405ebc6613fdaca31ed24adc0:mauikit/spkgbuild
 f:5411be55c5d3b1854ace075eaf9713b6:appstream-qt/.pkgfiles
-f:0c18b022223f95dd9e9c7d6c53d837cf:appstream-qt/CHANGELOG
-f:1fbd4ccddb137b4f26732f4f1810ea0d:appstream-qt/spkgbuild
+f:bc8a6bfeeab48915d6b05b1ea22a6527:appstream-qt/CHANGELOG
+f:f66f580ee2ef1bef6652cf146d357674:appstream-qt/spkgbuild
 f:317299c198930001b9810785efccb2d0:appstream-qt/override
 f:9aea1b15a7061ca7fc504dec279b3f62:qtwebengine/pre-upgrade.sh
 f:d8e3650dd0fca51128187d8bd8504786:qtwebengine/post-upgrade.sh

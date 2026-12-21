@@ -2,7 +2,7 @@
 # depends : python ninja python-setuptools python-wheel
 
 name=meson
-version=1.12.1
+version=1.13.0
 release=1
 source="https://files.pythonhosted.org/packages/source/m/${name}/${name}-${version}.tar.gz"
 options="!checksum"

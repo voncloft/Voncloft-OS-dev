@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-timedate
-version=2.39
+version=2.40
 release=1
 
 _name=TimeDate

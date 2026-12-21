@@ -379,8 +379,8 @@ f:b4a7dd4ca51e36ca8a1c6dca9be5b7aa:libx11/CHANGELOG
 f:ea89cd732696793293dcb327187e6ed5:libx11/spkgbuild
 f:da5757663d3e7a92cb5fa953bc71b809:libx11/override
 f:b85754471ef9b23c59c65eb752b05268:tesseract/.pkgfiles
-f:31cccbb9805e4e09796e4c5be8482036:tesseract/CHANGELOG
-f:ef38b9608ddfa112d273c44d124316ea:tesseract/spkgbuild
+f:a183b11a8266d66e2f297ab6a45f0025:tesseract/CHANGELOG
+f:f69244612c2f3f1047c71bf39952e70d:tesseract/spkgbuild
 f:4ab928c09d4990dc30b5fe79813c61da:tesseract/override
 f:91fcf99fbe327b32a871b947b2135d2d:libpgm/CHANGELOG
 f:b9e34d9ac441b86f4b52d74dff6e3e3a:libpgm/spkgbuild
@@ -395,8 +395,8 @@ f:0c8a0ba4d7f3f84b39066f4de5728db4:futuresql/spkgbuild
 f:f7398cabc929c13b760e04226df2b1f3:libvorbis/.pkgfiles
 f:342bc6386ee2a7ccd83ec22289a46398:libvorbis/spkgbuild
 f:bb1ea40b42a48c8d94c00db7898d91fb:libgit2/.pkgfiles
-f:808eb3bd75dcd1c33951abe5723de58b:libgit2/CHANGELOG
-f:bb2981f1b1e57f6e68cd11915d04a69e:libgit2/spkgbuild
+f:c3bd6018a2eaefa7ec01cd064795e63d:libgit2/CHANGELOG
+f:5ddd657d4826e83dcae584d2fb2196b4:libgit2/spkgbuild
 f:ac151e32ba475e79ca301066fdbc3cc8:libgit2/override
 f:47eace88085d53a5d9ca7b85dd81ed2f:libxfont2/CHANGELOG
 f:bab0858bf361dd99b0abcb47f7c36b0b:libxfont2/spkgbuild
@@ -1330,8 +1330,8 @@ f:8e3029a913755df66933cf6beeb9f597:xwayland/override
 f:2aaee9ea03c7442460479fda1ae5eba3:libxrandr/CHANGELOG
 f:db006280e22e9cd7a1b34bf6e934c0ec:libxrandr/spkgbuild
 f:818c5d9f0f06937be942fee59f6b33c5:libxrandr/override
-f:a0e397ac8ce3aa5d0265847d35bba5f6:sdl3/CHANGELOG
-f:ef1c76d545a53a6253de67d28925425c:sdl3/spkgbuild
+f:582f33d9fde152266fdb3018c958a56d:sdl3/CHANGELOG
+f:a515c8327db29d4e8345990fc3ffa768:sdl3/spkgbuild
 f:028cbdbd57c2ed923108a5f86f424dbf:liblxqt/CHANGELOG
 f:16a7c503c10ed2f0c65203e72e34297c:liblxqt/spkgbuild
 f:8acaf986a40c1ad6d8183862c7671acb:highway/.pkgfiles

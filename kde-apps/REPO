@@ -1166,8 +1166,8 @@ f:97c00048b310f7efb2a1d42d27ec606b:kpmcore/CHANGELOG
 f:207ecc6e922c5b5a5072121116772e0c:kpmcore/spkgbuild
 f:e56525359c6f4b4ee9826542efcfff4c:ktp-common-internals/CHANGELOG
 f:9bfe0f8d644d9e3332c31638203a673d:ktp-common-internals/spkgbuild
-f:5879e5719d99f71a83465439c399aa8b:tellico/CHANGELOG
-f:012761be95a2f4333f564651aad3c27e:tellico/spkgbuild
+f:3beb0f7ee68d9ec30ffff298b66473b1:tellico/CHANGELOG
+f:cfd4f5d26b23440300441f95d48ff7c1:tellico/spkgbuild
 f:483d300afa0e4c4538f7aeb1548d619b:tellico/override
 f:394ad821ddb3d0108eae169de06e9e0a:dolphin-plugins/.pkgfiles
 f:8d278c2577557465f24c2f242ff70ac2:dolphin-plugins/CHANGELOG
