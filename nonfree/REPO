@@ -34,9 +34,9 @@ f:6a195189fd1ef09641c34e6ee43cd5f5:veracrypt/CHANGELOG
 f:8ffd41278185f358f934435ad6d72ffa:veracrypt/spkgbuild
 f:1bf572c10e5012159ad528f38ece74cc:veracrypt/override
 f:245bc9b7b3c504d8962e417a2eb8d56d:firefox-bin/.pkgfiles
-f:ba3668365649648bb08962f720568c23:firefox-bin/CHANGELOG
+f:d36d7441b9662f317e8bdffbb3b44570:firefox-bin/CHANGELOG
 f:4752384683559bd2f99eeffadd562fd8:firefox-bin/firefox.sh
-f:2ed066deb26fa92148ee9d9e93d1573b:firefox-bin/spkgbuild
+f:78da9b3498ca8f3e77243697e324a310:firefox-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:firefox-bin/test.sh
 f:264f0a8917320c778e970b9fde7ebc32:firefox-bin/override
 f:7f63cf72653d9333387424148067a4a9:firefox-bin/firefox.desktop

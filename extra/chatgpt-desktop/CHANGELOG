@@ -269,3 +269,14 @@ Release=2
 
 Synopsis:
 Changed from version 26.1215.40051 to version 26.1215.41732
+
+----------------------------------------------------------------
+
+Date: Mon Dec 21 2026
+
+Version=26.1215.61830
+Release=1
+
+Synopsis:
+Update to the release currently published in the stable amd64 index.
+Pin its published SHA-256 so verification survives removal from the live index.

@@ -40,3 +40,5 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=10.0.0\| python/python-vc
 bash /usr/libexec/update-repo/changelog python/python-vcrpy/spkgbuild Changed\ from\ version\ 9.4.2\ to\ version\ 10.0.0
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.2.4\| qt/appstream-qt/spkgbuild # update-repo-version 1.2.3 1.2.4
 bash /usr/libexec/update-repo/changelog qt/appstream-qt/spkgbuild Changed\ from\ version\ 1.2.3\ to\ version\ 1.2.4
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=164.0a1.20261221215106\| nonfree/firefox-bin/spkgbuild # update-repo-version 164.0a1.20261220205213 164.0a1.20261221215106
+bash /usr/libexec/update-repo/changelog nonfree/firefox-bin/spkgbuild Changed\ from\ version\ 164.0a1.20261220205213\ to\ version\ 164.0a1.20261221215106
