@@ -1311,8 +1311,8 @@ f:3a13e0e447390ee67298b221fa21eb8b:flatpak/override
 f:0006c70321a47f637fdc4c9176bb4caf:libmng/.pkgfiles
 f:19b3e00d381b6ffbde04c972044d1651:libmng/spkgbuild
 f:5e4208aa5082e90c08869dd4b5fb4b48:pybind11/spkgbuild
-f:283cbf1c0b532a58da4bb7a08d4b5855:libsodium/CHANGELOG
-f:ee1eeefa3c75815a78946bea01a5dffb:libsodium/spkgbuild
+f:4e4952ac6626edd9d515f30f04f2c441:libsodium/CHANGELOG
+f:cc9fc7b28bf943602cf15fe5b0ef07aa:libsodium/spkgbuild
 f:572d262bfc702df85a5e05773ba31529:lager/spkgbuild
 f:492a93a8acbf3c3a1c2a174bd2c3393a:liblinear/.pkgfiles
 f:70a20b64e3b486dd781209fcace05df9:liblinear/CHANGELOG

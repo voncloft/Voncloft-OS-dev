@@ -2144,8 +2144,8 @@ f:59be2b77c071e85376aa8bb7906e82ad:python-engineio/CHANGELOG
 f:ed062cf602166bfb6f08a566b04a4daf:python-engineio/spkgbuild
 f:2997eaeb5646e4b02b734334f37b255b:python-zope-proxy/CHANGELOG
 f:263fc1cba0cdf2d0e1ab1fc4dc3b725a:python-zope-proxy/spkgbuild
-f:673a0dbf6ede862c02f55e6bdd4023ad:python-boto3/CHANGELOG
-f:c8675f2371f5e8eaaf13a5be2f79df6d:python-boto3/spkgbuild
+f:2a319c6e9e91be8d46d75f631bee363c:python-boto3/CHANGELOG
+f:352a78a6fa0a8ffb78e667e8a7b3c68f:python-boto3/spkgbuild
 f:8f422029becebbabfcfa7968cb9dfbac:python-dephell-versioning/CHANGELOG
 f:567154da2b160179cdf238527e4dcbf1:python-dephell-versioning/spkgbuild
 f:b156e4b823fbcc1923bd4f9f0816ad99:python-dephell-versioning/override
@@ -2155,8 +2155,8 @@ f:dd23cd2b0c6c2483e0f7aa65106e054a:python-lru-dict/CHANGELOG
 f:bea259e992c31e0c6cac3ad89e50d8bd:python-lru-dict/spkgbuild
 f:3bc0254a31397084ef8221a5322534b2:python-oauth2client/CHANGELOG
 f:70de946a968b381b3339ad3e537203a7:python-oauth2client/spkgbuild
-f:f0bb045d051d5b4779a0d485168b1a15:python-fastapi/CHANGELOG
-f:898743a734f51218f6fecc93bb23ff1c:python-fastapi/spkgbuild
+f:9d793356c525560c6f985c41265c3f10:python-fastapi/CHANGELOG
+f:1f5245783ddb3efdb0b0d404525aa2e4:python-fastapi/spkgbuild
 f:1e9263955969f99c31889f38ac77bf39:python-six/.pkgfiles
 f:97d4d3c36195dbfec84b2c56079e95eb:python-six/CHANGELOG
 f:55e0a0e74a191325141b04a7fa10bf48:python-six/spkgbuild
@@ -4215,8 +4215,8 @@ f:0221c806836ca49a74d792c188c6ce9f:python-pytest-httpbin/CHANGELOG
 f:0dd61e30920c28f4785d3af946f7b71d:python-pytest-httpbin/spkgbuild
 f:15e3eec443deb49e7bc3d8350096968e:python-sphinx-autoapi/CHANGELOG
 f:45e741d0dd3acbd4bd57a643fb9498c7:python-sphinx-autoapi/spkgbuild
-f:5b08665926cac697236daaa279d3171d:python-hyperframe/CHANGELOG
-f:3453cab9d63f897cf283aff0cdd9c2c9:python-hyperframe/spkgbuild
+f:838548cd56daa0a74290085f4cd91e9b:python-hyperframe/CHANGELOG
+f:aa0422ed01ef8400d8ebc79c6c34d548:python-hyperframe/spkgbuild
 f:48ef3ed728e55ed701e8a39705b2c248:python-cbor/CHANGELOG
 f:5ca63ef87bc5d9782defb80f59c57efb:python-cbor/spkgbuild
 f:8ceeb29ab81a3d844891bbf163def774:python-cbor/override
@@ -4341,8 +4341,8 @@ f:a6635283e5130bf0c57f1982147fe07b:python-oslo-config/spkgbuild
 f:6c0de514d0d70b8f3bde85d9a9f82c81:python-voluptuous-serialize/CHANGELOG
 f:9ceb82a0accfacdd5f93207bb5f1a191:python-voluptuous-serialize/spkgbuild
 f:fed8f1d8fe85c853f296c095e2c48d6e:python-voluptuous-serialize/override
-f:87bb88159d43fa44774dd6b5a17b47a9:python-botocore/CHANGELOG
-f:2ea23184a3f1fa6f0168fdaffc7dde87:python-botocore/spkgbuild
+f:a0b102044e26364d96c3207ded575550:python-botocore/CHANGELOG
+f:09c72380cce564227c40e4e26507beff:python-botocore/spkgbuild
 f:fbecd1ad9c80b77a2e8a0ce0a3de824c:python-yara/CHANGELOG
 f:67cbc090b61f7fd7aa17541742cbf2f4:python-yara/spkgbuild
 f:1aa118435e737d5c18116a266cb8acc9:python-yara/override
@@ -4828,8 +4828,8 @@ f:561aa57e5f41dcce13c2fa1d72aac064:python-celery/CHANGELOG
 f:55c17f67e00efc2cf88066ef353b735c:python-celery/spkgbuild
 f:c7d84bc4c0bb701abb626651b018eea4:python-chameleon/CHANGELOG
 f:8cbff3e7f13274c83e16d4f6390dc5e5:python-chameleon/spkgbuild
-f:d2737609a9d75cab57b3e1a5e0071bc9:python-authlib/CHANGELOG
-f:9723d00579e7db223ed7b9ff8b231a61:python-authlib/spkgbuild
+f:54cad7482409f66479b77988b1677dde:python-authlib/CHANGELOG
+f:99ea360dc3b6e991c3dc1c35869eecf6:python-authlib/spkgbuild
 f:d4ebcb75c026b2b835f48eed29bfa6b7:python-authlib/override
 f:b301f95ca348cdeba9968e5db2eb90ab:python-py_stringmatching/CHANGELOG
 f:fffc7c6d7c8ca60d5ec5520a152d5e00:python-py_stringmatching/spkgbuild

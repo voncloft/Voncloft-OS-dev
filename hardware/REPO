@@ -67,9 +67,9 @@ f:1beaead19e06f188db1471e07ae9cdb1:xf86-input-libinput/override
 f:8e3e55061c94c08c868ea45ebe082444:xf86-input-synaptics/50-synaptics.conf
 f:dd84c32bd9985e5a0a7805f2c6476e3a:xf86-input-synaptics/CHANGELOG
 f:bd00e984812868a693d7af15217ac617:xf86-input-synaptics/spkgbuild
-f:1c91f84d225734df0195cb8022f2c8fb:mesa/CHANGELOG
+f:a6641c607103c45f89d953c85d901a31:mesa/CHANGELOG
 f:e404b406b86cbfab2be70facdc1a3382:mesa/mesa-32.ini
-f:0d535b54b9ba676a44d4186a00666a61:mesa/spkgbuild
+f:f6d70ba835cd62926ac10fc29395ed15:mesa/spkgbuild
 f:a6f6e602e353b262daffe05dd3160bae:glu/CHANGELOG
 f:605d78feb63834904988fbf34fb7a9fb:glu/spkgbuild
 f:0f84efa5846f77ebf2b060b1080d446f:xf86-video-amdgpu/readme

@@ -2,7 +2,7 @@
 # depends : python-cryptography
 
 name=python-authlib
-version=1.9.12
+version=1.10.0
 release=3
 
 _name=${name#python-}
