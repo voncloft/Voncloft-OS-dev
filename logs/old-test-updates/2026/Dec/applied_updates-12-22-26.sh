@@ -28,3 +28,21 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.168.4\| python/python-f
 bash /usr/libexec/update-repo/changelog python/python-fastapi/spkgbuild Changed\ from\ version\ 0.168.3\ to\ version\ 0.168.4
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=6.2.1\| python/python-hyperframe/spkgbuild # update-repo-version 6.2.0 6.2.1
 bash /usr/libexec/update-repo/changelog python/python-hyperframe/spkgbuild Changed\ from\ version\ 6.2.0\ to\ version\ 6.2.1
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=9.0.46\| python/python-phonenumbers/spkgbuild # update-repo-version 9.0.45 9.0.46
+bash /usr/libexec/update-repo/changelog python/python-phonenumbers/spkgbuild Changed\ from\ version\ 9.0.45\ to\ version\ 9.0.46
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2026.14.4\| python/python-pipenv/spkgbuild # update-repo-version 2026.14.3 2026.14.4
+bash /usr/libexec/update-repo/changelog python/python-pipenv/spkgbuild Changed\ from\ version\ 2026.14.3\ to\ version\ 2026.14.4
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=6.12.2\| python/python-pyqt5/spkgbuild # update-repo-version 6.12.1 6.12.2
+bash /usr/libexec/update-repo/changelog python/python-pyqt5/spkgbuild Changed\ from\ version\ 6.12.1\ to\ version\ 6.12.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.19.5\| python/python-s3transfer/spkgbuild # update-repo-version 0.19.4 0.19.5
+bash /usr/libexec/update-repo/changelog python/python-s3transfer/spkgbuild Changed\ from\ version\ 0.19.4\ to\ version\ 0.19.5
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=6.17.5\| python/python-sip/spkgbuild # update-repo-version 6.17.4 6.17.5
+bash /usr/libexec/update-repo/changelog python/python-sip/spkgbuild Changed\ from\ version\ 6.17.4\ to\ version\ 6.17.5
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.7.6\| python/python-texttable/spkgbuild # update-repo-version 1.7.5 1.7.6
+bash /usr/libexec/update-repo/changelog python/python-texttable/spkgbuild Changed\ from\ version\ 1.7.5\ to\ version\ 1.7.6
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=5.2.6\| python/python-trimesh/spkgbuild # update-repo-version 5.2.5 5.2.6
+bash /usr/libexec/update-repo/changelog python/python-trimesh/spkgbuild Changed\ from\ version\ 5.2.5\ to\ version\ 5.2.6
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.1.3\| ruby-gems/ruby-bundler/spkgbuild # update-repo-version 4.1.2 4.1.3
+bash /usr/libexec/update-repo/changelog ruby-gems/ruby-bundler/spkgbuild Changed\ from\ version\ 4.1.2\ to\ version\ 4.1.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.9.4\| server/radicale/spkgbuild # update-repo-version 3.9.3 3.9.4
+bash /usr/libexec/update-repo/changelog server/radicale/spkgbuild Changed\ from\ version\ 3.9.3\ to\ version\ 3.9.4

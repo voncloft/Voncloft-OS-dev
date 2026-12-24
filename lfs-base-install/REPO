@@ -150,8 +150,8 @@ f:78690954467e67a687eda921f28555b7:man-db/CHANGELOG
 f:02422f09fb328a74676425514707257c:man-db/spkgbuild
 f:b9fdfface989f7ea19858a2a8638d461:man-db/override
 f:21bec7e525be46b5990e89b0b52fdb1c:coreutils/.pkgfiles
-f:1a6b5b58f1efbac6cd523bdc177ec870:coreutils/CHANGELOG
-f:9c1aa76f8549497b97efe70d6ff4fb46:coreutils/spkgbuild
+f:c88d6bbfe2989d0bc2b99204d8be524f:coreutils/CHANGELOG
+f:bc1dadb7004ff0dfea294bab4ad3d1fb:coreutils/spkgbuild
 f:6cc582a474ec9e4c89638b419ddcaac9:coreutils/coreutils-i18n-1.patch
 f:2c293e1484e8bb60a038a5c119817556:readline/.pkgfiles
 f:10b2fb546fc4ea776b20eb8ad98311b0:readline/CHANGELOG
@@ -250,8 +250,8 @@ f:3d333df77302ed89e06a4a8539943b7d:gcc/c89
 f:3a1292193e3657288db8896780f365a3:gcc/CHANGELOG
 f:b9019db6a35d360c55bcc9d68b52ee63:gcc/spkgbuild
 f:c3265ca11bed27e9fe4c509729dc2827:meson/.pkgfiles
-f:c0c9b270a40983d3a0fd67841c63d3b5:meson/CHANGELOG
-f:327a2bcd935a153ac232f83be4d8f160:meson/spkgbuild
+f:1627ed4126d52d69adfacba0601d8251:meson/CHANGELOG
+f:972b0e53106df742a8b4dd5cecc37dc6:meson/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:markupsafe/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:markupsafe/.nanorc
 f:359588e4b00d1ccdf4e1539af3453cb8:markupsafe/CHANGELOG
@@ -300,8 +300,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:983922fead390d77e8893e1b91616a86:flex/CHANGELOG
-f:a0b3a5fe6c9fff76c240559e5edb1f9a:flex/spkgbuild
+f:e8e5c01ba44fa7510550680df44d4962:flex/CHANGELOG
+f:0071be850ba93651673b33b44e93a743:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild
@@ -373,8 +373,8 @@ f:7467e2646fd67befffdb2496d03e7267:udev/.nanorc
 f:73f2fb7cf5058bdfc3ba7cb81f87b19f:udev/CHANGELOG
 f:1c53a763063df67bc768c7b764ead67a:udev/spkgbuild
 f:dc97f4255fe3835e2aad5c50d203321e:iproute2/.pkgfiles
-f:9f544e37c4ffb4b63c2ab720099cfa9d:iproute2/CHANGELOG
-f:1382f707b5aed4539f0b8b223cfe05ee:iproute2/spkgbuild
+f:f67556778099504e75b505fa6e9563f3:iproute2/CHANGELOG
+f:7b7f9679dea5e6ece19f521b6bae7912:iproute2/spkgbuild
 f:62c0709a5f05274657662ff9dd3fd3b6:autoconf/.pkgfiles
 f:1010b011eb07ab59fae7738cd25ecf1a:autoconf/CHANGELOG
 f:2432b91166efb54ccdeb7c568efcfa42:autoconf/spkgbuild

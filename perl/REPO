@@ -2398,8 +2398,8 @@ f:e5b5af2320d0c7e2cab848e4f2cd1ec7:perl-env-shellwords/override
 f:fca4d400728e102dbb3458ec281e9e49:perl-proc-processtable/CHANGELOG
 f:f5cc66fa9bd0334cedaaf29105cd8564:perl-proc-processtable/spkgbuild
 f:a401d1add80d5d8e622bab9d340aff31:perl-proc-processtable/override
-f:086126c45bf9ba573bdd4656a0dc9701:perl-email-simple/CHANGELOG
-f:293a1595395f891873479bd43e19493c:perl-email-simple/spkgbuild
+f:f14e9799865cd554ba5dd1d3fe6dbe19:perl-email-simple/CHANGELOG
+f:0c18c02ed3ae2f62ca85ed2e4bad681c:perl-email-simple/spkgbuild
 f:50188d3f741a30139b0f63780f2deda9:perl-email-simple/override
 f:16163354e564614007d4e7d3bc273047:perl-file-type/CHANGELOG
 f:fa16e72bd7099c636fa6944b540d1056:perl-file-type/spkgbuild

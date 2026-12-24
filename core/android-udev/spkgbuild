@@ -2,7 +2,7 @@
 # depends : udev libmtp
 
 name=android-udev
-version=20260922
+version=20261223
 release=1
 
 _name=android-udev-rules

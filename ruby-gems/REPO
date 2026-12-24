@@ -78,8 +78,8 @@ f:e7ed8fc064315c85c8a3702ee0c31dc2:ruby-rspec-core/CHANGELOG
 f:3c4d30adae7a951d88f6432eae5767ae:ruby-rspec-core/spkgbuild
 f:6be5933c9f1332022398d6d1d33896df:ruby-rspec-core/override
 f:71cf2c1cd4452620478b2f45dcfcd0b9:ruby-bundler/.pkgfiles
-f:16de2bd3dae7df11235c14f69d4a2d3d:ruby-bundler/CHANGELOG
-f:7e5384f4c13a1559a2ee1be8c6514118:ruby-bundler/spkgbuild
+f:176007825cebd284ff4a33a060aef706:ruby-bundler/CHANGELOG
+f:875e8fedc9ca044b4642c2da65a0a0fc:ruby-bundler/spkgbuild
 f:b338ae2af5d89fef007cc1da2409a38c:ruby-bundler/override
 f:fe2ae5d5c29302c174c40678420aa48d:ruby-rspec-expectations/.pkgfiles
 f:f088bd700f39c93d68b6c13d6643f20e:ruby-rspec-expectations/CHANGELOG

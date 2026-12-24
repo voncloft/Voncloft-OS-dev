@@ -197,3 +197,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 6.15.0 to version 7.3.0
+
+----------------------------------------------------------------
+
+Date: Wed Dec 23 03:50:40 EST 2026
+
+Version=7.4.0
+Release=1
+
+Synopsis:
+Changed from version 7.3.0 to version 7.4.0

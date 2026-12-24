@@ -97,3 +97,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 0.13.4 to version 0.14.0
+
+----------------------------------------------------------------
+
+Date: Wed Dec 23 03:50:40 EST 2026
+
+Version=0.14.1
+Release=1
+
+Synopsis:
+Changed from version 0.14.0 to version 0.14.1

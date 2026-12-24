@@ -34,9 +34,9 @@ f:6a195189fd1ef09641c34e6ee43cd5f5:veracrypt/CHANGELOG
 f:8ffd41278185f358f934435ad6d72ffa:veracrypt/spkgbuild
 f:1bf572c10e5012159ad528f38ece74cc:veracrypt/override
 f:245bc9b7b3c504d8962e417a2eb8d56d:firefox-bin/.pkgfiles
-f:d36d7441b9662f317e8bdffbb3b44570:firefox-bin/CHANGELOG
+f:7f74d27a79f0b20c3af29372b1146b4c:firefox-bin/CHANGELOG
 f:4752384683559bd2f99eeffadd562fd8:firefox-bin/firefox.sh
-f:78da9b3498ca8f3e77243697e324a310:firefox-bin/spkgbuild
+f:8c1372c3e9a09db3b5866e19e2ea73b9:firefox-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:firefox-bin/test.sh
 f:264f0a8917320c778e970b9fde7ebc32:firefox-bin/override
 f:7f63cf72653d9333387424148067a4a9:firefox-bin/firefox.desktop
@@ -70,8 +70,8 @@ f:0dfaffca3ee6f7d7a30183888474646e:nvidia/spkgbuild
 f:4d25a8cc8d59b0df7c1c57ae13f36b40:nvidia/override
 f:6aa20791a6558136a3e7f3578ccd7a0b:nvidia/.checksums
 f:43cfbf82694715f2d13e458eaad32f46:libreoffice/.pkgfiles
-f:9d29e4a1b5b1e7e35e07617fdc2b1cd3:libreoffice/CHANGELOG
-f:be4bb067e842b105bc2c23b722da1cf9:libreoffice/spkgbuild
+f:7b0c3eb30c198bf430152c93a6d27c03:libreoffice/CHANGELOG
+f:ecf36d5c57f7f66ed377bbc31f7830ea:libreoffice/spkgbuild
 f:3fd61ad592ad34bd4c80583f54c6acd2:libreoffice/override
 f:a9973e349f901a2d207188202aef2f94:virtualbox-ose/005-gsoap-build.patch
 f:05784940fcc8f72c1021b3d9bf7202f0:virtualbox-ose/008-no-vboxvideo.patch
@@ -88,8 +88,8 @@ f:1ff9dba1386ff2bdc674ee85611fc8aa:virtualbox-extpack/spkgbuild
 f:c4f42c28ce27f98b4dc9b32e21657882:virtualbox-extpack/override
 f:3b71d64afb426ccbefd0d66d06279c4a:virtualbox-extpack/pre-install.sh
 f:76e5fb76ed1bb9e020a82fe5cbe3ba97:discord/.pkgfiles
-f:d330519eac00f8bd642c6d846a43746d:discord/CHANGELOG
-f:d906cb725d5283852347f6af1e3a692b:discord/spkgbuild
+f:bc01f8f04bb7dc144d70a0cba6723fe4:discord/CHANGELOG
+f:fe8f234e81653f70af21dd42631cbb39:discord/spkgbuild
 f:9a4184349c8a0766d970edd695eebc78:discord/override
 f:ba242fab78cbe303b08fd3cd5f288dbb:virtualbox-guest-utils/CHANGELOG
 f:9710904e9e86ec3da272cbe9fe48dbf8:virtualbox-guest-utils/60-vboxguest.rules
@@ -114,9 +114,9 @@ f:22ddedc71b0342aca887499b5789c416:virtualbox-guest-modules/override
 f:501ab7b371ea0ac9bbebc886be9f3027:virtualbox-guest-modules/vboxvideo-upstream.conf
 f:91891835ddaa34a41d7020775b14ede6:iridium/spkgbuild
 f:04aef81e9ba3f11efd4297bac65ef249:iridium/override
-f:a0c8f03942632afd124dd474f1b9d940:telegram-desktop-bin/CHANGELOG
+f:b31a6a8550d1098ad9f9750c6ae48e79:telegram-desktop-bin/CHANGELOG
 f:fa93a0c669b5f0cd8b9be4c8eecf5cdd:telegram-desktop-bin/telegram-desktop-bin.desktop
-f:ea8649c3811050ea093f58372a3941c3:telegram-desktop-bin/spkgbuild
+f:986214ae9a1705b59be103967e006cbb:telegram-desktop-bin/spkgbuild
 f:2a9ba90f79c0467d2e20c12555555345:telegram-desktop-bin/override
 f:fd276e6e7f51042ee7802de8f8ea8310:steam/.pkgfiles
 f:ec7e1b906b3f93bd8a58e964a09dff84:steam/CHANGELOG
@@ -137,8 +137,8 @@ f:f1cbcac961f006f8442e698de30f32bc:webtorrent-desktop-bin/spkgbuild
 f:aa18de49bc5722d70ff79518c951d1ca:webtorrent-desktop-bin/webtorrent-desktop.desktop
 f:245bc9b7b3c504d8962e417a2eb8d56d:thunderbird-bin/.pkgfiles
 f:d37290df93e059605b7c699918494d51:thunderbird-bin/thunderbird.sh
-f:7a0485b8798a3450ffad3ca0cac182ff:thunderbird-bin/CHANGELOG
-f:af62aad88b15a75df7dd3e59775a768e:thunderbird-bin/spkgbuild
+f:6db2ff377aa690ee7e00a3265ec789c4:thunderbird-bin/CHANGELOG
+f:aafebdb25310fd067287097111e77632:thunderbird-bin/spkgbuild
 f:7c2feb0ad1c87bbfc0af9bab6a71745e:thunderbird-bin/test.sh
 f:f01b732a1fd84881006e7771f28911c1:thunderbird-bin/override
 f:1d10560b4fa80518df3c516a6c0b7156:thunderbird-bin/thunderbird.desktop

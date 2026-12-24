@@ -394,8 +394,8 @@ f:37f94009ac8e096b6a1506d5b1716079:kfind/CHANGELOG
 f:92b02197ea2e033d8b8125a32848cd85:kfind/spkgbuild
 f:f6a86d926897b32fc08c86f7dbf7207e:kapman/CHANGELOG
 f:7eee7c4e8e3706ce68fe4daf8569d86e:kapman/spkgbuild
-f:84b9223ae88974f9360852faa5b522b9:kst/CHANGELOG
-f:6e2b5464046c0bc6475dd95ff3cc4eae:kst/spkgbuild
+f:08500accd9657b0800d2ecbf4d3dff7a:kst/CHANGELOG
+f:5636e346c84ef5b60f8de654a6f153e2:kst/spkgbuild
 f:7463e1e4c80a972055a985cc9e352665:kst/override
 f:8847126fca537e9a0be0ad1f0f5999d8:kolourpaint/.pkgfiles
 f:b3f8d47ac99e2bd99f03b118722767d5:kolourpaint/CHANGELOG
@@ -555,9 +555,9 @@ f:156ea2546ffd4ccb122456ff444397dd:pimcommon/spkgbuild
 f:c175003a3dd3ca95d2351e7ecc231721:vvave/spkgbuild
 f:6616f0c74de60e4a0139d46e2acebc1e:vvave/override
 f:bbae6f873c985e9da0b283bea1ea3cd8:kaffeine/.pkgfiles
-f:60bf6502cff48f87202eff99b957f515:kaffeine/CHANGELOG
+f:278e7b09d4cc5c3c57e763554ef5f359:kaffeine/CHANGELOG
 f:7f8f2370262da82dda8f7b009c3f549d:kaffeine/kaffeine.tar.xz
-f:53189becde876b94e99f9dfb1935c577:kaffeine/spkgbuild
+f:a5fe88a6752691f32e281471483a962e:kaffeine/spkgbuild
 f:cad15d9ab0c5cac0166d6686bec80886:khelpcenter/CHANGELOG
 f:8d00d93735a4ed706df2845466519caa:khelpcenter/spkgbuild
 f:26823056b6857409caa8d1260e3f1bb3:audiotube/CHANGELOG

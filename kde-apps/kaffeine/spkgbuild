@@ -3,7 +3,7 @@
 # depends : kde-deps-installer extra-cmake-modules qt6 kcoreaddons kconfig ki18n kxmlgui kio solid kdbusaddons vlc v4l-utils
 
 name=kaffeine
-version=2.0.19
+version=2.1.0
 release=2
 
 source="https://github.com/KDE/kaffeine/archive/refs/tags/$version.tar.gz"

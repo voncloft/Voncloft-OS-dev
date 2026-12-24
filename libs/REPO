@@ -935,8 +935,8 @@ f:7c4739203e41f43fa8da7ac1b759f8f3:libaccounts-glib/CHANGELOG
 f:29d1197cc0ad2ed2947344d1d43bad97:libaccounts-glib/spkgbuild
 f:4026fd8857f07e5087aea2ef59e8065b:libaccounts-glib/override
 f:c233bae69f9cfdbde192176b6e6637a8:libarchive/.pkgfiles
-f:e75f3342252e190719500f3ec74ed998:libarchive/CHANGELOG
-f:51c9bb116f86420158ef773f0f7e4981:libarchive/spkgbuild
+f:4f1d4595c102690947dbd8681e0bbc77:libarchive/CHANGELOG
+f:d0b36813bd95f8ce9355610c1717e169:libarchive/spkgbuild
 f:83c178434e3584bbf9fcd48f0fe548d0:libarchive/override
 f:4b491e29a8142fedd11472306f5c1192:snappy/snappy.pc
 f:0466118dace2f6bb5e489f39059c89b7:snappy/CHANGELOG
@@ -946,8 +946,8 @@ f:97935a4fc180c3831f7d02c9ac52f819:libavif/.pkgfiles
 f:a4e624133ed5cc7b4b78a579ddcf436a:libavif/CHANGELOG
 f:f2e436a87eac6a138adf2a40d2876bb6:libavif/spkgbuild
 f:de9342a994d7b736baee6ee74677cacd:libavif/override
-f:a2d90e05b54b1a415a3beb782e665513:hdf5/CHANGELOG
-f:1ba44f53ba59bdb1493cd6cde677bd63:hdf5/spkgbuild
+f:080d9609cee4de692c57f73ebb8dc6bc:hdf5/CHANGELOG
+f:bc5e67fe8d6f198dbfaf843aa3becd82:hdf5/spkgbuild
 f:a815623b10cf06cf766ab8304131818e:libressl/CHANGELOG
 f:aa178e316f5fa2ea7dbf2254e224bdc9:libressl/spkgbuild
 f:2003485810c47572b014c99af2a0dac2:netcdf/spkgbuild
@@ -1020,8 +1020,8 @@ f:e8214062c1f214f212d7e09c3a86ada2:libxtst/spkgbuild
 f:7807dd66a0338675a7bdee5ddbf3b17d:libxtst/override
 f:a5e878b8eadbfe9be4350cffa917f858:gcem/spkgbuild
 f:20e65cc9a8f2b5c7260b77d2a2d45a08:ostree/.pkgfiles
-f:6bb54ad29203613adf4579d12b98d693:ostree/CHANGELOG
-f:e62776c90b2fb0008bc67ecb207998af:ostree/spkgbuild
+f:9d67c0c28b4f0f2f5966748c2ef9e725:ostree/CHANGELOG
+f:482d073a43e1528f0e63032fba5a3a10:ostree/spkgbuild
 f:711c9976593a2bf2ad19fa261821898c:ostree/override
 f:931611e0a05874fb05a248ba8673b047:libtorrent/CHANGELOG
 f:e4ea060a5287b6dc181f43ab2f69d503:libtorrent/fix-build-with-boost-1.72.0.patch

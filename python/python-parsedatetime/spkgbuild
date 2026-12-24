@@ -2,7 +2,7 @@
 # depends : python-future
 
 name=python-parsedatetime
-version=2.6
+version=2.7
 release=3
 
 _name=${name#python-}
