@@ -7,3 +7,13 @@ Release=3
 Synopsis:
 Added Changelog to package
 Changed from version 1.4.18 to version 1.5.0
+
+----------------------------------------------------------------
+
+Date: Fri Dec 25 03:44:45 EST 2026
+
+Version=1.5.1
+Release=3
+
+Synopsis:
+Changed from version 1.5.0 to version 1.5.1

@@ -2,7 +2,7 @@
 # depends : python-attrs python-sortedcontainers
 
 name=python-hypothesis
-version=6.177.3
+version=6.179.0
 release=1
 
 _name=${name#python-}

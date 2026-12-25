@@ -64,8 +64,8 @@ f:4f27b8d1b2ca30382fc15e17f37f8ffb:signond/signond-qt6.patch
 f:cf48fa5ad2fbc0158699f5ef4203a214:signond/CHANGELOG
 f:967ae786265b5962436875316749f845:signond/spkgbuild
 f:369ad1b528d969bcc4fbad7d312be2d2:signond/override
-f:54040e4c49f2e9c7a075bb07dfa4f6ac:qbittorrent/CHANGELOG
-f:d3feb5c034e2f035ea1f75f099ab9188:qbittorrent/spkgbuild
+f:95dcc6f559b6cfa65fd12cab107f9515:qbittorrent/CHANGELOG
+f:877c35884061de4018f04f3b71615a1b:qbittorrent/spkgbuild
 f:5acc72c5fd6c5f2cb9e41ebb328909dd:pulseaudio-qt/.pkgfiles
 f:2715f30921709c5c0278f469e08876fc:pulseaudio-qt/spkgbuild
 f:84071d793ad81f38cbc5934e1223295d:signon-plugin-oauth2/CHANGELOG
@@ -102,8 +102,8 @@ f:e57378883f427e7e75ce534c91021670:stellarsolver/CHANGELOG
 f:0873f89e9b4efea759c159b453531857:stellarsolver/spkgbuild
 f:2902ee02380bb8e61d57f983669b923f:pcmanfm-qt/CHANGELOG
 f:e01e89ef08b3b1c7be8986c48585a24c:pcmanfm-qt/spkgbuild
-f:5356cbd8ecdd174ddc23e32767a7f4f0:qbittorrent-nox/CHANGELOG
-f:86baec67354566d370aee6bbd61a74c3:qbittorrent-nox/spkgbuild
+f:65a1f6c78cfcd7d5a1094aefd76a49a7:qbittorrent-nox/CHANGELOG
+f:50ef537deb0fb9ef4bd73b2caa4ac508:qbittorrent-nox/spkgbuild
 f:a4c4019f61ccb5a6966f413bc62be800:qbittorrent-nox/override
 f:bfa9f7ddbcfc75089f69394d1d23e357:qt6/.pkgfiles
 f:c740e6a9ea5a77bd5f62ea6de396d125:qt6/post-upgrade.sh

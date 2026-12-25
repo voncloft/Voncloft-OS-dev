@@ -170,8 +170,8 @@ f:ebf4fbc3e667e697c3fe6965ff210793:libcap/.pkgfiles
 f:0236b935ee5b316352f9d8bbf2d60f75:libcap/CHANGELOG
 f:8acba0b3ab302be25334243d54d1604e:libcap/spkgbuild
 f:dd389669b06a2e0136fb8ab8e9b6d88e:lz4/.pkgfiles
-f:e82c2b14f56b6bd8d723a4035c20e01d:lz4/CHANGELOG
-f:aa7186c1b38ec41d438f6afa4b4ab828:lz4/spkgbuild
+f:65dffe02115735c1f65148b067579e61:lz4/CHANGELOG
+f:765edf250e9c3c74bcf3a83775075fe3:lz4/spkgbuild
 f:2b85460e2bf8ca4d551c4bd9bd5baf6a:.httpup-urlinfo
 f:fe07c432c464e42b023caa057cafb410:isl/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:isl/.nanorc
@@ -282,8 +282,8 @@ f:1b5599b8522571ed5c331cbd4b316be4:sed/spkgbuild
 f:2218eb3541c6a8c1241db5707f7760cd:bison/.pkgfiles
 f:347a8b013464979f21063b02edd4ccfb:bison/CHANGELOG
 f:861adcc637b52e9fa0aa9dac2e935be2:bison/spkgbuild
-f:a33001717777a2926ba7b32184442d98:linux-firmware/CHANGELOG
-f:9aa7cec94c1bb58a9b26247c6b470a21:linux-firmware/spkgbuild
+f:4b18dfb86c9f32f55af53919a4a2a600:linux-firmware/CHANGELOG
+f:bc79dee5ac6248ed74e1ee58a5bafc07:linux-firmware/spkgbuild
 f:fe0eeb0ba704ce1957c40afc6ee7a351:linux-firmware/override
 f:49d4baf3ac49ec0acc58b22ec983401c:bzip2/.pkgfiles
 f:2272e10938ebe8acb6888e7956590842:bzip2/spkgbuild
@@ -435,6 +435,6 @@ f:db74b1d4ac6285174de1adbe3e6c63d3:sysvinit/.pkgfiles
 f:7791663bc75a6cc875dfb9d680c5a197:sysvinit/CHANGELOG
 f:29aab96fb49a4d5c6bbc626e8b3cf3e3:sysvinit/spkgbuild
 f:3659389e9cc289225ff3c26ceb069f70:shadow/.pkgfiles
-f:ba249c9c274072edb6e290569fd3c32c:shadow/CHANGELOG
-f:7a8df17a090170d5c03367c0702f2499:shadow/spkgbuild
+f:76e959cfb14c6c0bb7ad84aecf443e75:shadow/CHANGELOG
+f:97d7c1839b06841a60c5a7d2816efd30:shadow/spkgbuild
 f:1730a9c510bd0476be8267ff6b2a3ac1:.httpup-repo.current

@@ -2,7 +2,7 @@
 # description : The Rust programming language is designed to be a safe, concurrent, practical language
 
 name=rust
-version=1.100.1
+version=1.101.0
 release=3
 
 _name=rustc

@@ -909,8 +909,8 @@ f:74382ca5b28a1e0ba23743f02159a7f4:alacritty/spkgbuild
 f:f41e00685b2e1f910fa7303b10eecf41:arc-icon-theme/spkgbuild
 f:a9aa7406929ff3a4fb4d1e30132709d0:arc-icon-theme/override
 f:dd389669b06a2e0136fb8ab8e9b6d88e:lz4/.pkgfiles
-f:0123d646d1350a9287077331c20f967a:lz4/CHANGELOG
-f:8249b010be29a788f071798f825c7a74:lz4/spkgbuild
+f:20b268e978d582762ea9e9f8ee6d395b:lz4/CHANGELOG
+f:fa7cc7e3550dd4627cf37b1204f2fba0:lz4/spkgbuild
 f:d9229479636c17af39339fa76f376cb2:lz4/override
 f:85afcaaa145ff965d32207f2cdfbb945:pangomm/CHANGELOG
 f:bd367e7235ff8450aadfa8a864bba490:pangomm/spkgbuild
@@ -1512,8 +1512,8 @@ f:eab2fbc5f166168d1769841fef637b54:smartmontools/CHANGELOG
 f:6f65c48412a1c30895aee51e1a7e9528:smartmontools/run
 f:7d14428e62f1a3c871fd93da52b31bfc:smartmontools/rc.smartd
 f:038469f2ec0b5831e2efedb1480139db:smartmontools/spkgbuild
-f:09a07dbe3c7b4d0503521f5191c9b093:linux-firmware/CHANGELOG
-f:9aa7cec94c1bb58a9b26247c6b470a21:linux-firmware/spkgbuild
+f:462bd89859acfc0b12f45575273731ac:linux-firmware/CHANGELOG
+f:bc79dee5ac6248ed74e1ee58a5bafc07:linux-firmware/spkgbuild
 f:fe0eeb0ba704ce1957c40afc6ee7a351:linux-firmware/override
 f:8752b8a6df19da513d7e5e0dee1b3299:appstream-glib/CHANGELOG
 f:dd53bc8c1f1dbf0640c761fbd307eb42:appstream-glib/spkgbuild
@@ -1890,8 +1890,8 @@ f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild
 f:b59d5df853db897e4147a2a4c45a6d1f:faad2/override
-f:635a16b57af1ad54175ca1be55cdb55f:hugo/CHANGELOG
-f:83d50728eead48f6b42d2c54eba3a85f:hugo/spkgbuild
+f:918c3ff39306aebe6770121675f49592:hugo/CHANGELOG
+f:2f5babd7466247e05e6e3b2c61f3e0a4:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG
@@ -2218,8 +2218,8 @@ f:55fc7bcfb155ac3106dd4aed2e6bf910:shadow/login
 f:a205549bec2e6990af562d02b3fc3298:shadow/passwd
 f:651dd39e74b086fa23e8c8cf915224a6:shadow/chage
 f:a647a87ebd460912bf80a62a8c66d2ac:shadow/chpasswd
-f:e08f4f6d17d9e18ca1681cdaf82fa6fd:shadow/CHANGELOG
-f:eadb73c13fb87072ee5ee45937d47505:shadow/spkgbuild
+f:90c4d5e0d6666e29e10991a408ea7f7f:shadow/CHANGELOG
+f:83889b550161776c5bd7d0b9c5b0adb1:shadow/spkgbuild
 f:67bfdee60d1f31efc42ea724c5da9cad:shadow/su
 f:428a8549a687546f5520be7ecc560507:shadow/override
 f:5ce8418cdf6429b3e73601e6f8cb7ebb:.httpup-repo.current

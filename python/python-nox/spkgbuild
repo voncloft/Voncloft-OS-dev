@@ -2,7 +2,7 @@
 # depends : python python-argcomplete python-colorlog python-py python-virtualenv
 
 name=python-nox
-version=2026.10.20
+version=2026.12.24
 release=1
 
 _name=${name#python-}
