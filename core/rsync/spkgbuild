@@ -2,7 +2,7 @@
 # depends	: popt zlib zstd
 
 name=rsync
-version=3.5.2
+version=3.5.3
 release=3
 source="https://www.samba.org/ftp/${name}/src/$name-$version.tar.gz
 	rc.rsyncd

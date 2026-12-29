@@ -708,8 +708,8 @@ f:6b98075710c16b0d9cf812cbdc90cae4:confuse/spkgbuild
 f:4ff67c317d64f9993b72981342461805:gcab/CHANGELOG
 f:d406ec1dd76bd807cf0f4c96ee6f2c4c:gcab/spkgbuild
 f:36db3a72714ae3e71ab666bced9cd32d:libksba/.pkgfiles
-f:82ffb815cca3abc51e52c117daf25083:libksba/CHANGELOG
-f:53cb00a1d402a553264c43622e48d59a:libksba/spkgbuild
+f:c07b613909e2d3f236ac315b18ee5665:libksba/CHANGELOG
+f:7dea5b1a6b602e5b290ef1acd90a0f14:libksba/spkgbuild
 f:ae0e3c50c1518211c407b50a6785fb7e:libxft/spkgbuild
 f:ff10d397bde10657bc334480b055fc21:libxft/override
 f:0cb21be5d29706914176f4a3513815a8:libappindicator/spkgbuild
@@ -1107,8 +1107,8 @@ f:6e54d485422fa42d105fbf620505f15a:libzip/spkgbuild
 f:c770e59ff0a87e16af797b578d094a75:kquickimageeditor/.pkgfiles
 f:dde8b5377e58d7c3b403538b40df94a4:kquickimageeditor/spkgbuild
 f:1a005716a0c1a0280af8563c1879ae5d:freerdp/.pkgfiles
-f:f725e6a31c336376fbc7116d2889f3f4:freerdp/CHANGELOG
-f:cbc40de7b2c40f9efe9d5fd4b93506bd:freerdp/spkgbuild
+f:cc6548d6972915b43d4602795737315c:freerdp/CHANGELOG
+f:99b712bff698678984af7bb5e2c8b5d3:freerdp/spkgbuild
 f:da0e79ef8ca25dc6499a74d1b5ff2ee9:freerdp/override
 f:af726e977eed101a30b847d222acd9f6:poppler/.pkgfiles
 f:ffe7902a6ded56c15f1d3c5171123593:poppler/CHANGELOG
@@ -1238,8 +1238,8 @@ f:b7272269874987518b4fa693bac73314:libsass/CHANGELOG
 f:e9e4ee55250765b8b6054c5cd0302f5a:libsass/spkgbuild
 f:1d9a321f887a05ef27e4582a2c0b215f:libmaxminddb/CHANGELOG
 f:a10f7ca526e80a13a4576e77248621be:libmaxminddb/spkgbuild
-f:225849047fc97059ac8319c4b5e73613:libxfce4ui/CHANGELOG
-f:4ef9d0f1cc8be07ca34a541763e0da0d:libxfce4ui/spkgbuild
+f:a85490e49dce35c078e3381225cc11e0:libxfce4ui/CHANGELOG
+f:126fa7a2dfe567802c8780ad2cc61ccf:libxfce4ui/spkgbuild
 f:2d4290331c80fe67b9b3717f92403848:libgtop/CHANGELOG
 f:1f58fcc6179601c2f76133d1be2545e5:libgtop/spkgbuild
 f:e3b49a59454c477a6d5d31d669001f32:libmicrohttpd/.pkgfiles

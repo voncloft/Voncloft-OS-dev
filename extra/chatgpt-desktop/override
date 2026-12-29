@@ -1,39 +1,12 @@
-# Only report uversion; update-repo owns the version= edit.
-# Read upstream release metadata and keep version, source, and SHA-256 together.
-source=https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages
+source=https://persistent.oaistatic.com/codex-app-prod/linux/rpm/x86_64/repodata/repomd.xml
 url=$source
 
-get_generic()
-{
-    local detected recipe
-    local -a fields
-    unset uversion
-    recipe="${ppath%/*}/spkgbuild"
-    detected=$(python3 - "$recipe" <<'PYRELEASE'
-import pathlib, re, sys
-try:
-    text=pathlib.Path('index.html').read_text()
-    records=[]
-    for block in re.split(r'\n\s*\n',text):
-        fields=dict(re.findall(r'^([A-Za-z0-9-]+): (.*)$',block,re.M))
-        if fields.get('Package')!='chatgpt' or fields.get('Architecture')!='amd64':
-            continue
-        version=fields['Version']
-        if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version):continue
-        path=fields['Filename']
-        if path!='pool/main/c/chatgpt/chatgpt_'+version+'_amd64.deb':
-            raise ValueError('unexpected ChatGPT archive path')
-        digest=fields['SHA256']
-        if not re.fullmatch(r'[0-9a-f]{64}',digest):raise ValueError('invalid SHA-256')
-        records.append((tuple(map(int,version.split('.'))),version,path,digest))
-    if not records:raise ValueError('no stable amd64 ChatGPT package')
-    _,version,path,digest=max(records)
-    print(version)
-
-except (OSError,ValueError,KeyError) as error:
-    sys.exit('ERROR: Invalid upstream release metadata: '+str(error))
-PYRELEASE
-    ) || return 1
-    uversion=$detected
+get_generic() {
+    local primary
+    primary=$(sed -n 's|.*href="\(repodata/[^"]*primary.xml.zst\)".*|\1|p' index.html)
+    [ -n "$primary" ] || return 1
+    uversion=$(curl -fsSL --max-time 20 "${source%/repodata/*}/$primary" |
+        zstd -dc | sed -nE 's/.*href="chatgpt-([0-9.]+)-1\.x86_64\.rpm".*/\1/p' |
+        sort -V | tail -1)
     [ -n "$uversion" ]
 }

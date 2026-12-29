@@ -2,7 +2,7 @@
 # depends	: libgpg-error
 
 name=libksba
-version=1.9.2
+version=1.9.3
 release=2
 source="https://gnupg.org/ftp/gcrypt/${name}/$name-$version.tar.bz2"
 

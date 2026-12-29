@@ -1,0 +1,181 @@
+#!/usr/bin/python3 -I
+"""VonOS ChatGPT Desktop launcher for Linux.
+
+Launch the bundled local app-server as a sibling of Electron, as the desktop
+user. Keep its normal stdio protocol, configuration and per-command sandbox.
+No TCP, privileged service, shell command strings or writable global state.
+"""
+import json
+import os
+from pathlib import Path
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+APP = HERE / "ChatGPT"
+CLI = HERE / "resources/codex"
+MARKER = "VONOS_DESKTOP_CHANNEL"
+ARGS = ["-c", "features.code_mode_host=true", "app-server", "--analytics-default-enabled",
+        "-c", "plugins.codex-app-tools@openai-bundled.mcp_servers.codex_app.enabled=true"]
+# Only the app's runtime integration variables. The launcher provides PATH,
+# home, credentials and the OS session. Never accept executable names or flags.
+INTEGRATIONS = (
+    "CODEX_APP_TOOLS_PIPE_PATH", "CODEX_MCP_PARENT_PID", "CODEX_MCP_PARENT_BINDING",
+    "CODEX_TECTONIC_PATH", "CODEX_MCP_NODE_PATH", "CODEX_INTERNAL_ORIGINATOR_OVERRIDE",
+    "CODEX_SHELL", "CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY",
+    "CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE",
+)
+
+
+def stock_cli():
+    os.environ.pop(MARKER, None)
+    os.environ.pop("CODEX_CLI_PATH", None)
+    os.environ["CODEX_APP_RUNTIME_CLI_PATH"] = str(CLI)
+    os.execv(CLI, [str(CLI), *sys.argv[1:]])
+
+
+def desktop_stdio():
+    # Startup OAuth, remote hosts, overrides and unrecognized requests always
+    # go directly to upstream. The launcher can only start one fixed command.
+    if sys.argv[1:] != ARGS or MARKER not in os.environ:
+        stock_cli()
+    with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as channel:
+        channel.settimeout(8)
+        try:
+            channel.connect(os.environ[MARKER])
+            values = {k: os.environ[k] for k in INTEGRATIONS if k in os.environ}
+            socket.send_fds(channel, [json.dumps(values).encode()], [0, 1, 2])
+            if channel.recv(1) != b'1':
+                stock_cli()
+        except OSError:
+            stock_cli()
+        channel.settimeout(None)
+        for fd in (0, 1, 2):
+            os.close(fd)
+        result = channel.recv(16)
+        return int(result) if result else 1
+
+
+def ppid(pid):
+    return int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+
+
+def desktop_args():
+    # Desktop omits its tool working directories when CODEX_CLI_PATH is set.
+    home = os.environ.get("CODEX_HOME") or str(Path.home() / ".codex")
+    node = str(HERE / "resources/cua_node/bin/node_repl")
+    return [*ARGS, "--plugin-mcp-launch-cwd", "unified-computer-use@openai-bundled",
+            "cua_repl", home, "--mcp-launch-cwd", "node_repl", node, home,
+            "--mcp-launch-cwd", "artifact_session", node, home]
+
+
+def start_server(conn, desktop_pid):
+    # Accept only the packaged shim from this desktop's own utility process.
+    pid, uid, _ = struct.unpack("3i", conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+    if uid != os.getuid():
+        return None
+    parent = ppid(pid)
+    if ppid(parent) != desktop_pid or not APP.samefile(f"/proc/{parent}/exe"):
+        return None
+    if not Path(sys.executable).samefile(f"/proc/{pid}/exe"):
+        return None
+    argv = Path(f"/proc/{pid}/cmdline").read_bytes().rstrip(b'\0').split(b'\0')
+    if argv[1:] != [b"-I", os.fsencode(HERE / "desktop-stdio"), *map(os.fsencode, ARGS)]:
+        return None
+    conn.settimeout(2)
+    buf, fds, flags, _ = socket.recv_fds(conn, 65536, 3)
+    try:
+        if len(fds) != 3 or flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC):
+            return None
+        settings = json.loads(buf)
+        if not isinstance(settings, dict) or any(k not in INTEGRATIONS or not isinstance(v, str)
+                                                 for k, v in settings.items()):
+            return None
+        if settings.get("CODEX_MCP_PARENT_PID", str(parent)) != str(parent):
+            return None
+        env = dict(os.environ, **settings)
+        env["CODEX_APP_RUNTIME_CLI_PATH"] = str(CLI)
+        env.pop("CODEX_ELECTRON_USER_DATA_PATH", None)
+        env.pop("CODEX_DESKTOP_MCP_BINDINGS", None)
+        env.setdefault("RUST_LOG", "warn")
+        env["LOG_FORMAT"] = "json"
+        return subprocess.Popen([str(CLI), *desktop_args()], env=env, stdin=fds[0], stdout=fds[1], stderr=fds[2])
+    finally:
+        for fd in fds:
+            os.close(fd)
+
+
+def stop(child):
+    if child.poll() is None:
+        child.terminate()
+        try:
+            child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait()
+
+
+def launch():
+    base = os.environ.get("XDG_RUNTIME_DIR")
+    if (not base or os.getuid() == 0 or os.getuid() != os.geteuid()
+            or os.getenv("CHATGPT_STOCK_LAUNCH") == "1"
+            or any(os.getenv(k) for k in ("CODEX_CLI_PATH", "CODEX_APP_SERVER_USE_LOCAL_DAEMON",
+                                           "CODEX_APP_SERVER_WS_URL", "CODEX_APP_SERVER_FORCE_CLI",
+                                           "ELECTRON_RUN_AS_NODE", MARKER))):
+        os.execv(APP, [str(APP), *sys.argv[1:]])
+    with tempfile.TemporaryDirectory(prefix="cg-", dir=base) as private, \
+            socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as listener:
+        path = private + "/s"
+        if len(os.fsencode(path)) >= 108:
+            os.execv(APP, [str(APP), *sys.argv[1:]])
+        listener.bind(path)
+        listener.listen(1)
+        listener.settimeout(0.35)
+        env = dict(os.environ, CODEX_CLI_PATH=str(HERE / "desktop-stdio"))
+        env[MARKER] = path
+        desktop = subprocess.Popen([str(APP), *sys.argv[1:]], env=env)
+        def shutdown(sig, frame):
+            desktop.terminate()
+        for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+            signal.signal(sig, shutdown)
+        try:
+            while desktop.poll() is None:
+                try:
+                    conn, _ = listener.accept()
+                except TimeoutError:
+                    continue
+                with conn:
+                    try:
+                        server = start_server(conn, desktop.pid)
+                    except (OSError, ValueError, TypeError):
+                        continue
+                    if server is None:
+                        continue
+                    try:
+                        conn.sendall(b'1')
+                        conn.setblocking(False)
+                        while server.poll() is None and desktop.poll() is None:
+                            try:
+                                if not conn.recv(1):
+                                    break
+                            except BlockingIOError:
+                                pass
+                            time.sleep(0.35)
+                        if server.poll() is not None:
+                            conn.sendall(str(server.returncode).encode())
+                    except OSError:
+                        pass
+                    finally:
+                        stop(server)
+            return desktop.returncode
+        finally:
+            stop(desktop)
+
+
+if __name__ == "__main__":
+    sys.exit(desktop_stdio() if Path(sys.argv[0]).name == "desktop-stdio" else launch())

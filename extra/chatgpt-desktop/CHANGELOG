@@ -290,3 +290,37 @@ Release=1
 
 Synopsis:
 Changed from version 26.1215.61830 to version 26.1218.51550
+
+----------------------------------------------------------------
+
+Date: Mon Dec 28 2026
+
+Version=26.1218.102019
+Release=2
+
+Synopsis:
+Use the desktop user's login session to start the local Codex app-server.
+Keep per-command sandboxing and sudo authorization with the existing tools.
+Set CHATGPT_STOCK_LAUNCH=1 for the upstream launch path after a complete quit.
+Only this exact release and default local invocation use the alternate launcher.
+
+----------------------------------------------------------------
+
+Date: Mon Dec 28 2026
+
+Version=26.1218.102019
+Release=3
+
+Synopsis:
+Build directly from the x86_64 RPM and include the VonOS launcher on every upgrade.
+Use the RPM repository for version detection and honor the Scratch !checksum option.
+
+----------------------------------------------------------------
+
+Date: Tue Dec 29 12:36:39 AM EST 2026
+
+Version=26.1218.102019
+Release=3
+
+Synopsis:
+Changed from version 26.1111.71025 to version 26.1218.102019

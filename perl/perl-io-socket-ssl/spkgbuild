@@ -2,7 +2,7 @@
 # depends : perl-net-ssleay make-ca perl-uri
 
 name=perl-io-socket-ssl
-version=2.099
+version=2.100
 release=1
 
 _name=IO-Socket-SSL

@@ -2,7 +2,7 @@
 # depends : python
 
 name=python-urlobject
-version=2.4.3
+version=3.1.0
 release=5
 
 _name=${name#python-}

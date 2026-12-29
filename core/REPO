@@ -814,8 +814,8 @@ f:9aa57b5fe52d10eef0a50e25c11407b2:celt/spkgbuild
 f:27dd07e32659d7a127aa71a348fb9194:geos/.pkgfiles
 f:ab993ee84b7d8f18eebef34b8d28b752:geos/CHANGELOG
 f:a82a79987419b0d027c921ad3c605ca0:geos/spkgbuild
-f:e65fd2360318b7b7f582ec93015b00b3:ssh-askpass/CHANGELOG
-f:bdb7ac1bd3aeeb4aa6a4cc2dba14136c:ssh-askpass/spkgbuild
+f:99d2b0709051bcac3afc1e0dfcd48c74:ssh-askpass/CHANGELOG
+f:11ef513e85fff9c035f7e05a8f9462fd:ssh-askpass/spkgbuild
 f:e50cfd0c49ad8011c8a2c6fc5a4bf7e0:ssh-askpass/override
 f:7a658a27cc8540e278c7dae7146bb4f2:dosfstools/.pkgfiles
 f:2385e0ec7652d6932b39ad28a4f884fa:dosfstools/readme
@@ -1554,8 +1554,8 @@ f:ecc63553466d7d6321650763d35c9cfe:java-headless/fetch-source.py
 f:194412f49fcc21e074465a377fccaa67:java-headless/spkgbuild
 f:c2df983d6a22e450c49e085587aa6424:java-headless/override
 f:b0c5bfffc94b3566af98396753f0cc62:zxing-cpp/.pkgfiles
-f:eed010e08503aed8c0e7e475e06ce85d:zxing-cpp/CHANGELOG
-f:19ca30d5cf36eefb10ac15448e908a98:zxing-cpp/spkgbuild
+f:f2aa4a486a221232606d3d5348812b1a:zxing-cpp/CHANGELOG
+f:aa1b60be13d621f361917b76e94f19fe:zxing-cpp/spkgbuild
 f:20cc1625a8a81a301590f1cbf3e67e86:zxing-cpp/override
 f:660b167947fd255267fc6de6093abadd:cryptsetup/.pkgfiles
 f:5bc8a15b1f11f4e1b59f73e9c3120d67:cryptsetup/readme
@@ -1633,9 +1633,9 @@ f:3d931b472949cd08586b561d0291e18d:asciidoc/CHANGELOG
 f:145aa691f78afd1c07e8a20759b6907e:asciidoc/spkgbuild
 f:1b06d683b1688446fa8c4c1b9d6fff16:rsync/.pkgfiles
 f:8596e2539b37dd638a10418ba7168b57:rsync/rc.rsyncd
-f:4776b29ee0cd834384bfa22d6bdaf861:rsync/CHANGELOG
+f:b88f15b2bce0a2b73d2797f3e262ae52:rsync/CHANGELOG
 f:19f06afc0a351605c10242252ad7ab9e:rsync/run
-f:8605d07b0f3aad7246c782c35fb18021:rsync/spkgbuild
+f:0bc31569c95aa7418ffefe9430adf3df:rsync/spkgbuild
 f:1d17a67a9e34a622f56c6cfd197cd89e:rsync/pre-install.sh
 f:245c7f0c66af517fafc8e184608d4b8c:ibus/.pkgfiles
 f:40cc919c9a3a6524576228faeeb26837:ibus/CHANGELOG
@@ -1673,8 +1673,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:d42a36ac3524e973c84ffca6c5bc539a:flex/CHANGELOG
-f:c7ba52d18b97e78cdfa8ddb8478336d1:flex/spkgbuild
+f:ca7ec50ef0a074acb930bced0168c81e:flex/CHANGELOG
+f:87d81663b6f00b544ea49f2526c74891:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:3259233434bf762d8357309e912576fd:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1781,10 +1781,10 @@ f:45ca9d4b90ce464229517ded1049ab58:android-udev/spkgbuild
 f:7c71290e43c6252a234d9149d7300662:android-udev/override
 f:aa151bc02df4db25afb125760c2a4cda:openssh/.pkgfiles
 f:9dfab4ee82d803609e5825050f24888c:openssh/post-upgrade.sh
-f:e65ea16ddc4b419673b1a32478626fac:openssh/CHANGELOG
+f:9355d1f5a359ed85e0b957196ab1bccc:openssh/CHANGELOG
 f:3dd2e0af7f7c917f9cc741f1a8f74e0a:openssh/post-install.sh
 f:9e852273cc09843dd54dae23b26a453b:openssh/run
-f:7299d3afc3198620a9803861a5b8cca8:openssh/spkgbuild
+f:dc7bc25322deb2b6992db52d2dec9215:openssh/spkgbuild
 f:2349a85d7ff9ad653f52774205f0ac02:openssh/sshd
 f:b7e7193fefab7b03d54e55ca3f178fad:openssh/rc.sshd
 f:37fc948bc4624214194ad8973ceb3385:openssh/override

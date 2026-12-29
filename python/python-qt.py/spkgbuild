@@ -2,7 +2,7 @@
 # depends : python qt6-python-bindings
 
 name=python-qt.py
-version=2.0.7
+version=2.0.8
 release=5
 
 _name=Qt.py

@@ -1157,8 +1157,8 @@ f:151bd3332e000da12a1f18ac3854c04a:perl-dbd-pg/CHANGELOG
 f:52100603fb791fabf8f3714e61451880:perl-dbd-pg/spkgbuild
 f:646e96f0dd6ae6a1e7f409dfc0c49533:perl-dbd-pg/override
 f:0648fd2b0b0f29c32e4a022ae2d83787:perl-io-socket-ssl/.pkgfiles
-f:bb042aa749f3e7c9b11c824a1f7fb82b:perl-io-socket-ssl/CHANGELOG
-f:06e023ee09793705d0aee859ffb82e3c:perl-io-socket-ssl/spkgbuild
+f:622f65c23f7a3c7b8c09f0822484eeaa:perl-io-socket-ssl/CHANGELOG
+f:5fc8e62ecf8211195eaad7c2a2644f39:perl-io-socket-ssl/spkgbuild
 f:c081cf50fe81f4b4457a54b04c9b267e:perl-io-socket-ssl/override
 f:229a7070e8191f356b9c5d2e27320af0:perl-poe-component-client-http/CHANGELOG
 f:aeb310d80cb01b510ec210ab2c5027c8:perl-poe-component-client-http/spkgbuild
@@ -1244,8 +1244,8 @@ f:7c064b551827554bcf9624c0c75f2117:perl-encode-locale/.pkgfiles
 f:be8c64459556b23e68c2d40291aa9198:perl-encode-locale/CHANGELOG
 f:7b3650121040a6da9fcdd09b813442e9:perl-encode-locale/spkgbuild
 f:92cc2f13578a4390c5059e51f3572475:perl-encode-locale/override
-f:dc6e802a369fd1b0020cc75fda61674a:perl-datetime/CHANGELOG
-f:a06e1e876080a5eea1a872044f06ae72:perl-datetime/spkgbuild
+f:6909cea71342394c893a11721883d82a:perl-datetime/CHANGELOG
+f:27ed749bbeaaba2ffa76ff131cf4da9b:perl-datetime/spkgbuild
 f:e93efa63d425f026edf3bf89aee0317c:perl-datetime/override
 f:deef081c153141f46171de46d729c54c:perl-data-section/CHANGELOG
 f:db4a24959972e154cd1b2cdae2efc720:perl-data-section/spkgbuild

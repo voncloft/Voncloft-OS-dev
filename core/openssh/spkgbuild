@@ -2,7 +2,7 @@
 # depends	: openssl zlib libxcrypt util-linux
 
 name=openssh
-version=10.6p2
+version=10.7p2
 release=3
 
 #backup="etc/ssh/sshd_config"

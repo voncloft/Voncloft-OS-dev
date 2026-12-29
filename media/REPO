@@ -124,8 +124,8 @@ f:ca1ce88af10bbc641172f2635834b05c:dav1d/spkgbuild
 f:92d50732a168d922ef043cdbb3817765:dav1d/override
 f:8e8020262a5d505f7dfccb369161bcff:clementine/.pkgfiles
 f:36cf90df14881e995475388f9bee8a1d:clementine/clementine-bundled-mygpo.patch
-f:a68dafaefe2ab249cd4e938b62e4e359:clementine/CHANGELOG
-f:1fbfe1b0f4abb2dc9d96b81520a92d8f:clementine/spkgbuild
+f:97f8230b6d41dd4750399c59497ca9c7:clementine/CHANGELOG
+f:032391d199dc0f0f4d747f851073753e:clementine/spkgbuild
 f:92b4f0449206c27de9a6b060ad9182ab:clementine/override
 f:151c397d2ead9121574bb3921ba332c1:kodi/CHANGELOG
 f:235dbf9617a5fc16a6f5047aa34080f0:kodi/spkgbuild

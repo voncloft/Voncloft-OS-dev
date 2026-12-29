@@ -300,8 +300,8 @@ f:f38e0ee4cf4bf21f71391c3a2f4b19ab:grep/.pkgfiles
 f:f16eda02021ba4abc1125db5ceb32804:grep/CHANGELOG
 f:28acf778d3f8f79a92cebaa026355b44:grep/spkgbuild
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:e8e5c01ba44fa7510550680df44d4962:flex/CHANGELOG
-f:0071be850ba93651673b33b44e93a743:flex/spkgbuild
+f:11b3ccd0c4e0498397c9a96c66a37fe7:flex/CHANGELOG
+f:fbb1e2c6354cf2124795f32068b359a0:flex/spkgbuild
 f:7db40f3d28095d80d2ff349e9a7e94c8:python-wheel/.pkgfiles
 f:f7a299fd4fb7730bedb88cab80474a43:python-wheel/CHANGELOG
 f:4ecf94fde225a9ec2c615d040b270de9:python-wheel/spkgbuild
