@@ -1027,8 +1027,8 @@ f:931611e0a05874fb05a248ba8673b047:libtorrent/CHANGELOG
 f:e4ea060a5287b6dc181f43ab2f69d503:libtorrent/fix-build-with-boost-1.72.0.patch
 f:0c508d18a72790337a9c6e6523b48d14:libtorrent/spkgbuild
 f:7cf4f54e3aaf07b3979731654c5f19da:libnvme/.pkgfiles
-f:bdc65de25a612debefd78c6bf26bce13:libnvme/CHANGELOG
-f:c25e93e2cc852d1ba0a6480adb2db0ef:libnvme/spkgbuild
+f:c027b435b4eb06656b8629c437ad4fd6:libnvme/CHANGELOG
+f:d71fc2a6ecaee3a80d4396d1096111b4:libnvme/spkgbuild
 f:af96b310b72195121560f7ba3b4b2e4b:libnvme/override
 f:a7ca226f93c67945d4cf81c1a7191fbc:opentimelineio/spkgbuild
 f:26893a1d4902fcf320c5c25e03ba08af:p8-platform/.pkgfiles

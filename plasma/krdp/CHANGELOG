@@ -620,3 +620,28 @@ as a matched private server/library profile in the desktop user home.
 Add local audio recovery after forced RDP termination, KDE home autostart,
 krdp-start/krdp-stop bash aliases, and home setup/start on install and upgrade.
 Preserve existing settings and TLS identity; generate certificates on fresh installs.
+
+----------------------------------------------------------------
+
+Date: Sun Dec 27 2026
+
+Version=6.8.4
+Release=4
+
+Synopsis:
+Apply Plasma quality settings live to the home two-screen Progressive stream.
+Restore detail after motion and support optional TCP queue based adjustment.
+Add the private Remote audio checkbox, channel status and recording control.
+Add the RDP monitor view selector with one, two or all screens on reconnect.
+Offer PCM bitrate and playback buffer preferences and show the active bitrate.
+
+----------------------------------------------------------------
+
+Date: Mon Dec 28 2026
+
+Version=6.8.4
+Release=5
+
+Synopsis:
+Turn the home KRdp tray icon green while any authenticated client is connected.
+Show the connection state in the tooltip and restore the idle icon on disconnect.

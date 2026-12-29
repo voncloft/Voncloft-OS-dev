@@ -1,0 +1,86 @@
+--- a/server/SessionController.cpp
++++ b/server/SessionController.cpp
+@@ -14,6 +14,7 @@
+ #include <QDBusPendingReply>
+ #include <QDBusReply>
+ #include <QMenu>
++#include <QPainter>
+ 
+ #include <KLocalizedString>
+ 
+@@ -34,6 +35,40 @@
+ 
+ using namespace Qt::StringLiterals;
+ 
++// Only activated, authenticated clients have a SessionWrapper. Use the first
++// and last wrapper so the indicator also works with audio off or video paused.
++static void updateTrayIcon(KStatusNotifierItem *item, bool connected)
++{
++    const auto name = u"preferences-system-network-remote"_s;
++    if (!connected) {
++        item->setIconByName(name);
++        item->setToolTipSubTitle(i18n("No remote desktop connections"));
++        item->setStatus(KStatusNotifierItem::Passive);
++        return;
++    }
++
++    const auto base = QIcon::fromTheme(name, QIcon::fromTheme(u"computer"_s));
++    QIcon green;
++    for (int size : {16, 22, 24, 32, 48, 64}) {
++        auto pixmap = base.pixmap(QSize(size, size), 1.0);
++        if (pixmap.isNull()) {
++            continue;
++        }
++        QPainter painter(&pixmap);
++        painter.setCompositionMode(QPainter::CompositionMode_SourceAtop);
++        painter.fillRect(pixmap.rect(), QColor(0, 220, 85, 155));
++        painter.end();
++        green.addPixmap(pixmap);
++    }
++    if (green.isNull()) {
++        item->setIconByName(u"user-online"_s);
++    } else {
++        item->setIconByPixmap(green);
++    }
++    item->setToolTipSubTitle(i18n("Remote desktop connected"));
++    item->setStatus(KStatusNotifierItem::Active);
++}
++
+ class SessionWrapper : public QObject
+ {
+     Q_OBJECT
+@@ -109,8 +144,8 @@
+     // Disable default quit button since it has confirmation dialog
+     m_sni->setStandardActionsEnabled(false);
+     m_sni->setTitle(i18n("RDP Server"));
+-    m_sni->setIconByName(u"preferences-system-network-remote"_s);
+-    m_sni->setStatus(KStatusNotifierItem::Passive);
++    m_sni->setToolTipTitle(i18n("RDP Server"));
++    updateTrayIcon(m_sni, false);
+     auto quitAction = new QAction(i18n("Quit"), menu);
+     quitAction->setIcon(QIcon::fromTheme(QStringLiteral("application-exit")));
+     connect(quitAction, &QAction::triggered, this, &SessionController::stopFromSNI);
+@@ -257,8 +292,11 @@
+                                             }),
+                              m_wrappers.end());
+ 
+-            if (m_wrappers.empty() && m_operatingMode == OperationMode::RemoteAccess) {
+-                setSessionLocked(true);
++            if (m_wrappers.empty()) {
++                updateTrayIcon(m_sni, false);
++                if (m_operatingMode == OperationMode::RemoteAccess) {
++                    setSessionLocked(true);
++                }
+             }
+         });
+ 
+@@ -268,6 +306,9 @@
+ 
+         wrapper->session->start();
+         m_wrappers.push_back(std::move(wrapper));
++        if (m_wrappers.size() == 1) {
++            updateTrayIcon(m_sni, true);
++        }
+     });
+ }
+ 

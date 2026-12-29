@@ -112,7 +112,9 @@ class HomeSetup:
 
     def install(self, payload):
         # Validate all payload files before changing the user's setup.
-        copies = [('krdp-session', '.local/bin/krdp-session'),
+        copies = [('kcm_krdpserver.so', '.local/lib/krdp-vonos/plugins/plasma/kcms/systemsettings/kcm_krdpserver.so'),
+                  ('systemsettings', '.local/bin/systemsettings'),
+                  ('krdp-session', '.local/bin/krdp-session'),
                   ('krdp-control', '.local/bin/krdp-control'),
                   ('desktop-audio-restore', '.local/bin/desktop-audio-restore'),
                   ('krdp-audio-capture', '.local/lib/krdp-vonos/krdp-audio-capture'),

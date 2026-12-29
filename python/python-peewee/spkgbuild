@@ -2,7 +2,7 @@
 # depends : python sqlite
 
 name=python-peewee
-version=4.5.4
+version=4.5.5
 release=3
 
 _name=${name#python-}

@@ -81,8 +81,8 @@ f:4e2ad77d323acfe3086624e7b45360db:dhcp/CHANGELOG
 f:7c1831c84b58dead21f820cfaa712f75:dhcp/ifconfig.eth0
 f:c80fa15ad6d5730334d8fabaf06bbc16:dhcp/spkgbuild
 f:4e35868ad012c18e0d60727a022f7150:dhcp/dhclient.conf
-f:6e2bb527dc5c686f70ea3f642874ae8f:xrdp/CHANGELOG
-f:f975362147ce0a02cd228d821d821806:xrdp/spkgbuild
+f:945ee2b1d5c1fa4f8aa236285646a409:xrdp/CHANGELOG
+f:06095903149544ef2c63c886aec03e35:xrdp/spkgbuild
 f:42721e96bcd0567c21f5bb89ab7ff7dc:iptraf-ng/.pkgfiles
 f:a7a513da9e4d2b53f0c2272cd1e45e6a:iptraf-ng/CHANGELOG
 f:b8b578a624b152d753dec87f8e99c06e:iptraf-ng/spkgbuild

@@ -2,7 +2,7 @@
 # depends : perl-class-singleton3 perl-params-validate perl-class-load
 
 name=perl-datetime-timezone
-version=2.72
+version=2.73
 release=1
 
 _name=DateTime-TimeZone

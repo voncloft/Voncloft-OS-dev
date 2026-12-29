@@ -46,8 +46,8 @@ f:4703dc0019932e442486942adb6c90a4:pulseaudio-alsa/asound.conf
 f:4d1860ef3d37b45aaa133384d5c2b8ff:pulseaudio-alsa/CHANGELOG
 f:d417165c676338af1bbebb546ac6ac2b:pulseaudio-alsa/spkgbuild
 f:eaaa0fbf7a195af6e33661e689b77f64:ffmpegthumbnailer/.pkgfiles
-f:9c50976011f629b672744c5d384e7818:ffmpegthumbnailer/CHANGELOG
-f:f072d223f7123e06bba67e81e66e3e93:ffmpegthumbnailer/spkgbuild
+f:6c45c38ef85f827022b815a6c1c564e1:ffmpegthumbnailer/CHANGELOG
+f:57509fbfe702507a6018f4d21a892f5a:ffmpegthumbnailer/spkgbuild
 f:fb0658e00c456e2b4503214f497c61f5:ffmpegthumbnailer/override
 f:ebc4db76aa6bfa8d91b07788bc63e120:x264/.pkgfiles
 f:476fb3f87dc142dfdc6e4e6add6f6d0f:x264/CHANGELOG
@@ -119,8 +119,8 @@ f:01687e023597864fdc4a7f604933a63a:x265/spkgbuild
 f:ec0e6fdab32df34b4a59f458fa50b01f:x265/override
 f:c03f28cbb404b2dae12022d6257fe8eb:libavc1394/spkgbuild
 f:d5b35acf56c4482b5092e11bd2761fdd:libavc1394/override
-f:bd95b1ae9ed118a93ef1adbb80476c01:dav1d/CHANGELOG
-f:0812bc025eae1f2232f62075fcc9f0a9:dav1d/spkgbuild
+f:6af107be695f68600fd8e8a2b69fa682:dav1d/CHANGELOG
+f:ca1ce88af10bbc641172f2635834b05c:dav1d/spkgbuild
 f:92d50732a168d922ef043cdbb3817765:dav1d/override
 f:8e8020262a5d505f7dfccb369161bcff:clementine/.pkgfiles
 f:36cf90df14881e995475388f9bee8a1d:clementine/clementine-bundled-mygpo.patch

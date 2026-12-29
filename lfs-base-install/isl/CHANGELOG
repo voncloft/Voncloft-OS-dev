@@ -206,3 +206,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 0.27 to version 0.28
+
+----------------------------------------------------------------
+
+Date: Sun Dec 27 03:45:29 EST 2026
+
+Version=0.28.1
+Release=1
+
+Synopsis:
+Changed from version 0.28 to version 0.28.1

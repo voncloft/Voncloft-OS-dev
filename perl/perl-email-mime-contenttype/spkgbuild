@@ -2,7 +2,7 @@
 # depends : perl perl-text-unidecode
 
 name=perl-email-mime-contenttype
-version=1.029
+version=1.030
 release=2
 
 _name=Email-MIME-ContentType

@@ -87,3 +87,23 @@ Release=2
 
 Synopsis:
 Changed from version 3.9.0 to version 3.9.1
+
+----------------------------------------------------------------
+
+Date: Sat Dec 26 03:41:51 EST 2026
+
+Version=3.9.2
+Release=2
+
+Synopsis:
+Changed from version 3.9.1 to version 3.9.2
+
+----------------------------------------------------------------
+
+Date: Mon Dec 28 03:47:00 EST 2026
+
+Version=3.10.0
+Release=2
+
+Synopsis:
+Changed from version 3.9.2 to version 3.10.0

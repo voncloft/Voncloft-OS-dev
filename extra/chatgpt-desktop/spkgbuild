@@ -3,16 +3,19 @@
 # note : Official x86_64 binary; requires OpenSSL 3 runtime libraries. The device-key module for controlling other computers additionally needs tpm2-tss; receiving control from a phone does not require that module.
 
 name=chatgpt-desktop
-version=26.1218.51550
+version=26.1111.71025
 release=1
 _name=chatgpt
 _package_path=pool/main/c/${_name}/${_name}_${version}_amd64.deb
-# Keep the published digest with this release: the live index retains only the latest.
-_pinned_version=26.1215.61830
-_pinned_sha256=0edff850da88f41c8d493f2dd75d4db0c87f967cb7a2a2c52f1b575ff1ecfafc
-source="https://persistent.oaistatic.com/codex-app-prod/linux/deb/$_package_path
-    ${name}-${version}-Packages::https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages
-    fetch-source.py"
+# Verify the archived build directly. The live index only lists the latest release.
+_pinned_version=26.1111.71025
+_pinned_sha256=8197424cbcea3a7c0d445a544eaa6b99df8b8ef8b1d182e2b743f702753c7a70
+source="https://persistent.oaistatic.com/codex-app-prod/linux/deb/$_package_path"
+if [ "$version" != "$_pinned_version" ]; then
+    source="$source
+        ${name}-${version}-Packages::https://persistent.oaistatic.com/codex-app-prod/linux/deb/dists/stable/main/binary-amd64/Packages
+        fetch-source.py"
+fi
 noextract="${_name}_${version}_amd64.deb"
 options="!strip !checksum"
 

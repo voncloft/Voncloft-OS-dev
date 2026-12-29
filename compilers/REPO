@@ -50,8 +50,8 @@ f:cc5c66575b19b45914a6c43bf68fe881:llvm/CHANGELOG
 f:c051fcfcb3a7f06411965b64eed500ba:llvm/spkgbuild
 f:d1e32c6cca2a56f5adda4b61f979f485:llvm/override
 f:871ab997ddbbff7d0c9d8b1f54a3dbbc:ruby/.pkgfiles
-f:b07af5118ed555bf4588f1562b16a631:ruby/CHANGELOG
-f:a339bfe720a3fc694bd4f408ae8664f5:ruby/spkgbuild
+f:a6d1148efd6f22c2db0571206cd41743:ruby/CHANGELOG
+f:aff60e43cd648350bd18ce2dc7ff6dfb:ruby/spkgbuild
 f:8133a4c0fda56deae172a292888c0dae:ruby/override
 f:7468daddede439947d1a8269c1e7fa3c:corrosion/.pkgfiles
 f:2527cb46ccfb51a24464573374ca8a6d:corrosion/spkgbuild
@@ -77,8 +77,8 @@ f:bcb9754c03aa84e845ca0e091b5cb3b5:gdb/.pkgfiles
 f:5e994d64d6d6e68d4a3acc412a7414a4:gdb/CHANGELOG
 f:457bb0590eb8ddf864d006706c0f2098:gdb/spkgbuild
 f:1c7a10029f94062f0ef3b0da13132afc:autoconf-archive/.pkgfiles
-f:6e4b2778397cdd3d3ceb263f4d6d1795:autoconf-archive/CHANGELOG
-f:99a249a0bbbfe499d4893c107fc27ded:autoconf-archive/spkgbuild
+f:907e498b737764aa09c335b022f43861:autoconf-archive/CHANGELOG
+f:33eebf125f4ba4d6bb26880896a06c38:autoconf-archive/spkgbuild
 f:efc0440e5ca259e93bcd80f291c0fe25:rust/spkgbuild.1
 f:29f5be29852ef45a9cc2e52fc3f77df9:rust/0001-bootstrap-Change-libexec-dir.patch
 f:ad1ef07573246bc267207b8e5eb26085:rust/CHANGELOG

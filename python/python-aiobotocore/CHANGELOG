@@ -477,3 +477,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 2.23.0 to version 3.10.0
+
+----------------------------------------------------------------
+
+Date: Mon Dec 28 03:47:01 EST 2026
+
+Version=3.11.0
+Release=1
+
+Synopsis:
+Changed from version 3.10.0 to version 3.11.0

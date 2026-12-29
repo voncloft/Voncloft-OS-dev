@@ -17,8 +17,8 @@ d:xf86-input-synaptics
 d:mesa
 d:glu
 d:xf86-video-amdgpu
-f:37d60f75828e5017f665050998ac703f:scim/CHANGELOG
-f:6911370d0fb6bcfd1162406aac5ded8c:scim/spkgbuild
+f:73941c0c0c6c4163cdffbe2c9e872a3d:scim/CHANGELOG
+f:f21794ca12da9ca4040c8d087b26e13e:scim/spkgbuild
 f:90484618391f032a2419f5b7a328624b:xf86-video-vesa/CHANGELOG
 f:b4863a8ff12d4fa78b55bdb6a1468b34:xf86-video-vesa/spkgbuild
 f:29993513724f9dc948c2f8db0e2648ec:xf86-video-intel/readme

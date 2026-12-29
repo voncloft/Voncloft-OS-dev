@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Keep desktop playback remote-only while one or more RDP audio clients exist."""
+import configparser
 import contextlib
 import fcntl
 import json
@@ -121,6 +122,13 @@ def update(acquire=False, release=False):
             state['owners'][owner] = identity(owner)
         if release:
             state['owners'].pop(owner, None)
+        formats = {pid: value for pid, value in state.get('formats', {}).items()
+                   if pid in state['owners']}
+        if owner in state['owners'] and capture and capture.poll() is None:
+            formats[owner] = stream_format
+        else:
+            formats.pop(owner, None)
+        state['formats'] = formats
         save(state)
         if state['owners']:
             route(state)
@@ -136,22 +144,58 @@ def stop(signum, frame):
 for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
     signal.signal(sig, stop)
 
+config = Path(os.environ.get('XDG_CONFIG_HOME') or (Path.home() / '.config')) / 'krdpserverrc'
+
+
+def audio_enabled():
+    settings = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        with config.open() as stream:
+            settings.read_file(stream)
+        return settings.getboolean('General', 'AudioForwarding', fallback=True)
+    except FileNotFoundError:
+        return True
+    except (OSError, ValueError, configparser.Error):
+        # Refuse to send sound if a saved preference cannot be read.
+        return False
+
+
+def end_recording(recorder):
+    if recorder and recorder.poll() is None:
+        recorder.terminate()
+        try:
+            recorder.wait(timeout=1)
+        except subprocess.TimeoutExpired:
+            recorder.kill()
+            recorder.wait()
+
+
+stream_format = {name: int(value) for arg in sys.argv[1:]
+                 for name, _, value in [arg.removeprefix('--').partition('=')]
+                 if name in ('rate', 'channels') and value.isdigit()}
 capture = None
+enabled = None
 try:
     update(acquire=True)
     arguments = [arg for arg in sys.argv[1:] if not arg.startswith('--device=')]
-    capture = subprocess.Popen(['parec', '--device=' + sink_name + '.monitor', *arguments])
-    print('RDP audio: home outputs muted; remote playback active', file=sys.stderr, flush=True)
-    while not stopping and identity(parent) == parent_identity and capture.poll() is None:
+    monitor = sink_name + '.monitor'
+    # Hold the routing lease while sound is off so it cannot spill to the
+    # physical speakers. Resume the existing RDPSND channel without logging out.
+    while not stopping and identity(parent) == parent_identity:
+        desired = audio_enabled()
+        if desired != enabled:
+            pulse('set-source-mute', monitor, '0' if desired else '1')
+            if desired:
+                capture = subprocess.Popen(['parec', '--device=' + monitor, *arguments])
+            else:
+                end_recording(capture)
+                capture = None
+            enabled = desired
+        if capture and capture.poll() is not None:
+            break
         time.sleep(0.5)
         update()
 finally:
-    if capture and capture.poll() is None:
-        capture.terminate()
-        try:
-            capture.wait(timeout=1)
-        except subprocess.TimeoutExpired:
-            capture.kill()
-            capture.wait()
+    end_recording(capture)
     update(release=True)
     print('RDP audio: routing lease released; last client restores home output', file=sys.stderr, flush=True)

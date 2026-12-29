@@ -1,4 +1,4 @@
-krdp-6.8.4-3
+krdp-6.8.4-5
 drwxr-xr-x root/root    usr/
 drwxr-xr-x root/root    usr/bin/
 -rwxr-xr-x root/root    usr/bin/krdpserver
@@ -32,11 +32,13 @@ drwxr-xr-x root/root    usr/share/krdp/
 drwxr-xr-x root/root    usr/share/krdp/home-setup/
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/desktop-audio-restore
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/install-home.py
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/kcm_krdpserver.so
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/krdp-audio-capture
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/krdp-control
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/krdpserver
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/krdp-session
 -rwxr-xr-x root/root    usr/share/krdp/home-setup/libKRdp.so.6
+-rwxr-xr-x root/root    usr/share/krdp/home-setup/systemsettings
 -rw-r--r-- root/root    usr/share/krdp/home-setup/README.md
 drwxr-xr-x root/root    usr/share/qlogging-categories6/
 -rw-r--r-- root/root    usr/share/qlogging-categories6/kcm_krdpserver.categories

@@ -1,0 +1,1132 @@
+--- a/server/SessionController.cpp
++++ b/server/SessionController.cpp
+@@ -158,12 +158,28 @@
+ 
+ void SessionController::setQuality(const std::optional<int> &quality)
+ {
++    if (m_quality == quality) {
++        return;
++    }
+     m_quality = quality;
++    for (const auto &wrapper : m_wrappers) {
++        if (wrapper->connection) {
++            wrapper->connection->videoStream()->setVideoQuality(quality.value_or(75));
++        }
++    }
+ }
+ 
+ void SessionController::setAdaptiveQuality(bool adaptive)
+ {
++    if (m_adaptiveQuality == adaptive) {
++        return;
++    }
+     m_adaptiveQuality = adaptive;
++    for (const auto &wrapper : m_wrappers) {
++        if (wrapper->connection) {
++            wrapper->connection->videoStream()->setAdaptiveQuality(adaptive);
++        }
++    }
+ }
+ 
+ SessionController::OperationMode SessionController::operationMode() const
+--- a/server/main.cpp
++++ b/server/main.cpp
+@@ -2,12 +2,18 @@
+ //
+ // SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+ 
++#include <algorithm>
++#include <QDateTime>
+ #include <csignal>
+ #include <filesystem>
+ 
+ #include <QApplication>
+ #include <QCommandLineParser>
+ #include <QRegularExpression>
++#include <QFileInfo>
++#include <QStandardPaths>
++#include <QTimer>
++#include <KConfigGroup>
+ 
+ #include <KAboutData>
+ #include <KCrash>
+@@ -161,6 +167,28 @@
+     }
+     controller.setQuality(parserValueWithDefault(u"quality", config->quality()));
+     controller.setAdaptiveQuality((parser.isSet(u"adaptive-quality"_s) || config->adaptiveQuality()) && !parser.isSet(u"static-quality"_s));
++    // KDE atomically replaces krdpserverrc on Apply. Reopen it by path
++    // so a second save (and deletion of keys at defaults) works too.
++    QTimer qualityTimer;
++    if (qEnvironmentVariableIntValue("KRDP_TWO_SCREEN_VIEW") == 1) {
++        const auto path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + u"/krdpserverrc"_s;
++        QObject::connect(&qualityTimer, &QTimer::timeout, &controller, [&, path, last = QDateTime{}]() mutable {
++            const auto modified = QFileInfo(path).lastModified();
++            if (modified == last) {
++                return;
++            }
++            last = modified;
++            KConfig settings(path, KConfig::SimpleConfig);
++            const auto group = settings.group(u"General"_s);
++            if (!parser.isSet(u"quality"_s)) {
++                controller.setQuality(std::clamp(group.readEntry("Quality", 75), 50, 100));
++            }
++            if (!parser.isSet(u"adaptive-quality"_s) && !parser.isSet(u"static-quality"_s)) {
++                controller.setAdaptiveQuality(group.readEntry("AdaptiveQuality", true));
++            }
++        });
++        qualityTimer.start(500);
++    }
+     if (parser.isSet(u"mode"_s)) {
+         const auto mode = parseOperationMode(parser.value(u"mode"_s));
+         if (!mode) {
+--- a/src/AudioPlaybackFeedback.h
++++ b/src/AudioPlaybackFeedback.h
+@@ -12,6 +12,8 @@
+ class AudioPlaybackFeedback
+ {
+ public:
++    // Set once before starting the RDPSND worker or receiving confirmations.
++    void setTarget(int ms) { m_targetMs = ms; }
+     void sent(uint8_t block, uint64_t now)
+     {
+         std::lock_guard lock(m_mutex);
+@@ -41,7 +43,7 @@
+         m_latestSequence = entry.sequence;
+         m_queueMs = heldMs;
+         m_lastFeedback = now;
+-        if (heldMs > 300) {
++        if (heldMs > m_targetMs + 100) {
+             if (m_highSince == 0) {
+                 m_highSince = now;
+             }
+@@ -59,8 +61,8 @@
+         // Evaluate the result after the drain has finished and fresh playback
+         // feedback has arrived. Successful catch-ups must not exhaust retries.
+         if (m_evaluateAfter && now >= m_evaluateAfter && m_lastFeedback >= m_evaluateAfter) {
+-            const int minimumImprovement = (m_beforeRecovery - 200) / 2;
+-            if (m_queueMs <= 300 || m_beforeRecovery - m_queueMs >= minimumImprovement) {
++            const int minimumImprovement = (m_beforeRecovery - m_targetMs) / 2;
++            if (m_queueMs <= m_targetMs + 100 || m_beforeRecovery - m_queueMs >= minimumImprovement) {
+                 m_failedRecoveries = 0;
+             } else if (++m_failedRecoveries >= 3) {
+                 m_disabledUntil = now + 300000;
+@@ -79,7 +81,7 @@
+         m_lastRecovery = now;
+         m_highSince = 0;
+         m_beforeRecovery = m_queueMs;
+-        const unsigned packets = unsigned(m_queueMs - 200 + 19) / 20;
++        const unsigned packets = unsigned(m_queueMs - m_targetMs + 19) / 20;
+         m_evaluateAfter = now + packets * 20 + 1000;
+         return packets;
+     }
+@@ -109,6 +111,7 @@
+     uint64_t m_disabledUntil = 0;
+     unsigned m_failedRecoveries = 0;
+     int m_beforeRecovery = 0;
++    int m_targetMs = 200;
+     int m_queueMs = -1;
+ };
+ }
+--- a/src/AudioStream.cpp
++++ b/src/AudioStream.cpp
+@@ -5,6 +5,9 @@
+ #include "RdpConnection.h"
+ #include "krdp_logging.h"
+ 
++#include <KConfig>
++#include <KConfigGroup>
++#include <algorithm>
+ #include <QProcess>
+ #include <QStandardPaths>
+ #include <freerdp/server/rdpsnd.h>
+@@ -27,6 +30,8 @@
+     RdpsndServerContext *context = nullptr;
+     AUDIO_FORMAT sourceFormat{};
+     UINT32 sampleRate = 44100;
++    UINT16 channels = 2;
++    int targetMs = 200;
+     QString recorder = QStandardPaths::findExecutable(qEnvironmentVariable("KRDP_AUDIO_CAPTURE", u"parec"_s));
+     QString source = qEnvironmentVariable("KRDP_AUDIO_SOURCE", u"@DEFAULT_MONITOR@"_s);
+     bool attempted = false;
+@@ -62,22 +67,24 @@
+             qCWarning(KRDP) << "RDP audio needs a client supporting Wave2 audio packets";
+             return;
+         }
+-        // Prefer 44.1 kHz PCM for mstsc: some Windows endpoints accept
+-        // 48 kHz but render it at 44.1 kHz, lowering pitch and accumulating lag.
+-        for (const UINT32 preferredRate : {44100u, 48000u}) {
++        // Client format indices may differ from our preference order.
++        for (size_t n = 0; n < context->num_server_formats; ++n) {
++            const auto &requested = context->server_formats[n];
+             for (UINT16 i = 0; i < context->num_client_formats; ++i) {
+                 const auto &format = context->client_formats[i];
+-                if (format.wFormatTag != WAVE_FORMAT_PCM || format.nChannels != 2
+-                    || format.wBitsPerSample != 16 || format.nBlockAlign != 4
+-                    || format.nAvgBytesPerSec != format.nSamplesPerSec * 4
+-                    || format.nSamplesPerSec != preferredRate) {
++                if (format.wFormatTag != WAVE_FORMAT_PCM || format.nChannels != requested.nChannels
++                    || format.wBitsPerSample != 16 || format.nBlockAlign != requested.nBlockAlign
++                    || format.nAvgBytesPerSec != requested.nAvgBytesPerSec
++                    || format.nSamplesPerSec != requested.nSamplesPerSec) {
+                     continue;
+                 }
+                 self->sourceFormat = format;
+                 if (context->SelectFormat(context, i) != CHANNEL_RC_OK) {
+                     continue;
+                 }
+-                qCInfo(KRDP) << "RDP desktop audio activated:" << format.nSamplesPerSec << "Hz stereo PCM";
++                self->channels = format.nChannels;
++                std::fprintf(stderr, "RDP audio: negotiated %u bit/s PCM, target=%d ms, fallback=%d\n",
++                             unsigned(format.nAvgBytesPerSec * 8), self->targetMs, int(n != 0));
+                 self->sampleRate = format.nSamplesPerSec;
+                 std::fprintf(stderr, "RDP audio low-latency: format=%u rate=%u channels=%u bits=%u client_pitch=%u\n",
+                              unsigned(i), self->sampleRate, unsigned(format.nChannels),
+@@ -86,7 +93,7 @@
+                 return;
+             }
+         }
+-        qCWarning(KRDP) << "RDP client did not offer a compatible stereo PCM audio format";
++        qCWarning(KRDP) << "RDP client did not offer a compatible PCM audio format";
+     }
+ 
+     void capture(std::stop_token stop)
+@@ -95,9 +102,9 @@
+         QProcess process;
+         process.setProgram(recorder);
+         process.setArguments({u"--device="_s + source, u"--raw"_s, u"--format=s16le"_s,
+-                              u"--rate="_s + QString::number(sampleRate), u"--channels=2"_s,
++                              u"--rate="_s + QString::number(sampleRate), u"--channels="_s + QString::number(channels),
+                               u"--volume=65536"_s,
+-                              u"--channel-map=front-left,front-right"_s,
++                              channels == 1 ? u"--channel-map=mono"_s : u"--channel-map=front-left,front-right"_s,
+                               u"--latency-msec=20"_s, u"--process-time-msec=10"_s,
+                               u"--client-name=KRdp desktop audio"_s,
+                               u"--stream-name=Remote desktop playback"_s});
+@@ -106,7 +113,7 @@
+             qCWarning(KRDP) << "Unable to start RDP desktop audio capture:" << process.errorString();
+             return;
+         }
+-        const qsizetype packetBytes = (sampleRate / 50) * 4; // 20 ms, stereo s16le
++        const qsizetype packetBytes = (sampleRate / 50) * channels * 2; // 20 ms, 16-bit PCM
+         QByteArray pending;
+         quint64 sent = 0;
+         quint64 dropped = 0;
+@@ -232,22 +239,42 @@
+     context->rdpcontext = d->connection->rdpPeer()->context;
+     context->use_dynamic_virtual_channel = FALSE;
+     context->latency = 20;
+-    context->server_formats = static_cast<AUDIO_FORMAT *>(std::calloc(2, sizeof(AUDIO_FORMAT)));
++    KConfig config(u"krdpserverrc"_s, KConfig::SimpleConfig);
++    const auto group = config.group(u"General"_s);
++    const auto requested = group.readEntry("AudioProfile", u"44100-2"_s);
++    d->targetMs = std::clamp(group.readEntry("AudioBufferMs", 200), 150, 500);
++    d->playbackFeedback.setTarget(d->targetMs);
++    // Offer the selected PCM profile first, then the original mstsc-compatible
++    // pair. All rates are multiples of 50, so packets are exactly 20 ms.
++    context->server_formats = static_cast<AUDIO_FORMAT *>(std::calloc(3, sizeof(AUDIO_FORMAT)));
+     if (!context->server_formats) {
+         rdpsnd_server_context_free(context);
+         d->context = nullptr;
+         return false;
+     }
+-    context->num_server_formats = 2;
+-    for (int i = 0; i < 2; ++i) {
+-        auto &format = context->server_formats[i];
++    context->num_server_formats = 0;
++    const auto offer = [context](UINT32 rate, UINT16 channels) {
++        for (size_t i = 0; i < context->num_server_formats; ++i) {
++            const auto &existing = context->server_formats[i];
++            if (existing.nSamplesPerSec == rate && existing.nChannels == channels) return;
++        }
++        auto &format = context->server_formats[context->num_server_formats++];
+         format.wFormatTag = WAVE_FORMAT_PCM;
+-        format.nChannels = 2;
+-        format.nSamplesPerSec = i == 0 ? 44100 : 48000;
+-        format.nAvgBytesPerSec = format.nSamplesPerSec * 4;
+-        format.nBlockAlign = 4;
++        format.nChannels = channels;
++        format.nSamplesPerSec = rate;
++        format.nBlockAlign = channels * 2;
++        format.nAvgBytesPerSec = rate * format.nBlockAlign;
+         format.wBitsPerSample = 16;
++    };
++    for (const auto rate : {16000u, 22050u, 32000u, 44100u, 48000u}) {
++        for (const auto channels : {1, 2}) {
++            if (requested == QString::number(rate) + u"-"_s + QString::number(channels)) {
++                offer(rate, channels);
++            }
++        }
+     }
++    offer(44100, 2);
++    offer(48000, 2);
+     d->sourceFormat = context->server_formats[0];
+     context->src_format = &d->sourceFormat;
+     context->Activated = Private::activated;
+--- a/src/InputHandler.cpp
++++ b/src/InputHandler.cpp
+@@ -119,7 +119,7 @@
+ {
+     auto view = d->session->screenView();
+     const bool wheel = flags & (PTR_FLAGS_WHEEL | PTR_FLAGS_HWHEEL);
+-    if (wheel && view->enabled() && navigationModifiers()) {
++    if (wheel && view->canSlide() && navigationModifiers()) {
+         // Wheel down/right advances one home screen, up/left goes back.
+         if ((flags & WheelRotationMask) != 0) {
+             int direction = flags & PTR_FLAGS_WHEEL_NEGATIVE ? 1 : -1;
+@@ -240,7 +240,7 @@
+         if (type == QEvent::KeyRelease) d->navigationKeys.remove(keycode);
+         return true;
+     }
+-    if (type == QEvent::KeyPress && d->session->screenView()->enabled() && navigationModifiers()
++    if (type == QEvent::KeyPress && d->session->screenView()->canSlide() && navigationModifiers()
+         && (keycode == KEY_LEFT || keycode == KEY_RIGHT) && !d->pressedKeys.contains(keycode)) {
+         d->navigationKeys.insert(keycode);
+         slideView(keycode == KEY_RIGHT ? 1 : -1);
+--- /dev/null
++++ b/src/MonitorLayout.h
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#pragma once
++
++#include <QGuiApplication>
++#include <QScreen>
++#include <algorithm>
++
++namespace KRdp
++{
++inline QList<QScreen *> orderedRemoteScreens()
++{
++    auto screens = QGuiApplication::screens();
++    const auto order = qEnvironmentVariable("KRDP_VIEW_OUTPUTS", QStringLiteral("DP-3,HDMI-A-1,DP-1"))
++                           .split(QLatin1Char(','), Qt::SkipEmptyParts);
++    std::sort(screens.begin(), screens.end(), [&order](QScreen *a, QScreen *b) {
++        const int ai = order.indexOf(a->name()), bi = order.indexOf(b->name());
++        if (ai != bi && (ai >= 0 || bi >= 0)) {
++            return ai >= 0 && (bi < 0 || ai < bi);
++        }
++        if (a->geometry().x() != b->geometry().x()) return a->geometry().x() < b->geometry().x();
++        if (a->geometry().y() != b->geometry().y()) return a->geometry().y() < b->geometry().y();
++        return a->name() < b->name();
++    });
++    return screens;
++}
++}
+--- /dev/null
++++ b/src/ProgressiveQuality.h
+@@ -0,0 +1,75 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++#pragma once
++
++#include <QImage>
++#include <QPainter>
++#include <QRegion>
++#include <algorithm>
++#include <chrono>
++
++namespace KRdp
++{
++// Owned by the frame submission thread. Sample unsent TCP bytes rather
++// than bytes in flight, which can be large even on a healthy link.
++struct ProgressiveQuality {
++    using Clock = std::chrono::steady_clock;
++    int cap = -1;
++    int current = 100;
++    bool adaptive = false;
++    Clock::time_point nextSample{};
++    unsigned busy = 0;
++    unsigned clear = 0;
++
++    void update(int requested, bool automatic, int unsent, Clock::time_point now)
++    {
++        if (cap != requested || adaptive != automatic) {
++            cap = current = std::clamp(requested, 50, 100);
++            adaptive = automatic;
++            busy = clear = 0;
++            nextSample = now;
++        }
++        if (!adaptive || now < nextSample || unsent < 0) {
++            return;
++        }
++        if (now - nextSample > std::chrono::seconds(1)) {
++            busy = clear = 0;
++        }
++        nextSample = now + std::chrono::milliseconds(200);
++        busy = unsent > 384 * 1024 ? busy + 1 : 0;
++        clear = unsent < 96 * 1024 ? clear + 1 : 0;
++        if (busy >= 2) {
++            current = std::max(50, current - 10);
++            busy = 0;
++        } else if (clear >= 10) {
++            current = std::min(cap, current + 5);
++            clear = 0;
++        }
++    }
++};
++
++// FreeRDP's public progressive_compress API has no quantizer setting.
++// Reduce spatial detail only in moving tiles, keeping the native surface,
++// input coordinates and stationary desktop pixels intact.
++inline QImage motionRaster(const QImage &original, const QRegion &motion, int quality)
++{
++    if (quality >= 100 || motion.isEmpty()) {
++        return original;
++    }
++    const QRect box = motion.boundingRect().intersected(original.rect());
++    if (box.isEmpty()) {
++        return original;
++    }
++    const double scale = (quality - 25) / 75.0;
++    const QImage source = box == original.rect() ? original : original.copy(box);
++    const auto small = source.scaled(std::max(1, qRound(box.width() * scale)),
++                                     std::max(1, qRound(box.height() * scale)),
++                                     Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
++    QImage output = original.copy();
++    QPainter painter(&output);
++    painter.setClipRegion(motion);
++    painter.setRenderHint(QPainter::SmoothPixmapTransform);
++    painter.drawImage(box, small);
++    painter.end();
++    return output;
++}
++}
+--- a/src/RdpConnection.cpp
++++ b/src/RdpConnection.cpp
+@@ -14,6 +14,8 @@
+ #include <optional>
+ 
+ #include <fcntl.h>
++#include <linux/sockios.h>
++#include <sys/ioctl.h>
+ 
+ #include <QHostAddress>
+ #include <QStandardPaths>
+@@ -755,6 +757,12 @@
+     return true;
+ }
+ 
++int RdpConnection::unsentBytes() const
++{
++    int bytes = 0;
++    return ::ioctl(int(d->socketHandle), SIOCOUTQNSD, &bytes) == 0 ? bytes : -1;
++}
++
+ freerdp_peer *RdpConnection::rdpPeer() const
+ {
+     return d->peer;
+--- a/src/RdpConnection.h
++++ b/src/RdpConnection.h
+@@ -124,6 +124,7 @@
+     void initialize();
+     void run(std::stop_token stopToken);
+ 
++    int unsentBytes() const;
+     freerdp_peer *rdpPeer() const;
+     rdpContext *rdpPeerContext() const;
+ 
+--- a/src/ScreenView.cpp
++++ b/src/ScreenView.cpp
+@@ -5,6 +5,9 @@
+ #include <QGuiApplication>
+ #include <QPainter>
+ #include <QScreen>
++#include <KConfig>
++#include <KConfigGroup>
++#include "MonitorLayout.h"
+ 
+ namespace KRdp
+ {
+@@ -14,6 +17,18 @@
+     if (!m_enabled) {
+         return;
+     }
++    // Read a fresh snapshot per client. A monitor change must never resize
++    // another active remote session or alter the physical KDE outputs.
++    KConfig config(QStringLiteral("krdpserverrc"), KConfig::SimpleConfig);
++    const QString mode = config.group(QStringLiteral("General")).readEntry("RemoteView", QStringLiteral("pair"));
++    if (mode == QStringLiteral("all")) {
++        m_requested = 0;
++    } else if (mode.startsWith(QStringLiteral("one:"))) {
++        m_requested = 1;
++        m_startName = mode.mid(4);
++    } else if (mode.startsWith(QStringLiteral("pair:"))) {
++        m_startName = mode.mid(5);
++    }
+     const auto watch = [this](QScreen *screen) {
+         connect(screen, &QScreen::geometryChanged, this, [this] { refreshScreens(); });
+     };
+@@ -31,30 +46,29 @@
+ void ScreenView::refreshScreens()
+ {
+     QList<Output> outputs;
+-    for (auto screen : QGuiApplication::screens()) {
++    for (auto *screen : orderedRemoteScreens()) {
+         outputs.append({screen->name(), screen->geometry()});
+     }
+-    const auto order = qEnvironmentVariable("KRDP_VIEW_OUTPUTS").split(QLatin1Char(','), Qt::SkipEmptyParts);
+-    std::sort(outputs.begin(), outputs.end(), [&order](const Output &a, const Output &b) {
+-        const int ai = order.indexOf(a.name), bi = order.indexOf(b.name);
+-        if (ai != bi && (ai >= 0 || bi >= 0)) {
+-            return ai >= 0 && (bi < 0 || ai < bi);
+-        }
+-        if (a.geometry.x() != b.geometry.x()) return a.geometry.x() < b.geometry.x();
+-        if (a.geometry.y() != b.geometry.y()) return a.geometry.y() < b.geometry.y();
+-        return a.name < b.name;
+-    });
+     setOutputs(outputs);
+ }
+ 
+ void ScreenView::setOutputs(const QList<Output> &outputs)
+ {
+     if (m_outputs == outputs) return;
++    if (enabled() && m_first < m_outputs.size()) {
++        m_startName = m_outputs[m_first].name;
++    }
+     m_outputs = outputs;
+     m_workspace = {};
+     for (const auto &output : m_outputs) m_workspace = m_workspace.united(output.geometry);
+     m_cell = m_outputs.isEmpty() ? QSize{} : m_outputs.first().geometry.size();
+-    m_first = std::clamp(m_first, 0, std::max(0, int(m_outputs.size()) - 2));
++    m_first = 0;
++    for (int i = 0; i < m_outputs.size(); ++i) {
++        if (m_outputs[i].name == m_startName) {
++            m_first = std::min(i, int(m_outputs.size()) - paneCount());
++            break;
++        }
++    }
+     Q_EMIT changed();
+ }
+ 
+@@ -63,9 +77,19 @@
+     return m_enabled && !m_outputs.isEmpty();
+ }
+ 
++int ScreenView::paneCount() const
++{
++    return m_requested == 0 ? int(m_outputs.size()) : std::min(m_requested, int(m_outputs.size()));
++}
++
++bool ScreenView::canSlide() const
++{
++    return enabled() && paneCount() < m_outputs.size();
++}
++
+ QSize ScreenView::size() const
+ {
+-    return {m_cell.width() * std::min(2, int(m_outputs.size())), m_cell.height()};
++    return {m_cell.width() * paneCount(), m_cell.height()};
+ }
+ 
+ QRectF ScreenView::destination(int pane) const
+@@ -83,7 +107,7 @@
+     QPainter painter(&result);
+     const double sx = double(workspace.width()) / m_workspace.width();
+     const double sy = double(workspace.height()) / m_workspace.height();
+-    for (int pane = 0; pane < std::min(2, int(m_outputs.size())); ++pane) {
++    for (int pane = 0; pane < paneCount(); ++pane) {
+         const auto source = m_outputs[m_first + pane].geometry.translated(-m_workspace.topLeft());
+         painter.drawImage(destination(pane), workspace,
+                           QRectF(source.x() * sx, source.y() * sy, source.width() * sx, source.height() * sy));
+@@ -94,7 +118,7 @@
+ QPointF ScreenView::mapPosition(const QPointF &position) const
+ {
+     if (!enabled() || m_cell.isEmpty()) return position;
+-    const int pane = std::clamp(int(position.x() / m_cell.width()), 0, std::min(2, int(m_outputs.size())) - 1);
++    const int pane = std::clamp(int(position.x() / m_cell.width()), 0, paneCount() - 1);
+     const auto target = destination(pane);
+     const auto source = m_outputs[m_first + pane].geometry;
+     const double x = std::clamp((position.x() - target.x()) * source.width() / target.width(), 0.0, double(source.width() - 1));
+@@ -104,8 +128,8 @@
+ 
+ bool ScreenView::slide(int direction)
+ {
+-    if (!enabled()) return false;
+-    const int first = std::clamp(m_first + (direction > 0 ? 1 : -1), 0, std::max(0, int(m_outputs.size()) - 2));
++    if (!canSlide()) return false;
++    const int first = std::clamp(m_first + (direction > 0 ? 1 : -1), 0, int(m_outputs.size()) - paneCount());
+     if (first == m_first) return false;
+     m_first = first;
+     Q_EMIT changed();
+@@ -115,7 +139,7 @@
+ QStringList ScreenView::visibleOutputs() const
+ {
+     QStringList names;
+-    for (int pane = 0; pane < std::min(2, int(m_outputs.size())); ++pane) names.append(m_outputs[m_first + pane].name);
++    for (int pane = 0; pane < paneCount(); ++pane) names.append(m_outputs[m_first + pane].name);
+     return names;
+ }
+ }
+--- a/src/ScreenView.h
++++ b/src/ScreenView.h
+@@ -29,6 +29,7 @@
+     QImage render(const QImage &workspace) const;
+     QPointF mapPosition(const QPointF &position) const;
+     bool slide(int direction);
++    bool canSlide() const;
+     QStringList visibleOutputs() const;
+     void setOutputs(const QList<Output> &outputs);
+     Q_SIGNAL void changed();
+@@ -40,6 +41,9 @@
+     QList<Output> m_outputs;
+     QRect m_workspace;
+     QSize m_cell;
++    int paneCount() const;
+     int m_first = 0;
++    int m_requested = 2;
++    QString m_startName;
+ };
+ }
+--- a/src/VideoStream.cpp
++++ b/src/VideoStream.cpp
+@@ -9,6 +9,8 @@
+ 
+ #include "VideoStream.h"
+ #include "RasterDamage.h"
++#include "ProgressiveQuality.h"
++#include <cstdio>
+ #include "VideoStreamSurface.h"
+ 
+ #include <algorithm>
+@@ -158,8 +160,8 @@
+     uint32_t frameId = 0;
+     uint32_t channelId = 0;
+     uint16_t nextSurfaceId = 1;
+-    bool enabled = false;
+-    bool streamingEnabled = false;
++    std::atomic_bool enabled{false};
++    std::atomic_bool streamingEnabled{false};
+     bool capsConfirmed = false;
+     bool channelOpen = false;
+ 
+@@ -185,6 +187,12 @@
+ 
+     bool initialized = false;
+     QImage lastSubmittedRaster;
++    // Publish both settings as a single snapshot to the submission thread.
++    std::atomic_int rasterSettings{100 | 256};
++    ProgressiveQuality progressiveQuality;
++    QRegion previousDamage;
++    QRegion softTiles;
++    clk::steady_clock::time_point sharpenAfter{};
+     clk::steady_clock::time_point lastFullRaster;
+ 
+     quint8 quality = 100;
+@@ -363,6 +371,14 @@
+                     nextFrame = d->frameQueue.takeFirst();
+                 }
+             }
++            // Restore the final still image even if KWin stops sending frames.
++            if (nextFrame.size.isEmpty() && !d->softTiles.isEmpty()
++                && clk::steady_clock::now() >= d->sharpenAfter && !d->surface->pendingReset
++                && d->enabled && d->streamingEnabled && d->activeEncodingMode == EncodingMode::Progressive) {
++                d->sharpenAfter = clk::steady_clock::now() + clk::milliseconds(100);
++                nextFrame.image = d->lastSubmittedRaster;
++                nextFrame.size = nextFrame.image.size();
++            }
+             if (nextFrame.size.isEmpty()) {
+                 std::this_thread::sleep_for(std::chrono::milliseconds(1000) / d->requestedFrameRate.load());
+                 continue;
+@@ -480,6 +496,7 @@
+ void VideoStream::setVideoQuality(quint8 quality)
+ {
+     d->qualityCap = quality;
++    d->rasterSettings.store(quality | (d->adaptiveQuality ? 256 : 0));
+     d->quality = d->adaptiveQuality ? std::min(d->quality, d->qualityCap) : d->qualityCap;
+     applyQuality();
+ }
+@@ -490,6 +507,7 @@
+         return;
+     }
+     d->adaptiveQuality = enabled;
++    d->rasterSettings.store(d->qualityCap | (enabled ? 256 : 0));
+     if (!enabled) {
+         d->quality = d->qualityCap;
+         applyQuality();
+@@ -713,6 +731,8 @@
+ void VideoStream::performReset(QSize newSize)
+ {
+     d->lastSubmittedRaster = {};
++    d->previousDamage = {};
++    d->softTiles = {};
+     auto &surface = d->surface->surface;
+     if (!d->gfxContext) {
+         auto settings = d->session->rdpPeerContext()->settings;
+@@ -919,8 +939,7 @@
+         return;
+     }
+ 
+-    if (d->surface->pendingReset) {
+-        d->surface->pendingReset = false;
++    if (d->surface->pendingReset.exchange(false)) {
+         performReset(frame.size);
+     }
+     if (d->surface->surface.size != frame.size) {
+@@ -1035,7 +1054,30 @@
+     // reports no further changes in those pixels.
+     const bool fullRefresh = d->lastSubmittedRaster.isNull()
+         || nowSteady - d->lastFullRaster >= clk::seconds(2);
+-    const QRegion damage = fullRefresh ? QRegion(frameRect) : changedRasterTiles(image, d->lastSubmittedRaster);
++    const auto changed = changedRasterTiles(image, d->lastSubmittedRaster);
++    const auto settings = d->rasterSettings.load();
++    auto &quality = d->progressiveQuality;
++    const int cap = std::clamp(settings & 255, 50, 100);
++    const bool automatic = settings & 256;
++    const bool newSettings = cap != quality.cap || automatic != quality.adaptive;
++    const int oldQuality = quality.current;
++    int unsent = -1;
++    if (automatic && (newSettings || nowSteady >= quality.nextSample)) {
++        unsent = d->session->unsentBytes();
++    }
++    quality.update(cap, automatic, unsent, nowSteady);
++    if (newSettings || oldQuality != quality.current) {
++        std::fprintf(stderr, "RDP video: Progressive quality=%d adaptive=%d effective=%d unsent=%d\n",
++                     cap, int(automatic), quality.current, unsent);
++    }
++    const auto motion = quality.current < 100 && nowSteady < d->sharpenAfter
++        ? (changed & d->previousDamage) : QRegion{};
++    // Resend tiles at full detail when motion stops. Allow a brief idle
++    // interval so a duplicated capture does not repaint every video tile.
++    QRegion damage = fullRefresh ? QRegion(frameRect) : changed;
++    if (quality.current == 100 || !changed.isEmpty() || nowSteady >= d->sharpenAfter) {
++        damage |= d->softTiles;
++    }
+     if (damage.isEmpty()) {
+         return;
+     }
+@@ -1045,12 +1087,13 @@
+         return;
+     }
+ 
++    const QImage encodedImage = motionRaster(image, motion, quality.current);
+     BYTE *encodedData = nullptr;
+     UINT32 encodedSize = 0;
+     const UINT32 rectCount = region16_n_rects(&*invalidRegion);
+     const int compressionStatus = progressive_compress(d->progressive.get(),
+-                                                       image.constBits(),
+-                                                       image.sizeInBytes(),
++                                                       encodedImage.constBits(),
++                                                       encodedImage.sizeInBytes(),
+                                                        PIXEL_FORMAT_BGRX32,
+                                                        image.width(),
+                                                        image.height(),
+@@ -1106,6 +1149,9 @@
+                         << encodedSize << "damageRects" << rectCount;
+     } else {
+         d->lastSubmittedRaster = image;
++        d->previousDamage = changed;
++        d->softTiles = motion;
++        d->sharpenAfter = nowSteady + clk::milliseconds(200);
+         if (fullRefresh) {
+             d->lastFullRaster = nowSteady;
+         }
+--- a/src/VideoStreamSurface.h
++++ b/src/VideoStreamSurface.h
+@@ -5,6 +5,7 @@
+ 
+ #pragma once
+ 
++#include <atomic>
+ #include <memory>
+ 
+ #include <DmaBufHandler>
+@@ -46,7 +47,7 @@
+     Surface surface;
+     QSize size;
+     QSize requestedSize;
+-    bool pendingReset = true;
++    std::atomic_bool pendingReset{true};
+ 
+ private:
+     void publishView();
+--- a/src/kcm/kcmkrdpserver.cpp
++++ b/src/kcm/kcmkrdpserver.cpp
+@@ -3,6 +3,7 @@
+ // SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+ 
+ #include "kcmkrdpserver.h"
++#include "../MonitorLayout.h"
+ #include "krdpkcm_logging.h"
+ #include "krdpserverdata.h"
+ #include "krdpserversettings.h"
+@@ -16,11 +17,17 @@
+ #include <QDBusReply>
+ #include <QDir>
+ #include <QFileInfo>
++#include <QFile>
++#include <QJsonDocument>
++#include <QJsonObject>
+ #include <QFutureWatcher>
+ #include <QGuiApplication>
+ #include <QHostInfo>
+ #include <QNetworkInterface>
+ #include <QProcess>
++#include <QStandardPaths>
++#include <QTimer>
++#include <KLocalizedString>
+ #include <QQmlEngine>
+ #include <QtConcurrentRun>
+ #include <qt6keychain/keychain.h>
+@@ -45,7 +52,17 @@
+     , m_serverSettings(new KRDPServerSettings(this))
+     , m_usersModel(new UsersModel(m_serverSettings, this))
+ {
++    const auto watchScreen = [this](QScreen *screen) {
++        connect(screen, &QScreen::geometryChanged, this, &KRDPServerConfig::monitorViewsChanged);
++    };
++    for (auto *screen : QGuiApplication::screens()) watchScreen(screen);
++    connect(qGuiApp, &QGuiApplication::screenAdded, this, [this, watchScreen](QScreen *screen) {
++        watchScreen(screen);
++        Q_EMIT monitorViewsChanged();
++    });
++    connect(qGuiApp, &QGuiApplication::screenRemoved, this, &KRDPServerConfig::monitorViewsChanged);
+     setButtons(Help | Apply | Default);
++    m_audioEnabled = m_serverSettings->audioForwarding();
+ 
+     qmlRegisterUncreatableMetaObject(H264::staticMetaObject, qmlUri, 1, 0, "H264Support", u"Error: only enums"_s);
+ 
+@@ -167,9 +184,118 @@
+     return m_usersModel->users().contains(username);
+ }
+ 
++QVariantList KRDPServerConfig::monitorViews() const
++{
++    const auto screens = KRdp::orderedRemoteScreens();
++    QVariantList choices;
++    if (screens.isEmpty()) return choices;
++    const auto cell = screens.first()->geometry().size();
++    auto add = [&](const QString &key, const QString &label, int count) {
++        choices.append(QVariantMap{{u"key"_s, key}, {u"label"_s, label},
++            {u"size"_s, i18n("%1 × %2", QString::number(cell.width() * count), QString::number(cell.height()))},
++            {u"slides"_s, count < screens.size()}});
++    };
++    if (screens.size() == 1) {
++        add(u"pair"_s, i18n("Two monitors when available"), 1);
++    }
++    for (int i = 0; i + 1 < screens.size(); ++i) {
++        const auto left = screens[i]->name();
++        add(i == 0 ? u"pair"_s : u"pair:"_s + left, i18n("Two monitors — %1 + %2", left, screens[i + 1]->name()), 2);
++    }
++    for (auto *screen : screens) {
++        add(u"one:"_s + screen->name(), i18n("One monitor — %1", screen->name()), 1);
++    }
++    add(u"all"_s, i18n("All monitors side by side"), screens.size());
++    return choices;
++}
++
++void KRDPServerConfig::setAudioStatus(const QString &status)
++{
++    if (m_audioStatus != status) {
++        m_audioStatus = status;
++        Q_EMIT audioStatusChanged();
++    }
++}
++
++static bool hasRemoteAudio()
++{
++    const auto runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
++    return QFileInfo::exists(runtime + u"/krdp-audio-routing/state.json"_s);
++}
++
++static QString activeAudioFormat()
++{
++    QFile state(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + u"/krdp-audio-routing/state.json"_s);
++    if (!state.open(QIODevice::ReadOnly)) return i18n("Remote audio is active.");
++    const auto formats = QJsonDocument::fromJson(state.readAll()).object().value(u"formats"_s).toObject();
++    QStringList rates;
++    for (const auto &value : formats) {
++        const auto format = value.toObject();
++        const int hz = format.value(u"rate"_s).toInt();
++        const int channels = format.value(u"channels"_s).toInt();
++        if (hz <= 0 || hz > 48000 || (channels != 1 && channels != 2)) continue;
++        const auto rate = QString::number(hz * channels * 16 / 1000.0, 'g', 6);
++        rates << (channels == 1 ? i18n("%1 kbps mono", rate) : i18n("%1 kbps stereo", rate));
++    }
++    rates.removeDuplicates();
++    if (rates.isEmpty()) return i18n("Remote audio is active. Home speakers are muted.");
++    return i18n("Sending %1. Home speakers are muted.", rates.join(u", "_s));
++}
++
++void KRDPServerConfig::refreshAudioStatus()
++{
++    if (m_checkingAudio) {
++        return;
++    }
++    if (!hasRemoteAudio()) {
++        setAudioStatus(m_audioEnabled ? i18n("Waiting for a client to request sound.") : i18n("Audio forwarding is off."));
++        return;
++    }
++    m_checkingAudio = true;
++    auto process = new QProcess(this);
++    auto env = QProcessEnvironment::systemEnvironment();
++    env.insert(u"LC_ALL"_s, u"C"_s);
++    process->setProcessEnvironment(env);
++    connect(process, &QProcess::finished, this, [this, process](int code, QProcess::ExitStatus exit) {
++        const auto output = process->readAllStandardOutput().trimmed();
++        if (code != 0 || exit != QProcess::NormalExit) {
++            setAudioStatus(i18n("Cannot check the remote audio channel."));
++        } else if (output == "Mute: yes") {
++            setAudioStatus(m_audioEnabled ? i18n("The remote audio channel is muted.") : i18n("Audio forwarding is off. Home speakers stay muted."));
++        } else if (output == "Mute: no") {
++            setAudioStatus(m_audioEnabled ? activeAudioFormat() : i18n("Audio is still active. Check PulseAudio."));
++        } else {
++            setAudioStatus(i18n("Unknown audio state."));
++        }
++        m_checkingAudio = false;
++        process->deleteLater();
++    });
++    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
++        if (error == QProcess::FailedToStart) {
++            m_checkingAudio = false;
++            setAudioStatus(i18n("Install pactl to control desktop sound."));
++            process->deleteLater();
++        }
++    });
++    process->start(u"pactl"_s, {u"get-source-mute"_s, u"krdp_remote_playback.monitor"_s});
++    QTimer::singleShot(2000, process, [process] { if (process->state() != QProcess::NotRunning) process->kill(); });
++}
++
+ void KRDPServerConfig::save()
+ {
++    const bool enabled = m_serverSettings->audioForwarding();
+     KQuickManagedConfigModule::save();
++    if (enabled != m_audioEnabled && hasRemoteAudio()) {
++        // Also support an already-connected pre-upgrade recorder. Only the
++        // remote null sink's monitor is touched, never a microphone or speaker.
++        QProcess command;
++        command.start(u"pactl"_s, {u"set-source-mute"_s, u"krdp_remote_playback.monitor"_s, enabled ? u"0"_s : u"1"_s});
++        if (!command.waitForFinished(1500) || command.exitCode() != 0) {
++            setAudioStatus(i18n("Could not update remote sound. Check PulseAudio."));
++        }
++    }
++    m_audioEnabled = enabled;
++    refreshAudioStatus();
+     Q_EMIT krdpServerSettingsChanged();
+ }
+ 
+--- a/src/kcm/kcmkrdpserver.h
++++ b/src/kcm/kcmkrdpserver.h
+@@ -49,6 +49,15 @@
+     Q_PROPERTY(SystemdService::Status serverStatus READ serverStatus NOTIFY serverStatusChanged);
+     Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged);
+ 
++    Q_PROPERTY(QVariantList monitorViews READ monitorViews NOTIFY monitorViewsChanged)
++    QVariantList monitorViews() const;
++    Q_SIGNAL void monitorViewsChanged();
++
++    Q_PROPERTY(QString audioStatus READ audioStatus NOTIFY audioStatusChanged)
++    QString audioStatus() const { return m_audioStatus; }
++    Q_SIGNAL void audioStatusChanged();
++    Q_INVOKABLE void refreshAudioStatus();
++
+     Q_PROPERTY(QString hostName READ hostName CONSTANT)
+     Q_PROPERTY(QString defaultCertificatePath READ defaultCertificatePath CONSTANT)
+     Q_PROPERTY(QString defaultCertificateKeyPath READ defaultCertificateKeyPath CONSTANT)
+@@ -112,6 +121,10 @@
+     void h264SupportChanged();
+ 
+ private:
++    QString m_audioStatus;
++    bool m_checkingAudio = false;
++    bool m_audioEnabled = true;
++    void setAudioStatus(const QString &status);
+     void probeH264Support();
+     void setServerStatus(SystemdService::Status status);
+     void setErrorMessage(const QString &errorMessage);
+--- a/src/kcm/krdpserversettings.kcfg
++++ b/src/kcm/krdpserversettings.kcfg
+@@ -24,6 +24,24 @@
+     <entry name="certificateKey" key="CertificateKey" type="String">
+       <label>The key that matches the TLS certificate</label>
+     </entry>
++    <entry name="remoteView" key="RemoteView" type="String">
++      <label>Initial monitor layout on the Remote Desktop client</label>
++      <default>pair</default>
++    </entry>
++    <entry name="audioProfile" key="AudioProfile" type="String">
++      <label>Preferred PCM sample rate and channel count</label>
++      <default>44100-2</default>
++    </entry>
++    <entry name="audioBufferMs" key="AudioBufferMs" type="Int">
++      <label>Remote playback queue target in milliseconds</label>
++      <default>200</default>
++      <min>150</min>
++      <max>500</max>
++    </entry>
++    <entry name="audioForwarding" key="AudioForwarding" type="Bool">
++      <label>Send desktop sound to the connected Remote Desktop client</label>
++      <default>true</default>
++    </entry>
+     <entry name="quality" key="Quality" type="Int">
+       <label>The quality of the video stream. The maximum quality when AdaptiveQuality is enabled.</label>
+       <default>75</default>
+--- a/src/kcm/ui/main.qml
++++ b/src/kcm/ui/main.qml
+@@ -105,18 +105,19 @@
+             id: restartServerWarning
+         }
+ 
+-        CodecError {}
++        // The private two-screen server uses RemoteFX Progressive.
++        CodecError { visible: kcm.managementAvailable && kcm.h264Support === 2 }
+ 
+         CertError {
+             id: certificateError
+         }
+ 
+         Kirigami.InlineMessage {
+-            type: Kirigami.MessageType.Warning
++            type: Kirigami.MessageType.Information
+             visible: !kcm.managementAvailable
+             position: Kirigami.InlineMessage.Position.Header
+             Layout.fillWidth: true
+-            text: i18nc("@info:status", "Systemd not found. krdpserver will require manual activation.")
++            text: i18nc("@info:status", "Click Apply to change audio forwarding and video quality now. Reconnect for monitor, bitrate and buffer changes.")
+         }
+ 
+         Kirigami.InlineMessage {
+@@ -299,7 +300,136 @@
+                     Kirigami.FormSeparator {}
+ 
+                     Kirigami.FormEntry {
+-                        title: i18n("Quality:")
++                        title: i18n("RDP monitor view:")
++                        contentItem: ColumnLayout {
++                            spacing: Kirigami.Units.smallSpacing
++                            QQC2.ComboBox {
++                                id: remoteView
++                                Layout.fillWidth: true
++                                model: kcm.monitorViews
++                                textRole: "label"
++                                valueRole: "key"
++                                currentIndex: {
++                                    const selected = settings.remoteView
++                                    for (let i = 0; i < model.length; ++i) {
++                                        if (model[i].key === selected) return i
++                                    }
++                                    return -1
++                                }
++                                displayText: currentIndex < 0 ? i18n("Saved monitor unavailable") : currentText
++                                onActivated: settings.remoteView = currentValue
++                                KCM.SettingStateBinding {
++                                    configObject: settings
++                                    settingName: "remoteView"
++                                }
++                            }
++                            QQC2.Label {
++                                Layout.fillWidth: true
++                                wrapMode: Text.WordWrap
++                                font: Kirigami.Theme.smallFont
++                                opacity: 0.85
++                                text: {
++                                    const item = remoteView.model[remoteView.currentIndex]
++                                    if (!item) return i18n("Select an available view before reconnecting.")
++                                    return item.slides ? i18n("%1 on reconnect. Ctrl+Alt+scroll switches monitors.", item.size)
++                                                       : i18n("%1 on reconnect. Host displays stay unchanged.", item.size)
++                                }
++                            }
++                        }
++                    }
++
++                    Kirigami.FormEntry {
++                        title: i18n("Remote audio:")
++                        contentItem: ColumnLayout {
++                            spacing: Kirigami.Units.smallSpacing
++                            QQC2.CheckBox {
++                                id: audioSwitch
++                                text: i18n("Send desktop sound to the remote computer")
++                                checked: settings.audioForwarding
++                                onToggled: settings.audioForwarding = checked
++                                KCM.SettingStateBinding {
++                                    configObject: settings
++                                    settingName: "audioForwarding"
++                                }
++                            }
++                            QQC2.Label {
++                                Layout.fillWidth: true
++                                wrapMode: Text.WordWrap
++                                text: kcm.audioStatus
++                                opacity: 0.85
++                                font: Kirigami.Theme.smallFont
++                            }
++                            Timer {
++                                interval: 2000
++                                repeat: true
++                                running: root.visible
++                                triggeredOnStart: true
++                                onTriggered: kcm.refreshAudioStatus()
++                            }
++                        }
++                    }
++
++                    Kirigami.FormEntry {
++                        title: i18n("Audio bitrate:")
++                        enabled: audioSwitch.checked
++                        contentItem: QQC2.ComboBox {
++                            id: audioFormat
++                            textRole: "label"
++                            valueRole: "key"
++                            model: [
++                                { key: "16000-1", label: i18n("256 kbps · 16 kHz mono") },
++                                { key: "22050-1", label: i18n("352.8 kbps · 22.05 kHz mono") },
++                                { key: "32000-1", label: i18n("512 kbps · 32 kHz mono") },
++                                { key: "44100-1", label: i18n("705.6 kbps · 44.1 kHz mono") },
++                                { key: "48000-1", label: i18n("768 kbps · 48 kHz mono") },
++                                { key: "16000-2", label: i18n("512 kbps · 16 kHz stereo") },
++                                { key: "22050-2", label: i18n("705.6 kbps · 22.05 kHz stereo") },
++                                { key: "32000-2", label: i18n("1024 kbps · 32 kHz stereo") },
++                                { key: "44100-2", label: i18n("1411.2 kbps · 44.1 kHz stereo (default)") },
++                                { key: "48000-2", label: i18n("1536 kbps · 48 kHz stereo") }
++                            ]
++                            currentIndex: {
++                                const selected = settings.audioProfile
++                                for (let i = 0; i < model.length; ++i) {
++                                    if (model[i].key === selected) return i
++                                }
++                                return 8
++                            }
++                            onActivated: settings.audioProfile = currentValue
++                            KCM.SettingStateBinding {
++                                configObject: settings
++                                settingName: "audioProfile"
++                            }
++                            QQC2.ToolTip.visible: hovered
++                            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
++                            QQC2.ToolTip.text: i18n("16-bit PCM. If unsupported, KRdp tries 44.1 or 48 kHz stereo.")
++                        }
++                    }
++
++                    Kirigami.FormEntry {
++                        title: i18n("Playback buffer:")
++                        enabled: audioSwitch.checked
++                        contentItem: RowLayout {
++                            QQC2.SpinBox {
++                                from: 150
++                                to: 500
++                                stepSize: 50
++                                value: settings.audioBufferMs
++                                onValueModified: settings.audioBufferMs = value
++                                KCM.SettingStateBinding {
++                                    configObject: settings
++                                    settingName: "audioBufferMs"
++                                }
++                            }
++                            QQC2.Label {
++                                text: i18n("ms target · higher adds delay")
++                                font: Kirigami.Theme.smallFont
++                            }
++                        }
++                    }
++
++                    Kirigami.FormEntry {
++                        title: i18n("Video quality (%1):", Math.round(qualitySlider.value))
+ 
+                         contentItem: ColumnLayout {
+                             Kirigami.FormData.buddyFor: qualitySlider
+@@ -352,7 +482,7 @@
+ 
+                     Kirigami.FormEntry {
+                         contentItem: QQC2.CheckBox {
+-                            text: i18n("Automatically adjust quality for network conditions")
++                            text: i18n("Automatically adjust video quality for network conditions")
+                             checked: settings.adaptiveQuality
+                             onToggled: settings.adaptiveQuality = checked
+ 

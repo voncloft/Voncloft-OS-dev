@@ -517,3 +517,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 8.6.2 to version 8.6.3
+
+----------------------------------------------------------------
+
+Date: Mon Dec 28 03:47:01 EST 2026
+
+Version=8.7.0
+Release=1
+
+Synopsis:
+Changed from version 8.6.3 to version 8.7.0

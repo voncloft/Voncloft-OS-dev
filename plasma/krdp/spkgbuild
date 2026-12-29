@@ -3,11 +3,14 @@
 
 name=krdp
 version=6.8.4
-release=3
+release=5
 
 source="https://download.kde.org/stable/plasma/$version/${name}-$version.tar.xz
         krdp-vonos.patch
+        krdp-kde-controls.patch
+        krdp-tray.patch
         krdp-session
+        systemsettings
         krdp-control
         krdp-audio-capture
         desktop-audio-restore
@@ -25,12 +28,17 @@ build() {
 
     # Rebuild the matched server/library pair with this host's tested fixes.
     patch --fuzz=0 -p1 < "$SRC/krdp-vonos.patch"
-    cmake --build build --target KRdp krdpserver
+    # Private audio checkbox, video quality and remote monitor layout.
+    patch --fuzz=0 -p1 < "$SRC/krdp-kde-controls.patch"
+    # Show authenticated remote connections in the home server's tray icon.
+    patch --batch --fuzz=0 -p1 < "$SRC/krdp-tray.patch" || return 1
+    cmake --build build --target KRdp krdpserver kcm_krdpserver
     payload="$PKG/usr/share/krdp/home-setup"
     install -d "$payload"
     install -m755 build/bin/krdpserver "$payload/krdpserver"
     install -m755 "build/bin/libKRdp.so.$version" "$payload/libKRdp.so.6"
-    for file in krdp-session krdp-control krdp-audio-capture desktop-audio-restore install-home.py; do
+    install -m755 build/bin/plasma/kcms/systemsettings/kcm_krdpserver.so "$payload/kcm_krdpserver.so"
+    for file in systemsettings krdp-session krdp-control krdp-audio-capture desktop-audio-restore install-home.py; do
         install -m755 "$SRC/$file" "$payload/$file"
     done
     install -m644 "$SRC/README.md" "$payload/README.md"
