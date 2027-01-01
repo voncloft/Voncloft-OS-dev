@@ -127,12 +127,12 @@ f:d910b3a899c9e4f2410614556c93c448:powerdevil/.pkgfiles
 f:0a306f4d36c487422eb2e474329d69dd:powerdevil/CHANGELOG
 f:847d284d7fae21420fa7e9101ce6ed45:powerdevil/spkgbuild
 f:fd81cc03d57ce4d6975104ae2f266447:kwin/.pkgfiles
-f:626a10632a40f0e2278e9a1986ecb72f:kwin/kwin-window-layout-memory.patch
-f:595a47cfc81ec17c107b7541c704f8da:kwin/WINDOW-LAYOUT-MEMORY.md
+f:b698c20e7a85936f11cc11260e2c9df9:kwin/kwin-window-layout-memory.patch
+f:8485bd00a3a619faf616c7c0e1f2e57f:kwin/WINDOW-LAYOUT-MEMORY.md
 f:dc83200efde5c5047c50da26b3723a9e:kwin/vulkan-raii-check.cpp
-f:0f6f240d8c2ae901c6e5e48c984498b8:kwin/CHANGELOG
+f:33817e64d44ef61e245a0345ccab23ca:kwin/CHANGELOG
 f:56b6f7dc39bd9b8b2e84ef0f5be7f6c2:kwin/kwin-window-tabs.patch
-f:dd0e74190083e1640ef3c50229ed7263:kwin/spkgbuild
+f:930a0d1a66376dc21d96836a8d425f71:kwin/spkgbuild
 f:1f0a2d0823ed9072293dd52fb235529e:kwin/WINDOW-TABS.md
 f:09efe660ff517c2ea7b498154d83ed2f:plasma-nm/.pkgfiles
 f:18489669a5894475b5d5ec753b115221:plasma-nm/CHANGELOG

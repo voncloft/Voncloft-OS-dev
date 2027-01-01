@@ -2,7 +2,7 @@
 # depends : perl
 
 name=perl-archive-extract
-version=0.90
+version=0.94
 release=2
 
 _name=Archive-Extract

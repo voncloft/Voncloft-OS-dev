@@ -190,8 +190,8 @@ f:c0dd249c01ef3729e2317bd5244c2b9b:openjdk/CHANGELOG
 f:ec42fae2cd9c4afedeab617315cd4f55:openjdk/post-install.sh
 f:2bc6b4a036e1d4285cc61e4c79806f6c:openjdk/spkgbuild
 f:ee6652416ff54d5714d6ac79418ec2c1:openjdk/override
-f:825d02bd46a054068629cbbf4066bead:flexget/CHANGELOG
-f:ee312b6de871f791743f6d19f5d31b73:flexget/spkgbuild
+f:867c4ffbfed9ec6c53918c7e9403ac08:flexget/CHANGELOG
+f:8bfa81f069154bb0dfa00e27773fecfa:flexget/spkgbuild
 f:9a0e38db754c2c694d32d1da60f925a9:chessx/CHANGELOG
 f:f2a11913ac7171735704aee73ea0607e:chessx/spkgbuild
 f:5ace2e28de51f7029e4750af377bded3:chessx/override
@@ -246,8 +246,8 @@ f:697015a33c1801a1c86dbd5eed418f4d:playonlinux/spkgbuild
 f:7e5102b4eff7a8e4287a32f76e111f4f:playonlinux/override
 f:f6e45406ddf40ea37185fa47512a71e4:djvulibre/CHANGELOG
 f:570ff5628e5dded743b45409c9f860da:djvulibre/spkgbuild
-f:ee4d4e02a937dbda33ef8354cc8d5505:inotify-tools/CHANGELOG
-f:a82e5d14a59ab48c1408c8d20c96a2c7:inotify-tools/spkgbuild
+f:f713ba07968c12f5dabecbaefe3d42e5:inotify-tools/CHANGELOG
+f:bbbc6bd60a666573bc7a2f55b5369bae:inotify-tools/spkgbuild
 f:e10125f78449ccedbf2b06f976ed31c0:clazy/CHANGELOG
 f:36bdf7180586d2e28d35d6f424c3fe11:clazy/spkgbuild
 f:5f0d9b274c7362384367a6199d32b199:session-desktop/.pkgfiles

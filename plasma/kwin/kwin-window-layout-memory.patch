@@ -18,7 +18,7 @@
 
  namespace Decoration
  {
-@@ -761,6 +762,7 @@
+@@ -767,6 +768,7 @@
      std::shared_ptr<FileDescriptor> m_sleepInhibitor;
      bool m_sleepPending = false;
      std::unique_ptr<WindowTabManager> m_windowTabManager;
@@ -47,7 +47,7 @@
      initShortcuts();
 
      init();
-@@ -495,6 +500,7 @@
+@@ -507,6 +512,7 @@
 
  Workspace::~Workspace()
  {
@@ -277,7 +277,7 @@
 +}
 --- /dev/null
 +++ b/src/windowlayoutmemory.cpp
-@@ -0,0 +1,590 @@
+@@ -0,0 +1,613 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include "windowlayoutmemory.h"
 +
@@ -306,6 +306,13 @@
 +
 +namespace KWin
 +{
++// Wayland requests and commits fullscreen separately. Keep observing the
++// window, but leave its placement and last normal record alone in both states.
++static bool inFullscreen(Window *window)
++{
++    return window->isRequestedFullScreen() || window->isFullScreen();
++}
++
 +static QJsonArray rectJson(const RectF &rect)
 +{
 +    return {rect.x(), rect.y(), rect.width(), rect.height()};
@@ -342,7 +349,7 @@
 +        // while waiting for a newly opened window's identity to settle.
 +        for (Window *window : std::as_const(m_windowOrder)) {
 +            if (window->tabGroup()) m_lateMatches.remove(window);
-+            if (m_pending.contains(window) && window->tabGroup() && !application(window).isEmpty()) {
++            if (m_pending.contains(window) && window->tabGroup() && !inFullscreen(window) && !application(window).isEmpty()) {
 +                const int found = match(window, true);
 +                bind(window, found >= 0 ? found : newRecord(window));
 +                capture(window);
@@ -438,11 +445,11 @@
 +void WindowLayoutMemory::track(Window *window)
 +{
 +    if (!eligible(window) || m_pending.contains(window) || m_bindings.contains(window)) return;
-+    m_pending.insert(window, 0);
++    if (!inFullscreen(window)) m_pending.insert(window, 0);
 +    m_windowOrder.append(window);
 +    connect(window, &Window::closed, this, [this, window] { closed(window); });
 +    const auto changed = [this, window] {
-+        if (!m_applying && !m_frozen) {
++        if (!m_applying && !m_frozen && !inFullscreen(window)) {
 +            if (!m_bindings.contains(window) && !m_pending.contains(window) && eligible(window) && !application(window).isEmpty()) {
 +                m_pending.insert(window, 0);
 +                m_restoreTimer.start();
@@ -473,15 +480,31 @@
 +    connect(window, &Window::desktopFileNameChanged, this, identityChanged);
 +    connect(window, &Window::windowClassChanged, this, identityChanged);
 +    connect(window, &Window::windowRoleChanged, this, identityChanged);
++    connect(window, &Window::fullScreenChanged, this, [this, window, identityChanged] {
++        if (inFullscreen(window)) {
++            m_pending.remove(window);
++            return;
++        }
++        // Resume a first placement or a late title match after KWin has
++        // finished leaving fullscreen. Already bound windows keep their slot.
++        QTimer::singleShot(0, this, [this, weak = QPointer<Window>(window), identityChanged] {
++            if (!eligible(weak) || inFullscreen(weak)) return;
++            identityChanged();
++            if (m_deferredRestores.contains(weak)) finishDeferredRestores();
++            restoreGroups();
++        });
++    });
 +    connect(window, &Window::decorationChanged, this, [this] {
 +        QTimer::singleShot(0, this, &WindowLayoutMemory::restoreGroups);
 +    });
 +    connect(window, &Window::interactiveMoveResizeStarted, this, [this, window] {
++        if (inFullscreen(window)) return;
 +        m_lateMatches.remove(window);
 +        m_deferredRestores.remove(window);
 +        if (!m_frozen && m_pending.remove(window) && !application(window).isEmpty()) bind(window, newRecord(window));
 +    });
 +    connect(window, &Window::interactiveMoveResizeFinished, this, [this, window] {
++        if (inFullscreen(window)) return;
 +        // Never snap a window back after the user has already positioned it.
 +        m_lateMatches.remove(window);
 +        m_deferredRestores.remove(window);
@@ -489,7 +512,7 @@
 +        capture(window);
 +        scheduleSave();
 +    });
-+    if (!m_frozen) m_restoreTimer.start();
++    if (!m_frozen && m_pending.contains(window)) m_restoreTimer.start();
 +}
 +
 +int WindowLayoutMemory::match(Window *window, bool allowUniqueFallback) const
@@ -537,7 +560,7 @@
 +    const auto windows = m_windowOrder;
 +    for (Window *window : windows) {
 +        if (!m_pending.contains(window)) continue;
-+        if (!eligible(window)) { m_pending.remove(window); continue; }
++        if (!eligible(window) || inFullscreen(window)) { m_pending.remove(window); continue; }
 +        const int attempt = ++m_pending[window];
 +        if (application(window).isEmpty()) {
 +            if (attempt >= 30) m_pending.remove(window);
@@ -567,7 +590,7 @@
 +
 +void WindowLayoutMemory::retryLateRestore(Window *window)
 +{
-+    if (m_frozen || m_applying || !m_lateMatches.contains(window)) return;
++    if (m_frozen || m_applying || !m_lateMatches.contains(window) || inFullscreen(window)) return;
 +    if (m_lateMatches.value(window).hasExpired() || !eligible(window) || window->tabGroup()) {
 +        m_lateMatches.remove(window);
 +        return;
@@ -593,7 +616,7 @@
 +
 +void WindowLayoutMemory::capture(Window *window)
 +{
-+    if (m_frozen || m_applying || !eligible(window) || !m_bindings.contains(window)) return;
++    if (m_frozen || m_applying || !eligible(window) || inFullscreen(window) || !m_bindings.contains(window)) return;
 +    auto it = std::find_if(m_records.begin(), m_records.end(), [&](const Record &record) { return record.id == m_bindings.value(window); });
 +    if (it == m_records.end() || !window->moveResizeOutput()) return;
 +    it->app = application(window);
@@ -605,8 +628,7 @@
 +    it->outputName = output->name();
 +    it->outputGeometry = output->geometry();
 +    auto geometry = window->moveResizeGeometry();
-+    if (window->isFullScreen() && window->fullscreenGeometryRestore().isValid()) geometry = window->fullscreenGeometryRestore();
-+    else if (window->requestedMaximizeMode() != MaximizeRestore && window->geometryRestore().isValid()) geometry = window->geometryRestore();
++    if (window->requestedMaximizeMode() != MaximizeRestore && window->geometryRestore().isValid()) geometry = window->geometryRestore();
 +    it->geometry = geometry;
 +    it->desktops = window->desktopIds();
 +    it->maximize = int(window->requestedMaximizeMode());
@@ -615,6 +637,7 @@
 +
 +void WindowLayoutMemory::restore(Window *window, const Record &record)
 +{
++    if (inFullscreen(window)) return;
 +    auto output = window->moveResizeOutput();
 +    for (auto candidate : m_workspace->outputs()) {
 +        if (candidate->uuid() == record.output) { output = candidate; break; }
@@ -654,7 +677,7 @@
 +{
 +    if (m_frozen || m_applying) return;
 +    for (Window *window : m_deferredRestores.keys()) {
-+        if (!eligible(window) || !window->isOnCurrentDesktop()) continue;
++        if (!eligible(window) || inFullscreen(window) || !window->isOnCurrentDesktop()) continue;
 +        const auto record = m_deferredRestores.take(window);
 +        {
 +            QScopedValueRollback applying(m_applying, true);
@@ -688,7 +711,7 @@
 +        for (const auto &id : it->members) {
 +            Window *window = m_bindings.key(id, nullptr);
 +            if (!eligible(window)) continue;
-+            if (!WindowTabManager::canGroup(window)) { waitingForDecoration = true; continue; }
++            if (inFullscreen(window) || !WindowTabManager::canGroup(window)) { waitingForDecoration = true; continue; }
 +            if (window->tabGroup() && m_liveGroups.value(window->tabGroup()) != it.key()) { members.clear(); break; }
 +            if (!members.isEmpty() && (window->desktops() != members.first()->desktops()
 +                                      || window->moveResizeOutput() != members.first()->moveResizeOutput()
@@ -870,7 +893,7 @@
 +#include "moc_windowlayoutmemory.cpp"
 --- /dev/null
 +++ b/autotests/integration/window_layout_memory_test.cpp
-@@ -0,0 +1,672 @@
+@@ -0,0 +1,754 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include "kwin_wayland_test.h"
 +#include "core/output.h"
@@ -916,7 +939,7 @@
 +        if (!file.open(QIODevice::ReadOnly)) return {};
 +        return QJsonDocument::fromJson(file.readAll()).object();
 +    }
-+    std::unique_ptr<Client> client(const QString &app, const QString &title, Test::XdgToplevel *parent = nullptr, bool deferResize = false)
++    std::unique_ptr<Client> client(const QString &app, const QString &title, Test::XdgToplevel *parent = nullptr, bool deferResize = false, bool fullscreen = false)
 +    {
 +        auto result = std::make_unique<Client>();
 +        Client *c = result.get();
@@ -925,6 +948,7 @@
 +        c->shell = Test::createXdgToplevelSurface(c->surface.get(), Test::CreationSetup::CreateOnly);
 +        c->shell->set_app_id(app);
 +        c->shell->set_title(title);
++        if (fullscreen) c->shell->set_fullscreen(nullptr);
 +        if (parent) c->shell->set_parent(parent->object());
 +        c->decoration = Test::createXdgToplevelDecorationV1(c->shell.get());
 +        c->decoration->set_mode(Test::XdgToplevelDecorationV1::mode_server_side);
@@ -1021,6 +1045,87 @@
 +        QCOMPARE(reopened->window->geometryRestore(), saved);
 +        reopened->window->maximize(MaximizeRestore);
 +        QTRY_COMPARE(reopened->window->frameGeometry(), saved);
++    }
++    void fullscreenDoesNotClaimNormalPlacement()
++    {
++        const RectF saved(1440, 90, 700, 500);
++        auto original = client(QStringLiteral("player"), QStringLiteral("Player")); QVERIFY(original);
++        position(original.get(), saved, 1);
++        stopMemory(); original.reset();
++        QTRY_VERIFY(waylandServer()->windows().isEmpty());
++        const auto before = state();
++        workspace()->setActiveOutput(workspace()->outputs().first());
++        startMemory();
++        auto video = client(QStringLiteral("player"), QStringLiteral("Player"), nullptr, false, true);
++        QVERIFY(video && video->window->isFullScreen());
++        QTest::qWait(300); // Past the normal placement timer.
++        QCOMPARE(video->window->frameGeometry(), RectF(0, 0, 1280, 1024));
++        QVERIFY(video->window->isOnCurrentDesktop());
++        m_memory->save();
++        QCOMPARE(state(), before);
++        // The ordinary window with the very same identity still gets its slot.
++        auto main = client(QStringLiteral("player"), QStringLiteral("Player")); QVERIFY(main);
++        QTRY_COMPARE(main->window->frameGeometry(), saved);
++        QCOMPARE(main->window->desktops(), QList<VirtualDesktop *>{VirtualDesktopManager::self()->desktops()[1]});
++        m_memory->freeze();
++        QCOMPARE(state().value(QStringLiteral("windows")).toArray().size(), 1);
++    }
++    void initiallyFullscreenRestoresAfterExit()
++    {
++        const RectF saved(150, 90, 700, 500);
++        auto original = client(QStringLiteral("editor"), QStringLiteral("Editor")); QVERIFY(original);
++        position(original.get(), saved);
++        stopMemory(); original.reset();
++        QTRY_VERIFY(waylandServer()->windows().isEmpty());
++        startMemory();
++        auto reopened = client(QStringLiteral("editor"), QStringLiteral("Editor"), nullptr, false, true);
++        QVERIFY(reopened && reopened->window->isFullScreen());
++        QTest::qWait(300);
++        QCOMPARE(reopened->window->frameGeometry(), RectF(0, 0, 1280, 1024));
++        reopened->shell->unset_fullscreen();
++        QTRY_VERIFY(!reopened->window->isFullScreen());
++        QTRY_COMPARE(reopened->window->frameGeometry(), saved);
++        const RectF moved(210, 115, 610, 425);
++        position(reopened.get(), moved);
++        m_memory->save();
++        const auto normal = state();
++        reopened->window->setFullScreen(true);
++        QVERIFY(reopened->window->isRequestedFullScreen());
++        QVERIFY(!reopened->window->isFullScreen()); // Client has not committed yet.
++        m_memory->save();
++        QCOMPARE(state(), normal);
++        QTRY_VERIFY(reopened->window->isFullScreen());
++        reopened->shell->set_title(QStringLiteral("Movie"));
++        QTRY_COMPARE(reopened->window->captionNormal(), QStringLiteral("Movie"));
++        stopMemory();
++        QCOMPARE(state(), normal);
++        reopened.reset();
++        QTRY_VERIFY(waylandServer()->windows().isEmpty());
++        startMemory();
++        auto again = client(QStringLiteral("editor"), QStringLiteral("Editor")); QVERIFY(again);
++        QTRY_COMPARE(again->window->frameGeometry(), moved);
++    }
++    void lateMatchWaitsForFullscreenExit()
++    {
++        const RectF saved(160, 80, 650, 470);
++        auto original = client(QStringLiteral("browser"), QStringLiteral("Document")); QVERIFY(original);
++        position(original.get(), saved);
++        stopMemory(); original.reset();
++        QTRY_VERIFY(waylandServer()->windows().isEmpty());
++        startMemory();
++        auto reopened = client(QStringLiteral("starting"), QStringLiteral("Loading")); QVERIFY(reopened);
++        QTest::qWait(2300);
++        reopened->window->setFullScreen(true);
++        QTRY_VERIFY(reopened->window->isFullScreen());
++        reopened->shell->set_app_id(QStringLiteral("browser"));
++        reopened->shell->set_title(QStringLiteral("Document"));
++        QTRY_COMPARE(reopened->window->captionNormal(), QStringLiteral("Document"));
++        QTest::qWait(200);
++        QCOMPARE(reopened->window->frameGeometry(), RectF(0, 0, 1280, 1024));
++        reopened->window->setFullScreen(false);
++        QTRY_COMPARE(reopened->window->frameGeometry(), saved);
++        m_memory->save();
++        QCOMPARE(state().value(QStringLiteral("windows")).toArray().size(), 1);
 +    }
 +    void suspendedClientRestoresSizeWhenDesktopBecomesVisible()
 +    {

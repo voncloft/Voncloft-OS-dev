@@ -1244,8 +1244,8 @@ f:7c064b551827554bcf9624c0c75f2117:perl-encode-locale/.pkgfiles
 f:be8c64459556b23e68c2d40291aa9198:perl-encode-locale/CHANGELOG
 f:7b3650121040a6da9fcdd09b813442e9:perl-encode-locale/spkgbuild
 f:92cc2f13578a4390c5059e51f3572475:perl-encode-locale/override
-f:6909cea71342394c893a11721883d82a:perl-datetime/CHANGELOG
-f:27ed749bbeaaba2ffa76ff131cf4da9b:perl-datetime/spkgbuild
+f:39f8c226f487e79a9a628e9c1d39923c:perl-datetime/CHANGELOG
+f:c87e78f2498a5ded968d67f6b2b7a44a:perl-datetime/spkgbuild
 f:e93efa63d425f026edf3bf89aee0317c:perl-datetime/override
 f:deef081c153141f46171de46d729c54c:perl-data-section/CHANGELOG
 f:db4a24959972e154cd1b2cdae2efc720:perl-data-section/spkgbuild
@@ -1473,8 +1473,8 @@ f:e2d64ce2a38971d956dc39b36111c545:perl-poe-component-ikc/override
 f:a24a3955e7d73f3d56c989d4b8720f03:perl-dbd-mariadb/CHANGELOG
 f:c532ba72b387b260ba25ba6cc0a3f4b3:perl-dbd-mariadb/spkgbuild
 f:a04beffa401cf68e075f44e88b2217ce:perl-dbd-mariadb/override
-f:99e87beec714138bf8e5341f2cd2bc23:perl-archive-extract/CHANGELOG
-f:0d1554c6300b409685c19e5e10e34f7c:perl-archive-extract/spkgbuild
+f:dc94b64db287d93ae7e9001e388de072:perl-archive-extract/CHANGELOG
+f:74cdecdc2f6c24803272bb07adfbcac2:perl-archive-extract/spkgbuild
 f:13eff613945dd57d3894b4ea53ebfd25:perl-archive-extract/override
 f:4069a0f53c20774cfa9f3efac4b37eab:perl-importer/spkgbuild
 f:236fa975dc7d82b6aff5d6b29f242e95:perl-importer/override
@@ -2204,8 +2204,8 @@ f:ccc1533f768b176ea8f2d371b0711982:perl-http-cookies/override
 f:e58a11c8d28409804fccc5f127e1321b:perl-file-sharedir-install/CHANGELOG
 f:41425278e9582852913a68e2138a3d1b:perl-file-sharedir-install/spkgbuild
 f:a4875a298359887a21c73c74e519b9a7:perl-file-sharedir-install/override
-f:3718227b7eefac94585ae5b0ed8f5b21:perl-curses/CHANGELOG
-f:cdf05968c4f1090e51e245f81162191f:perl-curses/spkgbuild
+f:6fe0c501c42337bae1c254cf8e3c789e:perl-curses/CHANGELOG
+f:99f1ab8476e0c4f5628eb1c6c8ab80b1:perl-curses/spkgbuild
 f:286570ab7c7214e5fc0cce0d5de958de:perl-curses/override
 f:bf1c5dff0f45f796cb58bea2e357341e:perl-data-hierarchy/CHANGELOG
 f:f808330ca868069492db6ae3b0d48556:perl-data-hierarchy/spkgbuild

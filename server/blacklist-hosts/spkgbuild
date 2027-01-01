@@ -2,7 +2,7 @@
 # depends : dnsmasq
 
 name=blacklist-hosts
-version=3.16.140
+version=3.16.141
 release=1
 
 _name=hosts

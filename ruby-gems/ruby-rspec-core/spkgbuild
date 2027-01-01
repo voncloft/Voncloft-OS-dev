@@ -3,7 +3,7 @@
 
 _gemname=rspec-core
 name=ruby-rspec-core
-version=3.13.7
+version=3.13.8
 release=1
 
 source="https://rubygems.org/downloads/${_gemname}-${version}.gem"

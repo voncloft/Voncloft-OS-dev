@@ -2,7 +2,7 @@
 # depends : python-starlette python-pydantic
 
 name=python-fastapi
-version=0.170.1
+version=0.170.8
 release=1
 
 _name=${name#python-}

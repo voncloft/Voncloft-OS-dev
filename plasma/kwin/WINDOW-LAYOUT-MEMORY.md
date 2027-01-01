@@ -1,4 +1,4 @@
-# Automatic window layout memory for KWin 6.8.3
+# Automatic window layout memory for KWin 6.8.4
 
 This feature is implemented by `kwin-window-layout-memory.patch`. It is a
 Voncloft patch built directly into KWin and enabled automatically.
@@ -9,6 +9,12 @@ it restores their placement. KDE session restore or autostart launches the
 applications; this patch does not launch extra copies.
 Windows reopened on a background desktop retain their saved size until the
 desktop becomes visible and their application can finish resizing.
+
+Starting with 6.8.4 release 4, layout memory pauses placement and recording
+while a window is requesting fullscreen or is already fullscreen. A separate
+fullscreen video window cannot take the main window's saved position or size.
+When the window returns to normal, placement and recording resume. Existing
+layout files and tab groups need no changes.
 
 Tab groups are remembered with their tab order and selected member until you
 explicitly detach a tab. Closing one member, closing every member, or logging

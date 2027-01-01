@@ -2,7 +2,7 @@
 # depends : cmake git qt6
 
 name=doxygen
-version=1.18.0
+version=1.19.0
 release=1
 
 source="https://www.doxygen.nl/files/${name}-${version}.src.tar.gz"

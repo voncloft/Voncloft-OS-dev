@@ -547,8 +547,8 @@ f:50b643d18545869686510f2484927ac1:yaml-cpp/spkgbuild
 f:7ac01c464a20b819f83658dc47184430:vte3/fix-W_EXITCODE.patch
 f:4ddfd8a77bd83c73c2ffc1fe133f540c:vte3/CHANGELOG
 f:0d8184845cc70f9bf2524f7e3f6ab38d:vte3/spkgbuild
-f:fb1ec7e36d9019226a5901e2c011c7f5:opera/CHANGELOG
-f:ae921440b2d04878a20f56c93980de51:opera/spkgbuild
+f:e930dbf1b31630dd2a33fc8eb91315ae:opera/CHANGELOG
+f:cec5ee871093abb58096c7284a620d7a:opera/spkgbuild
 f:7941ba1dbf8fbe35c205ec3ce1c24a67:opera/override
 f:3fdde7725b77b708966b6b9e9ad713bb:midori/spkgbuild
 f:ad898472f7538ffc3ff511c055fee535:jwm/jwm.desktop
@@ -928,8 +928,8 @@ f:aa204a8fb083bcbf7aec83440947fd20:isl/spkgbuild
 f:1e816219c02a346c9377f880f8a78cf7:volume_key/spkgbuild
 f:6896076b6e77ae878d75f513b5448de7:volume_key/override
 f:8af009c9dc0484439d819ad4228cd0a6:man-pages/.pkgfiles
-f:ff13ce352ca839215efb5f3c14dec3da:man-pages/CHANGELOG
-f:a21234853ad085fdc1e46cb1d268642b:man-pages/spkgbuild
+f:4801866836fe3e764da8656b67f526ea:man-pages/CHANGELOG
+f:de8920672abdc7914e0fe7a0e669d641:man-pages/spkgbuild
 f:4d2ec0c7cd4fac46a8ff3319b0a38398:wifite/spkgbuild
 f:6fc41ba06b472538e059a21e3190c75c:wifite/override
 f:1e64066f34e168cf26a6d25bfb57cbd9:bash/.pkgfiles
@@ -1054,8 +1054,8 @@ f:64ef159f491a790726115a8025b77659:gparted/CHANGELOG
 f:90319daad935d81420c2d1ece2c35f31:gparted/spkgbuild
 f:7bbf3359ec61ab50b61dda46441ffb61:dkms/.pkgfiles
 f:1fdd2d6a322cac28a0f634ccd7a61d49:dkms/buildmodules-template.sh
-f:0920ed4a8100b2621efcc06dae625b82:dkms/CHANGELOG
-f:da720ae93ca9e53e8029f8fafe185740:dkms/spkgbuild
+f:7c34e4c06b42726b2c74034ca0a62d0a:dkms/CHANGELOG
+f:745ced748643eff11af14df43fd26fe7:dkms/spkgbuild
 f:8a3af737cf15be6ff7cbeea09e9f483f:smplayer/CHANGELOG
 f:4590bf582dd0215b346395b999b601c0:smplayer/spkgbuild
 f:e7b84ac5857e5b84e3d64d79b4743427:bc/.pkgfiles
@@ -1198,8 +1198,8 @@ f:3b9d4066d526f240da9cbe435353076a:fbpanel/spkgbuild
 f:b50b0b50911774cbc2af60dc8c961de6:gnutls/CHANGELOG
 f:572531086b1d756dcc69eb6b7b51156f:gnutls/spkgbuild
 f:1456ecea4258ff3b424ce82fe806d0f0:jasper/.pkgfiles
-f:b7cfa0d030b7fac6ddc422c8c9ba81d0:jasper/CHANGELOG
-f:a69718507d3d335092d474435dbcb87a:jasper/spkgbuild
+f:532f9ba410a9654c8bc3989e34da27b8:jasper/CHANGELOG
+f:110dedbdc7ac85dafe66d308084871c3:jasper/spkgbuild
 f:3db39c8c539086ecc36ea9f232e428fb:jasper/override
 f:ea43ac126627d7d60d528f137fc73a62:update-repo/.pkgfiles
 f:619c21d0a8728774a2cc63e5f032ac64:update-repo/update-repo
@@ -1212,8 +1212,8 @@ f:d50fab0327fcb05d782da4256833acf1:update-repo/.checksums
 f:6b9fec89392cad502d89f69f3d87147a:viewnior/CHANGELOG
 f:9dec777b838e2bcb16dedaa1d4d9a6bf:viewnior/spkgbuild
 f:3db606db50137ad150a0577af5d717de:enchant/.pkgfiles
-f:72d98e572200c74eb258f14afa586ea9:enchant/CHANGELOG
-f:cda777998c3ef3efa38d76604344b645:enchant/spkgbuild
+f:e64db9333a81a95002413c58cd2ae2fc:enchant/CHANGELOG
+f:9752aa95899403cb65d6764f0b408beb:enchant/spkgbuild
 f:962fa86826979065d6f22dee47f3ed91:enchant/override
 f:4f61bbd62f35116617f94a071e764dcf:talloc/.pkgfiles
 f:9e7db031b279ce4c961a95a072474b49:talloc/CHANGELOG
@@ -1379,8 +1379,8 @@ f:dc5b7c1a063fc459341729fa93487f8a:geany/spkgbuild
 f:b5f5b4051cdc32aa73c4facf1e8ec818:geany/override
 f:7effa25009437c90bd7480afdfce1d75:pcmanfm/spkgbuild
 f:c6365259465f783771d65efcc5ac1d8b:doxygen/.pkgfiles
-f:28758995c69b81b752732d8506ded9ac:doxygen/CHANGELOG
-f:11516b018b836df169ddae398a0e0e19:doxygen/spkgbuild
+f:9ded56be54c39a05015b906826018e9f:doxygen/CHANGELOG
+f:6a10dfb9d344e51b42e5478e3dba9bd4:doxygen/spkgbuild
 f:1185b545c4a83a4f4a1efcbc3eb6ec9f:doxygen/override
 f:57e0f2757c5db5f063f7706f33c40840:dconf/.pkgfiles
 f:7bd9c9b6f8af06fa705457bca670c6b6:dconf/CHANGELOG
@@ -1673,8 +1673,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:ca7ec50ef0a074acb930bced0168c81e:flex/CHANGELOG
-f:87d81663b6f00b544ea49f2526c74891:flex/spkgbuild
+f:c9cf86c2d7249611f3ce75dcc0212a98:flex/CHANGELOG
+f:fd917069460bce782e2d5c77e01f0680:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:3259233434bf762d8357309e912576fd:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1726,8 +1726,8 @@ f:0cf5f3a71d23e7bf86880fcf309c1c4a:at-spi2-core/override
 f:76aa7f046bf3c9e32043cc59c914f48d:util-linux/CHANGELOG
 f:da84f41a9d8826153b684db87f2411bd:util-linux/spkgbuild
 f:9732b2c807cdd4fced7e19561bc8995f:util-linux/override
-f:b04bb36bb37f55d61126d484b1762f6c:parallel/CHANGELOG
-f:abb28582c89ff90249f60f7db870db30:parallel/spkgbuild
+f:1a75bd676fd46647e1ce2b042fdf30f5:parallel/CHANGELOG
+f:446bec64ce567225638be141d97d00e3:parallel/spkgbuild
 f:6ffae4e94dc420f60c49e1399294c8c9:parallel/override
 f:fa74d49d781054ad87b3f524057ddcd2:dos2unix/.pkgfiles
 f:4dc2676d454e1e04b1d5418c987d9251:dos2unix/CHANGELOG

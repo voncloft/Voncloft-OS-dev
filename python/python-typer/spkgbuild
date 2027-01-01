@@ -2,7 +2,7 @@
 # depends : python-click
 
 name=python-typer
-version=0.30.3
+version=0.35.0
 release=2
 
 _name=${name#python-}

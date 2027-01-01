@@ -95,8 +95,8 @@ f:b032f1c7228acdf7e6374da499571f92:xfce4-panel/CHANGELOG
 f:fa2d89e258662f491b0ff4b734cfe8bb:xfce4-panel/spkgbuild
 f:1506a419d3ef201c1f241cce5728d8ea:xfce4-sensors-plugin/CHANGELOG
 f:12387782381bc743ab5f0faa44681c5f:xfce4-sensors-plugin/spkgbuild
-f:5a13999f1b7b8183a117bacefbfa7d94:thunar-archive-plugin/CHANGELOG
-f:940ff38dc63747e6de6bc052a6c83d90:thunar-archive-plugin/spkgbuild
+f:1c6274303db3081dde2c9331f6621932:thunar-archive-plugin/CHANGELOG
+f:352fdf4652e40bddeee11584d9afc671:thunar-archive-plugin/spkgbuild
 f:315d51af3f87d5359c4899201e7242ee:garcon/CHANGELOG
 f:09d16a98351226f4f272e99de9d79aeb:garcon/spkgbuild
 f:9e1ad56557a6d7a5699ba1a731aaec36:xfce4-settings/CHANGELOG
@@ -136,8 +136,8 @@ f:b4ff9859ea15ef80de955c66efea19a6:tumbler/CHANGELOG
 f:b6788f7019ded01fcec75b79d7018d94:tumbler/spkgbuild
 f:71a52ba1828da17c38101a485c97e79e:xfce4-fsguard-plugin/CHANGELOG
 f:55bf7d67ab6c7e5ee00ffde31f3769d2:xfce4-fsguard-plugin/spkgbuild
-f:1090b6f0e5d6b865a1672e7640d844fb:thunar-media-tags-plugin/CHANGELOG
-f:b0c535701189889607805a33e537a367:thunar-media-tags-plugin/spkgbuild
+f:c46796e7825074ff97258791f1f37289:thunar-media-tags-plugin/CHANGELOG
+f:f8e2e885c576785349d85f8cb6da6f7d:thunar-media-tags-plugin/spkgbuild
 f:945ea294192ae59ac6f3ab0a8b0d43db:mousepad/CHANGELOG
 f:aec5b60bb093fa4084af94da70593fb9:mousepad/spkgbuild
 f:dda1285f3fa9c42280ab0e9f6998f3b2:xfce4-diskperf-plugin/CHANGELOG
