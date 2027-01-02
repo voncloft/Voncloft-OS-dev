@@ -1,0 +1,29 @@
+--- a/src/wayland/slide.cpp
++++ b/src/wayland/slide.cpp
+@@ -88,10 +88,11 @@
+ public:
+     SlideInterfacePrivate(SlideInterface *_q, wl_resource *resource);
+
+-    SlideInterface::Location pendingLocation;
+-    SlideInterface::Location currentLocation;
+-    uint32_t pendingOffset;
+-    uint32_t currentOffset;
++    SlideInterface::Location pendingLocation = SlideInterface::Location::Left;
++    SlideInterface::Location currentLocation = pendingLocation;
++    // Match KWindowEffects::slideWindow when the client omits set_offset.
++    int32_t pendingOffset = -1;
++    int32_t currentOffset = pendingOffset;
+     SlideInterface *q;
+
+ protected:
+--- a/autotests/wayland/client/test_wayland_slide.cpp
++++ b/autotests/wayland/client/test_wayland_slide.cpp
+@@ -170,6 +170,8 @@
+     QVERIFY(slideChanged.wait());
+     auto serverSlide = serverSurface->slideOnShowHide();
+     QVERIFY(serverSlide);
++    QCOMPARE(serverSlide->location(), SlideInterface::Location::Left);
++    QCOMPARE(serverSlide->offset(), -1);
+
+     // destroy the parent surface
+     QSignalSpy surfaceDestroyedSpy(serverSurface, &QObject::destroyed);

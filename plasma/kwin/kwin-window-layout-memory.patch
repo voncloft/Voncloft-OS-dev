@@ -84,7 +84,7 @@
  private:
      void updateVisibility();
      void reconcileGeometry();
-@@ -55,13 +59,17 @@
+@@ -49,13 +53,17 @@
      explicit WindowTabManager(Workspace *workspace);
      static bool canGroup(Window *window);
      static bool canGroupWith(Window *source, Window *target);
@@ -105,7 +105,7 @@
  };
 --- a/src/windowtabgroup.cpp
 +++ b/src/windowtabgroup.cpp
-@@ -162,6 +162,7 @@
+@@ -154,6 +154,7 @@
          m_current = window;
          updateVisibility();
          Q_EMIT changed();
@@ -113,7 +113,7 @@
      }
      if (activate) {
          workspace()->activateWindow(window, true);
-@@ -208,6 +209,24 @@
+@@ -198,6 +199,24 @@
      }
  }
 
@@ -138,7 +138,7 @@
  WindowTabManager::WindowTabManager(Workspace *workspace)
      : QObject(workspace), m_workspace(workspace)
  {
-@@ -248,7 +267,7 @@
+@@ -253,7 +272,7 @@
      return minimum.width() <= maximum.width() && minimum.height() <= maximum.height();
  }
 
@@ -147,7 +147,7 @@
  {
      if (canGroup(source) && canGroup(target) && source != target
          && source->tabGroup() && source->tabGroup() == target->tabGroup()) {
-@@ -264,6 +283,9 @@
+@@ -269,6 +288,9 @@
      WindowTabGroup *group = target->tabGroup() ? target->tabGroup() : source->tabGroup();
      if (!group) {
          group = new WindowTabGroup(this);
@@ -157,7 +157,7 @@
          group->add(target);
      }
      for (Window *tab : sources + targets) {
-@@ -277,7 +299,7 @@
+@@ -282,7 +304,7 @@
          }
          group->add(tab);
      }
@@ -166,7 +166,7 @@
      return true;
  }
 
-@@ -308,7 +330,7 @@
+@@ -313,7 +335,7 @@
  void WindowTabManager::detachActiveWindow()
  {
      if (Window *window = m_workspace->activeWindow(); window && window->tabGroup()) {
@@ -187,7 +187,7 @@
  find_package(LibTaskManager CONFIG QUIET)
 --- /dev/null
 +++ b/src/windowlayoutmemory.h
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,88 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#pragma once
 +
@@ -271,13 +271,14 @@
 +    QSet<QString> m_restoredGroups;
 +    QTimer m_restoreTimer;
 +    QTimer m_saveTimer;
++    bool m_readOnly = false;
 +    bool m_frozen = false;
 +    bool m_applying = false;
 +};
 +}
 --- /dev/null
 +++ b/src/windowlayoutmemory.cpp
-@@ -0,0 +1,613 @@
+@@ -0,0 +1,657 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include "windowlayoutmemory.h"
 +
@@ -312,6 +313,8 @@
 +{
 +    return window->isRequestedFullScreen() || window->isFullScreen();
 +}
++
++static constexpr qint64 maxLayoutBytes = 4 * 1024 * 1024;
 +
 +static QJsonArray rectJson(const RectF &rect)
 +{
@@ -402,9 +405,24 @@
 +void WindowLayoutMemory::load()
 +{
 +    QFile file(m_fileName);
-+    if (!file.open(QIODevice::ReadOnly) || file.size() > 4 * 1024 * 1024) return;
-+    const auto root = QJsonDocument::fromJson(file.readAll()).object();
-+    if (root.value(QStringLiteral("version")).toInt() != 1) return;
++    if (!file.exists()) return;
++    // An unreadable or newer layout is not an empty layout. Do not let
++    // periodic saves or compositor shutdown replace it with an empty history.
++    m_readOnly = true;
++    if (!file.open(QIODevice::ReadOnly) || file.size() > maxLayoutBytes) return;
++    const QByteArray contents = file.read(maxLayoutBytes + 1);
++    if (file.error() != QFileDevice::NoError || contents.size() > maxLayoutBytes) return;
++    const auto root = QJsonDocument::fromJson(contents).object();
++    if (root.value(QStringLiteral("version")).toInt() != 1
++        || !root.value(QStringLiteral("windows")).isArray()
++        || !root.value(QStringLiteral("groups")).isObject()) {
++        if (!root.isEmpty()) return;
++        // Keep the damaged file for recovery before starting a fresh history.
++        if (!file.copy(m_fileName + QStringLiteral(".invalid"))) return;
++        m_readOnly = false;
++        return;
++    }
++    m_readOnly = false;
 +    QSet<QString> ids;
 +    for (const auto &value : root.value(QStringLiteral("windows")).toArray()) {
 +        const auto object = value.toObject();
@@ -497,21 +515,21 @@
 +    connect(window, &Window::decorationChanged, this, [this] {
 +        QTimer::singleShot(0, this, &WindowLayoutMemory::restoreGroups);
 +    });
-+    connect(window, &Window::interactiveMoveResizeStarted, this, [this, window] {
-+        if (inFullscreen(window)) return;
++    const auto manualPlacement = [this, window] {
++        if (m_frozen || m_applying || !eligible(window) || inFullscreen(window)) return;
 +        m_lateMatches.remove(window);
 +        m_deferredRestores.remove(window);
-+        if (!m_frozen && m_pending.remove(window) && !application(window).isEmpty()) bind(window, newRecord(window));
-+    });
-+    connect(window, &Window::interactiveMoveResizeFinished, this, [this, window] {
-+        if (inFullscreen(window)) return;
-+        // Never snap a window back after the user has already positioned it.
-+        m_lateMatches.remove(window);
-+        m_deferredRestores.remove(window);
-+        if (!m_frozen && m_pending.remove(window) && !application(window).isEmpty()) bind(window, newRecord(window));
++        if (m_pending.remove(window) && !application(window).isEmpty()) {
++            // Reuse an exact match without applying its old geometry. A
++            // duplicate would orphan the saved tab membership on next login.
++            const int found = match(window, false);
++            bind(window, found >= 0 ? found : newRecord(window));
++        }
 +        capture(window);
 +        scheduleSave();
-+    });
++    };
++    connect(window, &Window::interactiveMoveResizeStarted, this, manualPlacement);
++    connect(window, &Window::interactiveMoveResizeFinished, this, manualPlacement);
 +    if (!m_frozen && m_pending.contains(window)) m_restoreTimer.start();
 +}
 +
@@ -619,6 +637,7 @@
 +    if (m_frozen || m_applying || !eligible(window) || inFullscreen(window) || !m_bindings.contains(window)) return;
 +    auto it = std::find_if(m_records.begin(), m_records.end(), [&](const Record &record) { return record.id == m_bindings.value(window); });
 +    if (it == m_records.end() || !window->moveResizeOutput()) return;
++    if (application(window).isEmpty()) return;
 +    it->app = application(window);
 +    it->role = window->windowRole();
 +    it->title = window->captionNormal();
@@ -629,10 +648,33 @@
 +    it->outputGeometry = output->geometry();
 +    auto geometry = window->moveResizeGeometry();
 +    if (window->requestedMaximizeMode() != MaximizeRestore && window->geometryRestore().isValid()) geometry = window->geometryRestore();
++    if (!geometry.isValid()) return;
 +    it->geometry = geometry;
 +    it->desktops = window->desktopIds();
 +    it->maximize = int(window->requestedMaximizeMode());
 +    it->touched = QDateTime::currentMSecsSinceEpoch();
++
++    // A closed tab has no window to receive the group's moves. Keep its
++    // placement in sync without copying the identity or recency of a peer.
++    // With just one survivor KWin has already dissolved the runtime group.
++    WindowTabGroup *group = window->tabGroup();
++    if (group && group->current() != window) return;
++    for (const Group &saved : std::as_const(m_groups)) {
++        if (!saved.members.contains(it->id)) continue;
++        if (!group && std::any_of(saved.members.cbegin(), saved.members.cend(), [&](const QString &id) {
++                return id != it->id && m_bindings.key(id, nullptr);
++            })) return;
++        for (Record &other : m_records) {
++            if (!saved.members.contains(other.id) || m_bindings.key(other.id, nullptr)) continue;
++            other.output = it->output;
++            other.outputName = it->outputName;
++            other.outputGeometry = it->outputGeometry;
++            other.desktops = it->desktops;
++            other.geometry = it->geometry;
++            other.maximize = it->maximize;
++        }
++        break;
++    }
 +}
 +
 +void WindowLayoutMemory::restore(Window *window, const Record &record)
@@ -823,12 +865,12 @@
 +
 +void WindowLayoutMemory::scheduleSave()
 +{
-+    if (!m_frozen && !m_applying) m_saveTimer.start();
++    if (!m_readOnly && !m_frozen && !m_applying && !m_saveTimer.isActive()) m_saveTimer.start();
 +}
 +
 +void WindowLayoutMemory::save()
 +{
-+    if (m_frozen || m_applying) return;
++    if (m_readOnly || m_frozen || m_applying) return;
 +    m_saveTimer.stop();
 +    for (Window *window : m_bindings.keys()) capture(window);
 +    captureGroups();
@@ -863,9 +905,12 @@
 +    QDir().mkpath(QFileInfo(m_fileName).absolutePath());
 +    QSaveFile file(m_fileName);
 +    if (!file.open(QIODevice::WriteOnly)) return;
-+    file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);
++    if (!file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner)) {
++        file.cancelWriting();
++        return;
++    }
 +    const auto data = QJsonDocument(QJsonObject{{QStringLiteral("version"), 1}, {QStringLiteral("windows"), windows}, {QStringLiteral("groups"), groups}}).toJson();
-+    if (file.write(data) != data.size()) { file.cancelWriting(); return; }
++    if (data.size() > maxLayoutBytes || file.write(data) != data.size()) { file.cancelWriting(); return; }
 +    file.commit();
 +}
 +
@@ -893,7 +938,7 @@
 +#include "moc_windowlayoutmemory.cpp"
 --- /dev/null
 +++ b/autotests/integration/window_layout_memory_test.cpp
-@@ -0,0 +1,754 @@
+@@ -0,0 +1,812 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include "kwin_wayland_test.h"
 +#include "core/output.h"
@@ -1561,6 +1606,64 @@
 +        m_memory->freeze();
 +        QCOMPARE(a->window->frameGeometry(), desired);
 +        QCOMPARE(state().value(QStringLiteral("windows")).toArray().size(), 1);
++    }
++    void unrecognizedStateIsPreserved_data()
++    {
++        QTest::addColumn<QByteArray>("contents");
++        QTest::newRow("future-version") << QByteArray(R"({"version":2,"windows":[],"groups":{}})");
++        QTest::newRow("oversized") << QByteArray(4 * 1024 * 1024 + 1, ' ');
++    }
++    void unrecognizedStateIsPreserved()
++    {
++        QFETCH(QByteArray, contents);
++        stopMemory();
++        QFile file(path());
++        QVERIFY(file.open(QIODevice::WriteOnly));
++        QCOMPARE(file.write(contents), contents.size());
++        file.close();
++        startMemory();
++        auto a = client(QStringLiteral("one"), QStringLiteral("One")); QVERIFY(a);
++        stopMemory();
++        QVERIFY(file.open(QIODevice::ReadOnly));
++        QCOMPARE(file.readAll(), contents);
++    }
++    void closedMemberFollowsMovedGroup()
++    {
++        auto a = client(QStringLiteral("one"), QStringLiteral("One"));
++        auto b = client(QStringLiteral("two"), QStringLiteral("Two"));
++        auto c = client(QStringLiteral("three"), QStringLiteral("Three")); QVERIFY(a && b && c);
++        QVERIFY(workspace()->windowTabManager()->groupWindows(b->window, a->window));
++        QVERIFY(workspace()->windowTabManager()->groupWindows(c->window, a->window));
++        m_memory->save();
++        c.reset();
++        QTRY_COMPARE(waylandServer()->windows().size(), 2);
++        const RectF moved(1450, 120, 680, 480);
++        position(a.get(), moved, 1);
++        QTRY_COMPARE(b->window->frameGeometry(), moved);
++        m_memory->save();
++        c = client(QStringLiteral("three"), QStringLiteral("Three")); QVERIFY(c);
++        QTRY_VERIFY_WITH_TIMEOUT(c->window->tabGroup(), 1500);
++        QCOMPARE(c->window->tabGroup(), a->window->tabGroup());
++        QCOMPARE(c->window->desktops(), a->window->desktops());
++        QTRY_COMPARE(c->window->frameGeometry(), moved);
++    }
++    void manualMoveBeforeFirstMatchReusesSlot()
++    {
++        auto a = client(QStringLiteral("editor"), QStringLiteral("One")); QVERIFY(a);
++        position(a.get(), RectF(120, 140, 610, 420));
++        stopMemory(); a.reset();
++        QTRY_VERIFY(waylandServer()->windows().isEmpty());
++        startMemory();
++        a = client(QStringLiteral("editor"), QStringLiteral("One")); QVERIFY(a);
++        workspace()->activateWindow(a->window, true);
++        workspace()->slotWindowMove();
++        QVERIFY(a->window->isInteractiveMove());
++        a->window->keyPressEvent(Qt::Key_Enter);
++        const RectF moved(1450, 120, 680, 480);
++        position(a.get(), moved);
++        m_memory->save();
++        QCOMPARE(state().value(QStringLiteral("windows")).toArray().size(), 1);
++        QCOMPARE(a->window->frameGeometry(), moved);
 +    }
 +    void persistentSession()
 +    {

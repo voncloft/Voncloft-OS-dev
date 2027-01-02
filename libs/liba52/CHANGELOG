@@ -7,3 +7,13 @@ Release=1
 Synopsis:
 Added Changelog to package
 Changed from version 0.8.0 to version 0.8.1
+
+----------------------------------------------------------------
+
+Date: Fri Jan  1 03:42:48 EST 2027
+
+Version=0.8.2
+Release=1
+
+Synopsis:
+Changed from version 0.8.1 to version 0.8.2

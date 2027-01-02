@@ -1,4 +1,4 @@
-# Native window tabs for KWin 6.8.2
+# Native window tabs for KWin 6.8.4
 
 This local patch groups separate applications under a tabbed window decoration.
 It is a Voncloft patch, not an upstream KDE feature. Qt does not need rebuilding.
@@ -22,11 +22,27 @@ The list refreshes each time it opens and shows compatible open windows by title
 
 The first implementation supports ordinary, movable, resizable windows using KWin's server-side titlebar, including Kate and Konsole. Windows drawing their own titlebar, popups, and dialogs cannot themselves be added as tabs. Dialogs follow their parent tab.
 
-Grouped windows share geometry, minimize/maximize/fullscreen state, desktop/activity, and keep-above/below settings. Every tab keeps its application's taskbar entry, whether selected or not. Clicking an application's taskbar icon selects and raises that tab. Pinned launchers merge with their running application as usual; for example, pinned Golf plus unpinned Kate and Konsole produces three running taskbar icons with no extra Golf launcher. Existing application grouping and explicit skip-taskbar rules remain respected. Only the current tab appears in Alt+Tab and the pager. Ungrouping restores each window's previous taskbar/switcher/pager flags.
+Grouped windows share geometry, minimize/maximize/fullscreen state, desktop/activity, and keep-above/below settings. Every tab keeps its application's taskbar entry, whether selected or not. Clicking an application's taskbar icon selects and raises that tab. Pinned launchers merge with their running application as usual; for example, pinned Golf plus unpinned Kate and Konsole produces three running taskbar icons with no extra Golf launcher. Existing application grouping and explicit skip-taskbar rules remain respected. Only the current tab appears in Alt+Tab and the pager. Selecting or detaching a tab reveals the latest switcher and pager settings from the application and its rules. Tab switches leave the taskbar setting alone.
 
 The tab patch itself provides session-local grouping. Automatic placement and group restoration are supplied by the separate `kwin-window-layout-memory.patch`; see [WINDOW-LAYOUT-MEMORY.md](WINDOW-LAYOUT-MEMORY.md). Grouped windows use the patch's palette-aware tab decoration; ungrouped windows retain the selected decoration theme. This is not a complete restoration of every KDE 4 tabbing feature.
 
 ## Maintenance
+
+In 6.8.4 release 5, KWin skips decoration updates for override-redirect
+XWayland windows. These clients own their frames and input regions. A global
+decoration refresh previously gave invisible tray helpers clickable borders.
+Dialogs now follow their current parent even when reparented after opening.
+
+Keep animation and effect selection, timing, and rendering under normal KWin
+and user control. When updating these patches, compare the complete effect
+and plugin trees with upstream. Run the animation tests and compare the full
+set of loaded effects before and after a configuration reload in an isolated
+compositor with a copy of the user's settings. The X11, stacking and maximization suites wait
+for the previous case's windows to leave the stack during teardown. The popup
+focus test checks immediate closure and removal from the live window list,
+then waits for the final reference to drop. The XDG shell test target builds
+its unresponsive-client helper automatically. Check both normal
+and scaled XWayland windows with testOverrideRedirectDecorationRefresh.
 
 Release 10 keeps saved group membership until an explicit detach. Closing apps
 or logging out preserves the group; reopening any two members tabs them together

@@ -1244,8 +1244,8 @@ f:7c064b551827554bcf9624c0c75f2117:perl-encode-locale/.pkgfiles
 f:be8c64459556b23e68c2d40291aa9198:perl-encode-locale/CHANGELOG
 f:7b3650121040a6da9fcdd09b813442e9:perl-encode-locale/spkgbuild
 f:92cc2f13578a4390c5059e51f3572475:perl-encode-locale/override
-f:39f8c226f487e79a9a628e9c1d39923c:perl-datetime/CHANGELOG
-f:c87e78f2498a5ded968d67f6b2b7a44a:perl-datetime/spkgbuild
+f:37ba54b731a5a2d472547752cee5789d:perl-datetime/CHANGELOG
+f:f7cf467030295c1714d29c319f46b159:perl-datetime/spkgbuild
 f:e93efa63d425f026edf3bf89aee0317c:perl-datetime/override
 f:deef081c153141f46171de46d729c54c:perl-data-section/CHANGELOG
 f:db4a24959972e154cd1b2cdae2efc720:perl-data-section/spkgbuild
@@ -1911,8 +1911,8 @@ f:c96d8642b9e09f0b592f7c7a02ec7d7a:perl-fcgi/override
 f:449f8cb9832dfac95bfe92ff07b66d34:perl-mail-authenticationresults/CHANGELOG
 f:a4df3e67a3566783fd1dde5d6410fb05:perl-mail-authenticationresults/spkgbuild
 f:6997fb92a60e573402069b871e9d00f3:perl-mail-authenticationresults/override
-f:93ac29b2c69755cd169bf342f4849170:perl-module-build-tiny/CHANGELOG
-f:dd92d13129a4171761a34c578c6dbb1b:perl-module-build-tiny/spkgbuild
+f:e4f460abf3e9f44ef23ccb731a47314a:perl-module-build-tiny/CHANGELOG
+f:de69b87070e0fc9c04985fc45538b7de:perl-module-build-tiny/spkgbuild
 f:4f77966ef1ffce97f0311a36ee287280:perl-module-build-tiny/override
 f:b974c091fdd67b3bc81efa2c72de5f79:perl-file-remove/CHANGELOG
 f:0e74d31f0b7ac05e5e97a5b1b44b9d07:perl-file-remove/spkgbuild

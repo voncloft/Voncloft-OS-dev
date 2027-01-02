@@ -2,7 +2,7 @@
 # depends : python python-certifi
 
 name=python-pipenv
-version=2026.20.3
+version=2027.0.2
 release=1
 
 _name=${name#python-}

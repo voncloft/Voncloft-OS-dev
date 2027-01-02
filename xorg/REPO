@@ -271,8 +271,8 @@ f:4b3d7b357179f474d14275715cffe7c9:luit/.pkgfiles
 f:a65514dd453ba39dace2246569194e82:luit/CHANGELOG
 f:7904248656689f8d0e9ffe1a56d40bf6:luit/spkgbuild
 f:220042237c79c631724aad2bd9950d80:luit/override
-f:bff42839cd4cac1ec1745cf265fea323:xorgproto/CHANGELOG
-f:7fcbb20803eec4c906c4208f8b717dd4:xorgproto/spkgbuild
+f:c94b4bb5d466f436bf9515a1a8b33109:xorgproto/CHANGELOG
+f:0bf5fe273a66cd7a5254757083ef4fb8:xorgproto/spkgbuild
 f:9095ae1b97ea458ce4aa7e4e19901d1d:xmessage/.pkgfiles
 f:8c4faeb97b4ce8f726cdb190231f7fb7:xmessage/CHANGELOG
 f:8c840b20ec5ed4b0a24eb9bba79ea9c3:xmessage/spkgbuild

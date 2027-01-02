@@ -16,6 +16,11 @@ fullscreen video window cannot take the main window's saved position or size.
 When the window returns to normal, placement and recording resume. Existing
 layout files and tab groups need no changes.
 
+Starting with 6.8.4 release 5, moving a group also updates the placement
+of closed members so they can rejoin on the correct screen and desktop.
+An interactive move before the first placement reuses an exact match
+without applying its previous position.
+
 Tab groups are remembered with their tab order and selected member until you
 explicitly detach a tab. Closing one member, closing every member, or logging
 out keeps the saved group. Opening just one member opens only that application;
@@ -54,6 +59,11 @@ The state is saved atomically, readable only by the user, in
 `$XDG_STATE_HOME/kwin/kwin-window-layout.json` (normally
 `~/.local/state/kwin/kwin-window-layout.json`). Closed-window history is bounded; saved group members are retained even while
 their applications are closed.
+A layout from a newer version or a file over 4 MiB is left untouched.
+A damaged JSON file is copied to a sibling file ending in `.invalid`
+before starting fresh. If that backup cannot be created, the original
+stays in place. Recording resumes on a subsequent startup with a readable,
+supported layout.
 Recording starts when this KWin build runs; it cannot infer an earlier layout
 that was never recorded. There is no settings dialog to configure.
 

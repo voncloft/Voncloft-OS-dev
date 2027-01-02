@@ -832,8 +832,8 @@ f:6be33bc2f241870f39e0382e316ae4b8:libudfread/CHANGELOG
 f:61764330cc6547c33b17d38527e7b62b:libudfread/spkgbuild
 f:6ac5d47336257a4fb597b66b1c45ae0a:libudfread/override
 f:a7d07351f39efda00752b19ef04960ad:liba52/.pkgfiles
-f:6f093585c34122dfa8dd7afa1813de2e:liba52/CHANGELOG
-f:2cb4e8a4de613a188b2af75fb2e5251f:liba52/spkgbuild
+f:099aaee6ad85d031a1fa6273617cfa7c:liba52/CHANGELOG
+f:36e374388d2f1808f3cadb5ab4fce985:liba52/spkgbuild
 f:36090880af4ea0a101200e1e1e26cbe6:liba52/override
 f:e7d874f1fcb850dd9056225848dc1907:libnova/spkgbuild
 f:8fa59bf721471d984225875460c961a2:libuninameslist/CHANGELOG
@@ -1338,5 +1338,5 @@ f:16a7c503c10ed2f0c65203e72e34297c:liblxqt/spkgbuild
 f:8acaf986a40c1ad6d8183862c7671acb:highway/.pkgfiles
 f:e4489bdaddd14dcee28c5609aac733d4:highway/spkgbuild
 f:24c4468f118abd8089feff4b7728d8cd:highway/override
-f:8c70d6e4c46c8b4d4b5fab5daf3a483c:muparser/CHANGELOG
-f:e13542c4996dc17e3dc5aab789616453:muparser/spkgbuild
+f:614750f5ad7a2c0d699951fcc9d0b658:muparser/CHANGELOG
+f:ad3edd261f7a86764d9202e67e749caa:muparser/spkgbuild

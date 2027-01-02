@@ -66,8 +66,8 @@ f:3f3f80b05e6e826b70c2baeb01eda435:gcc/CHANGELOG
 f:12d1f82ddf84479c2c267385a00fd85e:gcc/spkgbuild
 f:0cc195266279132220fe86be1302e24e:gcc/override
 f:f220f0337914010336a396c277f55a31:cargo-c/.pkgfiles
-f:1274d746f7eb335f68161177d1a241c4:cargo-c/CHANGELOG
-f:ffb54bd5c669258c21419a1e0fc31218:cargo-c/spkgbuild
+f:fe4565efb8c39a2feb24db303a3f756d:cargo-c/CHANGELOG
+f:0e287189ecf8fc1d9af34604b8c2e4b1:cargo-c/spkgbuild
 f:826e05f0dbb1b7e733d1f6b6e867b853:cargo-c/override
 f:c3265ca11bed27e9fe4c509729dc2827:meson/.pkgfiles
 f:d9a9a9d4104e293024c05ff13f1411f5:meson/CHANGELOG

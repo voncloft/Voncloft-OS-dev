@@ -113,10 +113,10 @@ f:4f96f4854a82cea84fe2b0ce92c795dc:mariadb/override
 f:7b305ff4127525649f08eac0e370e1a8:mariadb/pre-install.sh
 f:21d0ea24068e51fef54c4f51a1f3f37d:blacklist-hosts/.pkgfiles
 f:d36d8c1ca1e0fc10e6bc24714ac963bf:blacklist-hosts/post-upgrade.sh
-f:9da7184520a393427e68f62ed8699d85:blacklist-hosts/CHANGELOG
+f:1c15ac43a84d0dcafd480baf36d2d36d:blacklist-hosts/CHANGELOG
 f:d36d8c1ca1e0fc10e6bc24714ac963bf:blacklist-hosts/post-install.sh
 f:3b365d0e52f2510a3e6f60ae04ec45af:blacklist-hosts/test
-f:f03992c5060c99ddfdc6cafa4c2e8cfa:blacklist-hosts/spkgbuild
+f:1099e8f4609eb851cbc54e02bab844ed:blacklist-hosts/spkgbuild
 f:915ed49eb11eeccfcc4e8b87a5b9c7e2:httpd/post-upgrade.sh
 f:1c46380077b7c51369e9f3b8233ad419:httpd/CHANGELOG
 f:01b882c49d81d4f9a48106834fe88e54:httpd/httpd

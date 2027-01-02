@@ -1041,8 +1041,8 @@ f:7467e2646fd67befffdb2496d03e7267:openssl/.nanorc
 f:8ebdf19230d9ab3d973f5c79983de6d7:openssl/CHANGELOG
 f:06e86f07f39b53e4ff5214e971441e4a:openssl/spkgbuild
 f:1a5d7823bfa9d2a24c80b14b3ef41bf6:openssl/override
-f:8c614287d8acadd7d187fda1e1fcf535:spirv-llvm-translator/CHANGELOG
-f:e9c56629d3e6e017a4f85943b569d273:spirv-llvm-translator/spkgbuild
+f:4f620574eaad5ccc4e69d61519d71c63:spirv-llvm-translator/CHANGELOG
+f:26edd11f7f8c49c974d2f4bc287cbb30:spirv-llvm-translator/spkgbuild
 f:1e7af1f8f9a70856382e757f963943e0:spirv-llvm-translator/override
 f:4ba158f1bd915385b813623674932412:cdw/spkgbuild
 f:faa125cf43f0f8f395908f28e630c735:cdw/override
@@ -1094,8 +1094,8 @@ f:7091f9a6d97006299a1f27a665b638b6:cowsay/cowsay.patch
 f:9934f245a04686416a496a42340c93ee:terminator/CHANGELOG
 f:0f39008a9d7eda89b49ecd50e9b541de:terminator/spkgbuild
 f:c34e67d0e10d234583e06a8b73d77430:terminator/override
-f:d55e722d40c46c9e7497a50ddcfd81fb:weechat/CHANGELOG
-f:dface30f439d04eb4659d3459e5ec1bf:weechat/spkgbuild
+f:9092f641e466fca9b28c701acb349d08:weechat/CHANGELOG
+f:f10f1adf059ce691a608df161d56dcaf:weechat/spkgbuild
 f:b7824d6d57265dcc739262508f157d91:transmission-gtk/CHANGELOG
 f:58baf68ed05ed4f475a98bda9cb0f8f6:transmission-gtk/spkgbuild
 f:e332ca2a618a00eb159e1dfb38bc271e:transmission-gtk/override
@@ -1673,8 +1673,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:c9cf86c2d7249611f3ce75dcc0212a98:flex/CHANGELOG
-f:fd917069460bce782e2d5c77e01f0680:flex/spkgbuild
+f:7333465a2cfd90de2400c06a5e0a890e:flex/CHANGELOG
+f:05f4369e8407b968277676ea952e3176:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:3259233434bf762d8357309e912576fd:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch
@@ -1890,8 +1890,8 @@ f:d4b1ff77ab64e6ab30c26f9337e479ae:potrace/spkgbuild
 f:939c6cffc1e20cc62c744b3cf6246a64:faad2/CHANGELOG
 f:61d6f4fa6a0d12a1f6b24e5e61a48082:faad2/spkgbuild
 f:b59d5df853db897e4147a2a4c45a6d1f:faad2/override
-f:36bcfc706b46f5cefdf3ce7f5cd9c761:hugo/CHANGELOG
-f:9e3b8f69e3516b0723321bc95f6fb3eb:hugo/spkgbuild
+f:92e77014e0174df0699a7a10359bc9e1:hugo/CHANGELOG
+f:448ec473edd6c529210a8b3fc9a1fce7:hugo/spkgbuild
 f:fe07c432c464e42b023caa057cafb410:expect/.pkgfiles
 f:7467e2646fd67befffdb2496d03e7267:expect/.nanorc
 f:49906608eb95e6cfccdd90c49b5880e7:expect/CHANGELOG

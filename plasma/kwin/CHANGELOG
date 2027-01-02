@@ -747,3 +747,35 @@ Leave requested and active fullscreen windows out of layout restoration
 and recording. Preserve normal placement history and resume matching after
 fullscreen ends. Add regression tests for shared window identities, switching
 back to windowed mode and late title changes.
+
+----------------------------------------------------------------
+
+Date: Fri Jan  1 2027
+
+Version=6.8.4
+Release=5
+
+Synopsis:
+Skip decoration and geometry updates on unmanaged XWayland windows during
+decoration refresh. Follow dialog parent changes and preserve changes to
+taskbar, switcher and pager flags while tabbed. Keep closed tabs aligned
+with moved groups, reuse matching records on early interactive moves, and
+protect layout files that cannot be loaded safely. Add regression coverage
+for the tab, layout and unmanaged-window paths.
+Make the XDG shell integration target build its client helper. Require the
+stack to drain between placement tests. Check popup closure separately from
+final destruction while an effect holds a reference. Test-only changes.
+
+----------------------------------------------------------------
+
+Date: Fri Jan  1 2027
+
+Version=6.8.4
+Release=6
+
+Synopsis:
+Initialize pending and committed Wayland slide state. When a client omits
+the offset, use KDE's automatic offset (-1). A stray value could leave a
+sliding popup with no area to repaint and stall its animation. Keep explicit
+client values and the existing animation code intact. Check the defaults
+in the Wayland slide client test.

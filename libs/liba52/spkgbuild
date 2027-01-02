@@ -1,7 +1,7 @@
 # description	: Free library for decoding ATSC A/52 (also known as AC-3) streams
 
 name=liba52
-version=0.8.1
+version=0.8.2
 release=1
 _name=a52dec
 source="https://distfiles.adelielinux.org/source/${_name}/${_name}-$version.tar.gz"

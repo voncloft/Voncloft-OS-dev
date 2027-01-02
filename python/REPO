@@ -2155,8 +2155,8 @@ f:dd23cd2b0c6c2483e0f7aa65106e054a:python-lru-dict/CHANGELOG
 f:bea259e992c31e0c6cac3ad89e50d8bd:python-lru-dict/spkgbuild
 f:3bc0254a31397084ef8221a5322534b2:python-oauth2client/CHANGELOG
 f:70de946a968b381b3339ad3e537203a7:python-oauth2client/spkgbuild
-f:b8561e47d9a29b126059f6712075c754:python-fastapi/CHANGELOG
-f:639dca6e30c257895f1d2c29b13ffb94:python-fastapi/spkgbuild
+f:4c01ffae024950bcd2d15c257bdd9f76:python-fastapi/CHANGELOG
+f:f666d633be3c466e1c7bf8f2f9ffce02:python-fastapi/spkgbuild
 f:1e9263955969f99c31889f38ac77bf39:python-six/.pkgfiles
 f:97d4d3c36195dbfec84b2c56079e95eb:python-six/CHANGELOG
 f:55e0a0e74a191325141b04a7fa10bf48:python-six/spkgbuild
@@ -3030,8 +3030,8 @@ f:a121594a975d75341913843266d45043:python-aioredis/CHANGELOG
 f:4ce12de98501d81dce700b72a88b76a2:python-aioredis/spkgbuild
 f:5a6998d0b1027972b04d06985807a3fb:python-copr/CHANGELOG
 f:3b05622b8ccd1098dbf6f87e2dbe459b:python-copr/spkgbuild
-f:dd37b665b0263ab0bc1cb22a6fe36f61:python-xlsxwriter/CHANGELOG
-f:d2e3f00ba48d6909c6228bb608c71723:python-xlsxwriter/spkgbuild
+f:5bf00f72e0273f7ec07430947a89610b:python-xlsxwriter/CHANGELOG
+f:87a053d80d4334be36390ffa153616d8:python-xlsxwriter/spkgbuild
 f:3632a14fa80ca96cc4143ca672e3ae73:python-jaraco.envs/CHANGELOG
 f:13b09da647319365e1c820c0a3d75aba:python-jaraco.envs/spkgbuild
 f:03553a777c15a006077c8f65aec0c7e2:python-anytree/CHANGELOG
@@ -3259,8 +3259,8 @@ f:bb496b989262557500c18def59645f93:python-pyannotate/CHANGELOG
 f:ebe854aa4713c8f0bb882e36927fe1a7:python-pyannotate/spkgbuild
 f:f0bb32811d665017158dc4f3c9a8c909:python-plette/CHANGELOG
 f:5f4f581d2c02719c7b8989a8d1cba42b:python-plette/spkgbuild
-f:9059c8c34cdb9eda4c787840f4b4adf8:python-parsedatetime/CHANGELOG
-f:7088e7f5bd2347986bd8a659363fa5e3:python-parsedatetime/spkgbuild
+f:cdb3c06867626c279cac8df069d06a2f:python-parsedatetime/CHANGELOG
+f:3726bcadc3294ea8847913a81b47faff:python-parsedatetime/spkgbuild
 f:7a0f1fe9abbcf7e6562a1d6c36342a1e:python-pasta/CHANGELOG
 f:b0f4d6b5e62ae95efef2662d47d1d880:python-pasta/spkgbuild
 f:100c8bf445d1218d157454684cefd8ba:python-watchdog/CHANGELOG
@@ -3342,8 +3342,8 @@ f:883ccae5d080f9671125c283f66773f3:python-texttable/spkgbuild
 f:4ef5b17a35481e5b9ed422e09e7ca9a8:python-hstspreload/CHANGELOG
 f:7432359d7ba205e4505fb40c341c3530:python-hstspreload/spkgbuild
 f:93b1ed3ffa94743ccec4c060717f5c85:python-hstspreload/override
-f:3702e01fa6c8083395ae9e13e7e13c9b:python-httplib2/CHANGELOG
-f:10f3bcfc209988e6a7929983dca404f6:python-httplib2/spkgbuild
+f:6f6de1d15798fe14dffd8c74ecc72ecd:python-httplib2/CHANGELOG
+f:6a3f55be874cfbbf121c0788f69cff60:python-httplib2/spkgbuild
 f:cf851fd72a5b5f3e6e2239241887d35e:python-mako/.pkgfiles
 f:bcb4dbd9f1ce98fa37edafad74e07cbd:python-mako/CHANGELOG
 f:0ffa8cdee4ef6f7a78f84b1965f198a8:python-mako/spkgbuild
@@ -4124,8 +4124,8 @@ f:478b6815bc6271f8843df8d5aa5a2fda:python-isodate/override
 f:51ede1b4fcd25e6f0deb9c4093a6edf4:python-m2crypto/CHANGELOG
 f:1516af2906dce5f70c1987cef100f4ea:python-m2crypto/spkgbuild
 f:f9319f39a5a2562fb8b65356d48a00b2:python-m2crypto/override
-f:71534aa8e9e138ec30ff3bf45e94940f:python-lmdb/CHANGELOG
-f:b05259ea4b7981cfb25446f4c2cd1865:python-lmdb/spkgbuild
+f:e44ddb23d34535b0a641d872a7dcea83:python-lmdb/CHANGELOG
+f:f59ba22a932eb725af0e35851dd2b099:python-lmdb/spkgbuild
 f:b8704fac0bc6d78763bcd62d45ae6231:python-pyfakefs/CHANGELOG
 f:26ab62e5b804c6167872619b25740ed5:python-pyfakefs/spkgbuild
 f:2f8a326af2cc00ad8d11dcf60e1dcd39:python-pyfakefs/override
@@ -4555,8 +4555,8 @@ f:817085692aa0e38471fbaf748ec92b40:python-pymediainfo/spkgbuild
 f:d0ac97b4aabc739d3b09c78ac0f990c5:python-memcached/CHANGELOG
 f:6536e2fc7267ed9b995d41dba7da5fe1:python-memcached/spkgbuild
 f:ac6d28e57eced0c73ed8273a3816d63b:python-memcached/override
-f:9bd7aea10b6b4cfc10d5c953abb61e43:python-hypothesis/CHANGELOG
-f:2949f46ac897e01359913bb9dee80a48:python-hypothesis/spkgbuild
+f:1680f09981e8592a9e8141fef87e0efd:python-hypothesis/CHANGELOG
+f:9b4c1f4a1d41f9ea66fc339d0a5339e9:python-hypothesis/spkgbuild
 f:cc6cc74c6429c92298d62653efbe5eae:python-attrs/CHANGELOG
 f:56548226e85e37cc2161901057be7905:python-attrs/spkgbuild
 f:48cb205ba14f9d8a9e921f6973e71f52:python-xmlschema/CHANGELOG
@@ -4622,8 +4622,8 @@ f:e838c1b56b27d490b396c86a98150878:python-requests/spkgbuild
 f:0de6b02472bd81de80e531dada1b59fa:python-requests/override
 f:ce61453f699cecb5c752c75e03d6b54d:python-rstr/CHANGELOG
 f:7f10108e914d78f539350197153241fc:python-rstr/spkgbuild
-f:84805ec93678cc8be831ecb81d8ca2c6:python-send2trash/CHANGELOG
-f:2ca9c0bb65cb6124d52058c13704df9a:python-send2trash/spkgbuild
+f:b6fdf4dd616e92513339441b85e98fb8:python-send2trash/CHANGELOG
+f:698fb45709a03c88a6b83a05bf22dca8:python-send2trash/spkgbuild
 f:5e3282a74a4be44c6687ddf045041ba1:python-txaio/CHANGELOG
 f:1a848af886f9fdbbe96a451d76a4e9bd:python-txaio/spkgbuild
 f:6e786253dc1678b5fb32d5fa9f36d585:python-jinja-time/spkgbuild
@@ -4784,8 +4784,8 @@ f:bd40a01be3e3de35ffa54ac5404782c9:python-selinux/CHANGELOG
 f:8e85581410bc526a0f67fe19f0ab16a2:python-selinux/spkgbuild
 f:21250a1756907521c06be2bd2c81b775:python-qrcode/CHANGELOG
 f:009857344c5fbb4eb2b88505c0b80799:python-qrcode/spkgbuild
-f:8d5f6250cd98dcc2483b3b2327ef0c52:python-pipenv/CHANGELOG
-f:93fbd3c950ce745e2b315f972802acb7:python-pipenv/spkgbuild
+f:a2bdfaa53cda87083565b928e3af24d5:python-pipenv/CHANGELOG
+f:025123fa30bb912e9a3449357bee6449:python-pipenv/spkgbuild
 f:42b54044b3f0625fb58367b2838c8edf:python-blist/CHANGELOG
 f:0679a3da36e55202d73a9e6718a133ab:python-blist/spkgbuild
 f:2c0255064a731fb154c65b80140c2154:python-bcrypt/CHANGELOG

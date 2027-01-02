@@ -2,7 +2,7 @@
 # depends     : cmake ninja git libxml2 llvm spirv-tools
 
 name=spirv-llvm-translator
-version=23.1.4
+version=23.1.5
 release=2
 
 _name=SPIRV-LLVM-Translator

@@ -127,3 +127,13 @@ Release=4
 
 Synopsis:
 Upgraded from version 0.32.0 to version 0.32.1
+
+----------------------------------------------------------------
+
+Date: Fri Jan  1 03:42:48 EST 2027
+
+Version=0.33.0
+Release=4
+
+Synopsis:
+Changed from version 0.32.1 to version 0.33.0

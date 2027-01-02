@@ -67,3 +67,13 @@ Release=1
 
 Synopsis:
 Upgraded from version 2024.1 to version 2026.1
+
+----------------------------------------------------------------
+
+Date: Fri Jan  1 03:42:48 EST 2027
+
+Version=2026.2
+Release=3
+
+Synopsis:
+Changed from version 2026.1 to version 2026.2

@@ -40,20 +40,36 @@
 
  namespace Decoration
  {
-@@ -1208,6 +1209,12 @@
+@@ -1126,7 +1127,7 @@
+
+     bool skipSwitcher() const
+     {
+-        return m_skipSwitcher;
++        return m_skipSwitcher || (m_tabGroup && m_hiddenByTabGroup);
+     }
+     void setSkipSwitcher(bool set);
+
+@@ -1143,7 +1144,7 @@
+
+     bool skipPager() const
+     {
+-        return m_skipPager;
++        return m_skipPager || (m_tabGroup && m_hiddenByTabGroup);
+     }
+     void setSkipPager(bool set);
+
+@@ -1208,6 +1209,10 @@
      virtual bool isPlaceable() const;
      virtual bool isCloseable() const = 0;
      bool isShown() const;
 +    WindowTabGroup *tabGroup() const;
 +    void setTabGroup(WindowTabGroup *group);
 +    void setHiddenByTabGroup(bool hidden);
-+    // Temporary group visibility must not overwrite remembered window rules.
-+    void setTabGroupSkipFlags(bool taskbar, bool switcher, bool pager);
 +    bool isHiddenByTabGroup() const;
      bool isHidden() const;
      void setHidden(bool hidden);
      bool isHiddenByShowDesktop() const;
-@@ -2113,6 +2120,9 @@
+@@ -2113,6 +2118,9 @@
      QString m_description;
 
      QString m_activationToken;
@@ -73,7 +89,37 @@
  #include "effect/globals.h"
  #include "utils/common.h"
 
-@@ -4103,7 +4104,19 @@
+@@ -412,10 +413,13 @@
+ void Window::setSkipSwitcher(bool set)
+ {
+     set = rules()->checkSkipSwitcher(set);
+-    if (set == skipSwitcher()) {
++    if (set == m_skipSwitcher) {
+         return;
+     }
+     m_skipSwitcher = set;
++    if (m_tabGroup && m_hiddenByTabGroup) {
++        return;
++    }
+     doSetSkipSwitcher();
+     updateWindowRules(Rules::SkipSwitcher);
+     Q_EMIT skipSwitcherChanged();
+@@ -424,10 +428,13 @@
+ void Window::setSkipPager(bool b)
+ {
+     b = rules()->checkSkipPager(b);
+-    if (b == skipPager()) {
++    if (b == m_skipPager) {
+         return;
+     }
+     m_skipPager = b;
++    if (m_tabGroup && m_hiddenByTabGroup) {
++        return;
++    }
+     doSetSkipPager();
+     updateWindowRules(Rules::SkipPager);
+     Q_EMIT skipPagerChanged();
+@@ -4103,7 +4110,19 @@
  {
      const QSizeF unconstrainedClientSize = nextFrameSizeToClientSize(size);
      const QSizeF constrainedClientSize = constrainClientSize(unconstrainedClientSize);
@@ -94,17 +140,28 @@
  }
 
  RectF Window::fullscreenGeometryRestore() const
-@@ -4300,6 +4313,9 @@
- {
+@@ -4301,6 +4320,9 @@
      if (workspace()->rulebook()->areUpdatesDisabled()) {
          return;
-+    }
-+    if (m_tabGroup && m_hiddenByTabGroup) {
-+        selection &= ~(Rules::SkipTaskbar | Rules::SkipSwitcher | Rules::SkipPager);
      }
++    if (m_tabGroup && m_hiddenByTabGroup) {
++        selection &= ~(Rules::SkipSwitcher | Rules::SkipPager);
++    }
      m_rules.update(this, selection);
  }
-@@ -4441,9 +4457,62 @@
+
+@@ -4334,8 +4356,8 @@
+     maximize(requestedMaximizeMode());
+     setMinimized(isMinimized());
+     setOriginalSkipTaskbar(skipTaskbar());
+-    setSkipPager(skipPager());
+-    setSkipSwitcher(skipSwitcher());
++    setSkipPager(m_skipPager);
++    setSkipSwitcher(m_skipSwitcher);
+     setKeepAbove(keepAbove());
+     setKeepBelow(keepBelow());
+     setFullScreen(isRequestedFullScreen());
+@@ -4441,9 +4463,55 @@
      return !isDeleted() && !isHidden() && !isHiddenByShowDesktop() && !isMinimized();
  }
 
@@ -124,25 +181,6 @@
 +    }
 +}
 +
-+void Window::setTabGroupSkipFlags(bool taskbar, bool switcher, bool pager)
-+{
-+    if (m_skipTaskbar != taskbar) {
-+        m_skipTaskbar = taskbar;
-+        doSetSkipTaskbar();
-+        Q_EMIT skipTaskbarChanged();
-+    }
-+    if (m_skipSwitcher != switcher) {
-+        m_skipSwitcher = switcher;
-+        doSetSkipSwitcher();
-+        Q_EMIT skipSwitcherChanged();
-+    }
-+    if (m_skipPager != pager) {
-+        m_skipPager = pager;
-+        doSetSkipPager();
-+        Q_EMIT skipPagerChanged();
-+    }
-+}
-+
 +bool Window::isHiddenByTabGroup() const
 +{
 +    return m_hiddenByTabGroup;
@@ -150,10 +188,22 @@
 +
 +void Window::setHiddenByTabGroup(bool hidden)
 +{
-+    if (m_hiddenByTabGroup == hidden) {
++    if (isUnmanaged() || m_hiddenByTabGroup == hidden) {
 +        return;
 +    }
++    // Inactive tabs temporarily leave the switcher and pager. Keep the
++    // actual client and rule flags live, including changes while hidden.
++    const bool oldSwitcher = skipSwitcher();
++    const bool oldPager = skipPager();
 +    m_hiddenByTabGroup = hidden;
++    if (skipSwitcher() != oldSwitcher) {
++        doSetSkipSwitcher();
++        Q_EMIT skipSwitcherChanged();
++    }
++    if (skipPager() != oldPager) {
++        doSetSkipPager();
++        Q_EMIT skipPagerChanged();
++    }
 +    for (Window *transient : transients()) {
 +        if (!transient->isDeleted()) transient->setHiddenByTabGroup(hidden);
 +    }
@@ -170,7 +220,20 @@
  void Window::setHidden(bool hidden)
 --- a/src/x11window.cpp
 +++ b/src/x11window.cpp
-@@ -1219,7 +1219,10 @@
+@@ -1003,6 +1003,12 @@
+
+ void X11Window::updateDecoration(bool check_workspace_pos, bool force)
+ {
++    // Override-redirect clients own their geometry and input region, even
++    // when a theme change invalidates decorations for the whole workspace.
++    if (isUnmanaged()) {
++        return;
++    }
++
+     const RectF oldGeometry = moveResizeGeometry();
+
+     const QMarginsF previousFrameMargins = frameMargins();
+@@ -1219,7 +1225,10 @@
      }
      if (isHidden()) {
          info->setState(NET::Hidden, NET::Hidden);
@@ -200,7 +263,7 @@
      Outline *outline() const;
      Placement *placement() const;
      RuleBook *rulebook() const;
-@@ -758,6 +760,7 @@
+@@ -764,6 +766,7 @@
      QTimer m_dpmsTimer;
      std::shared_ptr<FileDescriptor> m_sleepInhibitor;
      bool m_sleepPending = false;
@@ -226,7 +289,7 @@
      initShortcuts();
 
      init();
-@@ -3125,6 +3127,11 @@
+@@ -3143,6 +3145,11 @@
      return m_applicationMenu.get();
  }
 
@@ -408,7 +471,7 @@
      if (!deco->init()) {
 --- /dev/null
 +++ b/src/windowtabgroup.h
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,62 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#pragma once
 +
@@ -444,13 +507,7 @@
 +private:
 +    void updateVisibility();
 +    void reconcileGeometry();
-+    struct SavedState {
-+        bool skipTaskbar;
-+        bool skipSwitcher;
-+        bool skipPager;
-+    };
 +    QList<Window *> m_windows;
-+    QHash<Window *, SavedState> m_saved;
 +    QHash<Window *, int> m_resizeRetries;
 +    QSet<Window *> m_resizingWindows;
 +    QTimer m_geometryTimer;
@@ -479,7 +536,7 @@
 +}
 --- /dev/null
 +++ b/src/windowtabgroup.cpp
-@@ -0,0 +1,328 @@
+@@ -0,0 +1,333 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include "windowtabgroup.h"
 +#include "input.h"
@@ -515,7 +572,6 @@
 +    if (!window || m_windows.contains(window)) {
 +        return;
 +    }
-+    m_saved.insert(window, {window->skipTaskbar(), window->skipSwitcher(), window->skipPager()});
 +    m_windows.append(window);
 +    if (!m_current) {
 +        m_current = window;
@@ -556,14 +612,7 @@
 +void WindowTabGroup::updateVisibility()
 +{
 +    for (Window *window : std::as_const(m_windows)) {
-+        const bool inactive = window != m_current;
-+        const auto saved = m_saved.value(window);
-+        window->setHiddenByTabGroup(inactive);
-+        // Each application keeps its taskbar entry, including inactive tabs.
-+        // Activation through that entry selects the tab in selectForActivation().
-+        window->setTabGroupSkipFlags(saved.skipTaskbar,
-+                                    inactive || saved.skipSwitcher,
-+                                    inactive || saved.skipPager);
++        window->setHiddenByTabGroup(window != m_current);
 +    }
 +}
 +
@@ -664,16 +713,14 @@
 +    }
 +    const bool wasCurrent = m_current == window;
 +    const bool wasActive = workspace()->activeWindow() == window;
-+    const auto saved = m_saved.take(window);
 +    m_resizeRetries.remove(window);
 +    if (m_resizingWindows.remove(window)) window->unrefOffscreenRendering();
 +    m_windows.removeAll(window);
 +    disconnect(window, nullptr, this, nullptr);
-+    window->setTabGroupSkipFlags(saved.skipTaskbar, saved.skipSwitcher, saved.skipPager);
-+    window->setTabGroup(nullptr);
 +    if (!closing && !window->isDeleted()) {
 +        window->setHiddenByTabGroup(false);
 +    }
++    window->setTabGroup(nullptr);
 +    if (wasCurrent) {
 +        m_current = m_windows.isEmpty() ? nullptr : m_windows.first();
 +    }
@@ -694,16 +741,31 @@
 +    : QObject(workspace), m_workspace(workspace)
 +{
 +    connect(workspace, &Workspace::windowAdded, this, [](Window *window) {
-+        if (Window *parent = window->transientFor()) {
-+            window->setHiddenByTabGroup(parent->isHiddenByTabGroup());
++        if (window->isUnmanaged() || window->isInternal()) {
++            return;
 +        }
++        const auto followParent = [window] {
++            if (window->isDeleted()) {
++                return;
++            }
++            Window *parent = window->transientFor();
++            if (parent && window->tabGroup()) {
++                window->tabGroup()->remove(window);
++            }
++            if (!window->tabGroup()) {
++                window->setHiddenByTabGroup(parent && parent->isHiddenByTabGroup());
++            }
++        };
++        connect(window, &Window::transientChanged, window, followParent);
++        followParent();
 +    });
 +}
 +
 +bool WindowTabManager::canGroup(Window *window)
 +{
 +    return window && !window->isDeleted() && window->isNormalWindow()
-+        && !window->isTransient() && !window->isFullScreen()
++        && !window->isUnmanaged() && !window->isInternal() && !window->isAppletPopup()
++        && !window->isTransient() && !window->isRequestedFullScreen() && !window->isFullScreen()
 +        && window->isMovable() && window->isResizable()
 +        && window->decoration() && window->decoration()->style() == KDecoration3::Style::Titled;
 +}
@@ -1035,7 +1097,7 @@
 +#include "moc_tabbeddecoration.cpp"
 --- a/autotests/integration/CMakeLists.txt
 +++ b/autotests/integration/CMakeLists.txt
-@@ -232,3 +232,14 @@
+@@ -232,3 +232,17 @@
  add_subdirectory(effects)
  add_subdirectory(fakes)
  add_subdirectory(activation)
@@ -1050,9 +1112,12 @@
 +    add_dependencies(testWindowTabGroup window_tab_taskbar_probe)
 +    target_compile_definitions(testWindowTabGroup PRIVATE KWIN_TAB_TASKBAR_PROBE="$<TARGET_FILE:window_tab_taskbar_probe>")
 +endif()
++
++# QFINDTESTDATA("kill") requires the Wayland client even in targeted builds.
++add_dependencies(testXdgShellWindow kill)
 --- /dev/null
 +++ b/autotests/integration/window_tab_group_test.cpp
-@@ -0,0 +1,802 @@
+@@ -0,0 +1,853 @@
 +/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include "kwin_wayland_test.h"
 +#include "decorations/tabbeddecoration.h"
@@ -1584,6 +1649,57 @@
 +        QTRY_VERIFY(qobject_cast<Decoration::TabbedDecoration *>(a->window->decoration()));
 +        QTRY_COMPARE(a->window->frameGeometry(), b->window->frameGeometry());
 +    }
++    void pendingFullscreenCannotBeGrouped()
++    {
++        auto a = createClient(); auto b = createClient(); QVERIFY(a && b);
++        a->window->setFullScreen(true);
++        QVERIFY(a->window->isRequestedFullScreen());
++        QVERIFY(!a->window->isFullScreen());
++        QVERIFY(!WindowTabManager::canGroup(a->window));
++        QVERIFY(!workspace()->windowTabManager()->groupWindows(a->window, b->window));
++        QTRY_VERIFY(a->window->isFullScreen());
++    }
++    void dialogFollowsNewParent()
++    {
++        auto a = createClient(); auto b = createClient(); QVERIFY(a && b);
++        group(a.get(), b.get());
++        auto dialog = createClient(a->shell.get()); QVERIFY(dialog);
++        a->window->tabGroup()->select(b->window);
++        QTRY_VERIFY(dialog->window->isHiddenByTabGroup());
++        dialog->shell->set_parent(b->shell->object());
++        QTRY_COMPARE(dialog->window->transientFor(), b->window.data());
++        QVERIFY(!dialog->window->isHiddenByTabGroup());
++        dialog->shell->set_parent(a->shell->object());
++        QTRY_COMPARE(dialog->window->transientFor(), a->window.data());
++        QVERIFY(dialog->window->isHiddenByTabGroup());
++        dialog->shell->set_parent(nullptr);
++        QTRY_VERIFY(!dialog->window->transientFor());
++        QVERIFY(!dialog->window->isHiddenByTabGroup());
++    }
++    void changedSkipFlagsSurviveTabSwitch()
++    {
++        auto a = createClient(); auto b = createClient(); QVERIFY(a && b);
++        group(a.get(), b.get());
++        auto tabs = b->window->tabGroup();
++        b->window->setOriginalSkipTaskbar(true);
++        b->window->setSkipPager(true);
++        b->window->setSkipSwitcher(true);
++        tabs->select(a->window);
++        tabs->select(b->window);
++        QVERIFY(b->window->skipTaskbar());
++        QVERIFY(b->window->skipPager());
++        QVERIFY(b->window->skipSwitcher());
++        a->window->setSkipPager(false);
++        a->window->setSkipSwitcher(false);
++        QVERIFY(a->window->skipPager());
++        QVERIFY(a->window->skipSwitcher());
++        tabs->remove(a->window);
++        QVERIFY(!a->window->skipPager());
++        QVERIFY(!a->window->skipSwitcher());
++        QVERIFY(b->window->skipTaskbar());
++        QVERIFY(b->window->skipPager());
++        QVERIFY(b->window->skipSwitcher());
++    }
 +    void detachRestoresWindows()
 +    {
 +        auto a = createClient(); auto b = createClient(); QVERIFY(a && b);
@@ -1922,3 +2038,106 @@
 +
 +QTEST_MAIN(WindowTabTaskbarProbe)
 +#include "window_tab_taskbar_probe.moc"
+--- a/autotests/integration/x11_window_test.cpp
++++ b/autotests/integration/x11_window_test.cpp
+@@ -125,6 +125,7 @@
+     void testStackOppositeFromApplication();
+     void testStackOppositeFromTool();
+     void testStackOppositeNoSibling();
++    void testOverrideRedirectDecorationRefresh();
+     void testOverrideRedirectReparent();
+     void testOverrideRedirectStackingAbove();
+     void testOverrideRedirectStackingBelow();
+@@ -168,6 +169,9 @@
+ void X11WindowTest::cleanup()
+ {
+     Test::destroyWaylandConnection();
++    // Closed windows stay in the stack while an effect holds a reference.
++    // Fail here if teardown leaks a window, before the next case starts.
++    QTRY_VERIFY(workspace()->stackingOrder().isEmpty());
+ }
+
+ static X11Window *createWindow(xcb_connection_t *connection, const Rect &geometry, std::function<void(xcb_window_t)> setup = {})
+@@ -3399,6 +3403,34 @@
+     xcb_flush(c.get());
+     QVERIFY(stackingOrderChangedSpy.wait());
+     QCOMPARE(workspace()->stackingOrder(), (QList<Window *>{window1, window3, window2}));
++}
++
++void X11WindowTest::testOverrideRedirectDecorationRefresh()
++{
++    Test::XcbConnectionPtr c = Test::createX11Connection();
++    QVERIFY(!xcb_connection_has_error(c.get()));
++
++    X11Window *managed = createWindow(c.get(), Rect(200, 200, 320, 240));
++    QVERIFY(managed);
++    QVERIFY(managed->isDecorated());
++    X11Window *helper = createWindow(c.get(), Rect(100, 100, 32, 32), [&](xcb_window_t id) {
++        const uint32_t value = 1;
++        xcb_change_window_attributes(c.get(), id, XCB_CW_OVERRIDE_REDIRECT, &value);
++    });
++    QVERIFY(helper);
++    QVERIFY(helper->isUnmanaged());
++    QVERIFY(!helper->isDecorated());
++    const RectF geometry = helper->frameGeometry();
++    const QPointF outside = geometry.topLeft() - QPointF(1, 1);
++    QVERIFY(!helper->hitTest(outside));
++
++    // DecorationBridge invalidates all windows when reloading the theme.
++    managed->invalidateDecoration();
++    helper->invalidateDecoration();
++    QVERIFY(managed->isDecorated());
++    QVERIFY(!helper->isDecorated());
++    QCOMPARE(helper->frameGeometry(), geometry);
++    QVERIFY(!helper->hitTest(outside));
+ }
+
+ void X11WindowTest::testOverrideRedirectReparent()
+--- a/autotests/integration/stacking_order_test.cpp
++++ b/autotests/integration/stacking_order_test.cpp
+@@ -78,6 +78,9 @@
+ void StackingOrderTest::cleanup()
+ {
+     Test::destroyWaylandConnection();
++    // Closed windows stay in the stack while an effect holds a reference.
++    // Fail here if teardown leaks a window, before the next case starts.
++    QTRY_VERIFY(workspace()->stackingOrder().isEmpty());
+ }
+
+ void StackingOrderTest::testTransientIsAboveParent()
+--- a/autotests/integration/maximize_test.cpp
++++ b/autotests/integration/maximize_test.cpp
+@@ -73,6 +73,9 @@
+ void TestMaximized::cleanup()
+ {
+     Test::destroyWaylandConnection();
++    // Closed windows stay in the stack while an effect holds a reference.
++    // Fail here if teardown leaks a window, before the next case starts.
++    QTRY_VERIFY(workspace()->stackingOrder().isEmpty());
+
+     // adjust config
+     auto group = kwinApp()->config()->group(QStringLiteral("Windows"));
+--- a/autotests/integration/xdgshellwindow_test.cpp
++++ b/autotests/integration/xdgshellwindow_test.cpp
+@@ -2695,6 +2695,7 @@
+     QVERIFY(child);
+
+     QSignalSpy popupDismissedSpy(popup.get(), &Test::XdgPopup::doneReceived);
++    QSignalSpy popupClosedSpy(child.data(), &Window::closed);
+
+     // create another toplevel that gets focus
+     std::unique_ptr<KWayland::Client::Surface> otherSurface = Test::createSurface();
+@@ -2705,7 +2706,12 @@
+     workspace()->activateWindow(other);
+
+     QVERIFY(popupDismissedSpy.wait());
+-    QVERIFY(!child); // and the server-side window closed immediately too
++    // Dismissal must close the server window immediately. An effect can
++    // keep the closed object alive only until the exit animation finishes.
++    QCOMPARE(popupClosedSpy.count(), 1);
++    QVERIFY(!child || child->isDeleted());
++    QVERIFY(!workspace()->windows().contains(child.data()));
++    QTRY_VERIFY(!child);
+ }
+
+ void TestXdgShellWindow::testMinimumSize()
