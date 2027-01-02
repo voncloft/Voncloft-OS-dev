@@ -190,8 +190,8 @@ f:c0dd249c01ef3729e2317bd5244c2b9b:openjdk/CHANGELOG
 f:ec42fae2cd9c4afedeab617315cd4f55:openjdk/post-install.sh
 f:2bc6b4a036e1d4285cc61e4c79806f6c:openjdk/spkgbuild
 f:ee6652416ff54d5714d6ac79418ec2c1:openjdk/override
-f:8e3cf31a2a790ad3efa569ab02342731:flexget/CHANGELOG
-f:b6edddfa8716f7a796ecbdde9eaed84c:flexget/spkgbuild
+f:dc7b88728e136860dbb1b284613ee23e:flexget/CHANGELOG
+f:c859c02d81f94c0dec213d120f33bb67:flexget/spkgbuild
 f:9a0e38db754c2c694d32d1da60f925a9:chessx/CHANGELOG
 f:f2a11913ac7171735704aee73ea0607e:chessx/spkgbuild
 f:5ace2e28de51f7029e4750af377bded3:chessx/override
@@ -218,8 +218,8 @@ f:da1b5902f72a6c090245f59a03f70cc0:ncdu/.pkgfiles
 f:002e9e75bec3c438a483188239234c4d:ncdu/CHANGELOG
 f:4976ceaca0aba4697c0460f2955d0a95:ncdu/spkgbuild
 f:1e3acb2431849687ce0a7d427dc22940:chatgpt-desktop/.pkgfiles
-f:7329d4d1b21e11607a75a027afed020c:chatgpt-desktop/CHANGELOG
-f:3e2b3a9b6580af69d64c4a91f19ab2f7:chatgpt-desktop/spkgbuild
+f:b066e80860e6411fe0f14184e91862cc:chatgpt-desktop/CHANGELOG
+f:5c4069d9fab098142c04af665efe8b29:chatgpt-desktop/spkgbuild
 f:ff98c74d15a25eb8b8c619aeb3753c58:chatgpt-desktop/override
 f:4e258807ea250fa0bfc9c6ca29c76dcd:chatgpt-desktop/desktop-launcher
 f:64040a51058c820808dc5643c166221a:qemu/.pkgfiles

@@ -1779,8 +1779,8 @@ f:3f5c09177220d4ac8d6bd65fc6477ff0:perl-moox-late/override
 f:dc3ebee1fd659e4f8ec854f9f24a38eb:perl-set-intspan/CHANGELOG
 f:1295c181cb9622ff3e9e0771013cb767:perl-set-intspan/spkgbuild
 f:11e839f1a693be9d91ac483d4acd80ea:perl-set-intspan/override
-f:e536188da0f512d3fa70a861b36f1db4:perl-xml-atom/CHANGELOG
-f:b3cb2ee28facda4e240430d0bb42d11e:perl-xml-atom/spkgbuild
+f:70ebcf53b6f4c13d0318b3cee2ed70c3:perl-xml-atom/CHANGELOG
+f:be8130928f087da43a62fe7a4d7e17b4:perl-xml-atom/spkgbuild
 f:717767938150d918afc5d832b1b21cf5:perl-xml-atom/override
 f:4140aa98fee2ef73e045750aa7986dc3:perl-file-slurper/CHANGELOG
 f:1733493c7e54fc50538aa822598f9ecf:perl-file-slurper/spkgbuild

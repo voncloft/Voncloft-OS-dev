@@ -79,3 +79,13 @@ Release=3
 
 Synopsis:
 Upgraded from version 2.22 to version 3.12
+
+----------------------------------------------------------------
+
+Date: Fri Jan  1 08:56:38 PM EST 2027
+
+Version=3.13
+Release=4
+
+Synopsis:
+Changed from version 3.12 to version 3.13

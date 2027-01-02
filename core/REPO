@@ -1400,8 +1400,8 @@ f:539173bc5019474da48bea357cc5b235:m4/CHANGELOG
 f:fbec318ee483ea26a0d26c7a393d8f7e:m4/spkgbuild
 f:85d0cffc3e99919fcb47b718e2f28548:parcellite/CHANGELOG
 f:f4a5d388d4f74450319f7d5daa5ce03d:parcellite/spkgbuild
-f:6b856d0f7b83ffe435b4d97fab33c5e5:deadbeef/CHANGELOG
-f:0268f4671975ad1a939961e38ce06760:deadbeef/spkgbuild
+f:3d0a6bfd26f59c8ee788c6f181ff123e:deadbeef/CHANGELOG
+f:fa4d65b940fb706d33c5f160ad22c3fe:deadbeef/spkgbuild
 f:2d7a89b6689796351c5a35b4c1cb17f5:deadbeef/override
 f:c4df53925411befc3e44d522fab5159d:go/CHANGELOG
 f:6c565156ee60e4777fefcee209b61964:go/spkgbuild
@@ -1673,8 +1673,8 @@ f:9d166198852232934f8001d50552afea:yelp-tools/spkgbuild
 f:eca42e3356b6dd0c13ceaf010b4664c9:cdparanoia/spkgbuild
 f:ebc40759b3fdc4fb15ba39ce5062e715:cdparanoia/override
 f:b7a1d1b0d928b3721270c0a44cb67a79:flex/.pkgfiles
-f:7333465a2cfd90de2400c06a5e0a890e:flex/CHANGELOG
-f:05f4369e8407b968277676ea952e3176:flex/spkgbuild
+f:f49cf33a49c8fd4c03c18c288f395ddb:flex/CHANGELOG
+f:453dc3cbd9511f73ddbaae609e7d1b06:flex/spkgbuild
 f:f3e0eb6014974090dd2593151485e75c:ntfs-3g/readme
 f:3259233434bf762d8357309e912576fd:ntfs-3g/CHANGELOG
 f:b45f7d933eaefbfb55a6a4d345cc2262:ntfs-3g/ntfs-3g-2016.2.22-security_fix-1.patch

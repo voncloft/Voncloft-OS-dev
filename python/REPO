@@ -1603,8 +1603,8 @@ f:785467e368709bcc7ce7703ec12a84a0:python-colorcet/CHANGELOG
 f:a87277c78025ef62da883fc39afa7e36:python-colorcet/spkgbuild
 f:23cd81057af9658a8766c86d37446d38:python-lazr.config/CHANGELOG
 f:404b5b7fb32f70713d2440449cc8716b:python-lazr.config/spkgbuild
-f:3557598e41567c7f4b724eca5a22c749:python-qtpy/CHANGELOG
-f:b78a157bbdc517c73d1fe6e6a293b45a:python-qtpy/spkgbuild
+f:eec0eae95e488c5bf7a6fa000ff74230:python-qtpy/CHANGELOG
+f:e638bec0aac74f9f6ea04e107495fa21:python-qtpy/spkgbuild
 f:9ae229c58d99d034b98f3f2031364ad9:python-packaging/.pkgfiles
 f:00f87fe92184422b00d0918d080c0c30:python-packaging/CHANGELOG
 f:49029df9e81e34279209b5f467c763b1:python-packaging/spkgbuild
@@ -2834,8 +2834,8 @@ f:e335014f78bbd4a868d0f33580be7761:python-termstyle/CHANGELOG
 f:e038d3f601e6e39fa5a2911c83eaab2d:python-termstyle/spkgbuild
 f:8bc1afdebb43efa7ec58f3e9246e4abb:python-fs/CHANGELOG
 f:286e25a5b521e4d11cc6e515463fcee3:python-fs/spkgbuild
-f:66293976fe4b64650279f50446e2b806:python-astroid/CHANGELOG
-f:e487f85884043fd6a5160c96183666c5:python-astroid/spkgbuild
+f:c4a801456bd31368410b0b8feb161002:python-astroid/CHANGELOG
+f:2aa5ff89d2f69666cd7bcc853e86c831:python-astroid/spkgbuild
 f:e3a8e31623d92b8271423bcdd663c8cd:python-litescope/CHANGELOG
 f:ec83367b540719fae0e1a0ce6319b742:python-litescope/spkgbuild
 f:88d670ecc8a4563ad7fc2d6d41a1e2f1:python-sympy/CHANGELOG
@@ -3830,8 +3830,8 @@ f:b2f5fd87d1fe646465bd4925b0b0837f:python-pecan/spkgbuild
 f:e10d6531a7218d1ce870059dcc3244a4:python-visitor/CHANGELOG
 f:ccd771395a0382b1ae7f11b6f880c96f:python-visitor/spkgbuild
 f:cdd62751f8aac2ba8615d930889f310d:python-pycparser/.pkgfiles
-f:a843ecc0eb4636f246150c7fa5fb44a2:python-pycparser/CHANGELOG
-f:1e085797f0a1ac5eb16765ee2e64e03f:python-pycparser/spkgbuild
+f:45686cf16512b41f9fa4e50e29f62fe0:python-pycparser/CHANGELOG
+f:4b68a5e217fd83a04786f8603da52565:python-pycparser/spkgbuild
 f:071aab60333fd544ad8bc2c3765be77c:python-pycparser/override
 f:e6e2ac07be5b94cc58fc9a869c47f3cc:python-repoze.lru/CHANGELOG
 f:5de2dc9fbbd753cc2b09555ccf09221f:python-repoze.lru/spkgbuild
@@ -3868,8 +3868,8 @@ f:b26c9ab5ae628888f8509551ca0a9c7c:python-tox/spkgbuild
 f:40cafa9905152fa97c73f26e0fab7ae2:python-wxpython/CHANGELOG
 f:c38e3f74ea081e27a95e4148ab50093e:python-wxpython/spkgbuild
 f:37ebbcad5467dbe44311dc48559d71ac:python-wxpython/override
-f:4e0f361fa1bf6d20e5b0c15f9e1c30ab:python-pyvcd/CHANGELOG
-f:0e2fb56c54a9e9ce00a4b04a76ddf7a3:python-pyvcd/spkgbuild
+f:5b277c0a32e93b4b12ff82862ef80ad3:python-pyvcd/CHANGELOG
+f:0730b15a3f35e3b37717f7d90bb6d9af:python-pyvcd/spkgbuild
 f:fa1ba6e1e31a7c26aa4e6f60ad1bdc2f:python-click-default-group/CHANGELOG
 f:6683b57a1f77996fb3e9b2f8992df287:python-click-default-group/spkgbuild
 f:ef6679231da00491c836682e3ebe0cdc:python-uncertainties/CHANGELOG
@@ -4784,8 +4784,8 @@ f:bd40a01be3e3de35ffa54ac5404782c9:python-selinux/CHANGELOG
 f:8e85581410bc526a0f67fe19f0ab16a2:python-selinux/spkgbuild
 f:21250a1756907521c06be2bd2c81b775:python-qrcode/CHANGELOG
 f:009857344c5fbb4eb2b88505c0b80799:python-qrcode/spkgbuild
-f:a2bdfaa53cda87083565b928e3af24d5:python-pipenv/CHANGELOG
-f:025123fa30bb912e9a3449357bee6449:python-pipenv/spkgbuild
+f:2aca5cce9621262ef0a5f6cf3b94e2f3:python-pipenv/CHANGELOG
+f:0cfc99e89bf034a8da8cd2b1dfa49565:python-pipenv/spkgbuild
 f:42b54044b3f0625fb58367b2838c8edf:python-blist/CHANGELOG
 f:0679a3da36e55202d73a9e6718a133ab:python-blist/spkgbuild
 f:2c0255064a731fb154c65b80140c2154:python-bcrypt/CHANGELOG

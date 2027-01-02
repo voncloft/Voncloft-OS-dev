@@ -50,3 +50,37 @@ sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.16.142\| server/blackli
 bash /usr/libexec/update-repo/changelog server/blacklist-hosts/spkgbuild Changed\ from\ version\ 3.16.141\ to\ version\ 3.16.142
 sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2026.2\| xorg/xorgproto/spkgbuild # update-repo-version 2026.1 2026.2
 bash /usr/libexec/update-repo/changelog xorg/xorgproto/spkgbuild Changed\ from\ version\ 2026.1\ to\ version\ 2026.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=20270101\| beta/tl-unx/spkgbuild # update-repo-version 20261231 20270101
+bash /usr/libexec/update-repo/changelog beta/tl-unx/spkgbuild Changed\ from\ version\ 20261231\ to\ version\ 20270101
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=1.11.0\| core/deadbeef/spkgbuild # update-repo-version 1.10.4 1.11.0
+bash /usr/libexec/update-repo/changelog core/deadbeef/spkgbuild Changed\ from\ version\ 1.10.4\ to\ version\ 1.11.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.7.31\| core/flex/spkgbuild # update-repo-version 2.7.29 2.7.31
+bash /usr/libexec/update-repo/changelog core/flex/spkgbuild Changed\ from\ version\ 2.7.29\ to\ version\ 2.7.31
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=26.1218.151242\| extra/chatgpt-desktop/spkgbuild # update-repo-version 26.1218.102019 26.1218.151242
+bash /usr/libexec/update-repo/changelog extra/chatgpt-desktop/spkgbuild Changed\ from\ version\ 26.1218.102019\ to\ version\ 26.1218.151242
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.25.2\| extra/flexget/spkgbuild # update-repo-version 3.25.1 3.25.2
+bash /usr/libexec/update-repo/changelog extra/flexget/spkgbuild Changed\ from\ version\ 3.25.1\ to\ version\ 3.25.2
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.7.31\| lfs-base-install/flex/spkgbuild # update-repo-version 2.7.29 2.7.31
+bash /usr/libexec/update-repo/changelog lfs-base-install/flex/spkgbuild Changed\ from\ version\ 2.7.29\ to\ version\ 2.7.31
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.5\| libs/confuse/spkgbuild # update-repo-version 3.4 3.5
+bash /usr/libexec/update-repo/changelog libs/confuse/spkgbuild Changed\ from\ version\ 3.4\ to\ version\ 3.5
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=9.7.0\| libs/simdutf/spkgbuild # update-repo-version 9.6.0 9.7.0
+bash /usr/libexec/update-repo/changelog libs/simdutf/spkgbuild Changed\ from\ version\ 9.6.0\ to\ version\ 9.7.0
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=5.5.7\| libs/tesseract/spkgbuild # update-repo-version 5.5.6 5.5.7
+bash /usr/libexec/update-repo/changelog libs/tesseract/spkgbuild Changed\ from\ version\ 5.5.6\ to\ version\ 5.5.7
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=38705\| media/mplayer/spkgbuild # update-repo-version 38702 38705
+bash /usr/libexec/update-repo/changelog media/mplayer/spkgbuild Changed\ from\ version\ 38702\ to\ version\ 38705
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=164.0a1.20270101213945\| nonfree/firefox-bin/spkgbuild # update-repo-version 164.0a1.20261231213711 164.0a1.20270101213945
+bash /usr/libexec/update-repo/changelog nonfree/firefox-bin/spkgbuild Changed\ from\ version\ 164.0a1.20261231213711\ to\ version\ 164.0a1.20270101213945
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.44\| perl/perl-xml-atom/spkgbuild # update-repo-version 0.43 0.44
+bash /usr/libexec/update-repo/changelog perl/perl-xml-atom/spkgbuild Changed\ from\ version\ 0.43\ to\ version\ 0.44
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=4.4.3\| python/python-astroid/spkgbuild # update-repo-version 4.4.2 4.4.3
+bash /usr/libexec/update-repo/changelog python/python-astroid/spkgbuild Changed\ from\ version\ 4.4.2\ to\ version\ 4.4.3
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2027.0.6\| python/python-pipenv/spkgbuild # update-repo-version 2027.0.2 2027.0.6
+bash /usr/libexec/update-repo/changelog python/python-pipenv/spkgbuild Changed\ from\ version\ 2027.0.2\ to\ version\ 2027.0.6
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=3.13\| python/python-pycparser/spkgbuild # update-repo-version 3.12 3.13
+bash /usr/libexec/update-repo/changelog python/python-pycparser/spkgbuild Changed\ from\ version\ 3.12\ to\ version\ 3.13
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=0.5.6\| python/python-pyvcd/spkgbuild # update-repo-version 0.5.5 0.5.6
+bash /usr/libexec/update-repo/changelog python/python-pyvcd/spkgbuild Changed\ from\ version\ 0.5.5\ to\ version\ 0.5.6
+sed -i -e s\|\^\[\[:space:\]\]\*version=.\*\$\|version=2.5.0\| python/python-qtpy/spkgbuild # update-repo-version 2.4.3 2.5.0
+bash /usr/libexec/update-repo/changelog python/python-qtpy/spkgbuild Changed\ from\ version\ 2.4.3\ to\ version\ 2.5.0

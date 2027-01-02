@@ -2,7 +2,7 @@
 # depends : perl-class-data-inheritable perl-uri perl-xml-libxml
 
 name=perl-xml-atom
-version=0.43
+version=0.44
 release=2
 
 _name=XML-Atom

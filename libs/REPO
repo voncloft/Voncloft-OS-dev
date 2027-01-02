@@ -379,8 +379,8 @@ f:b4a7dd4ca51e36ca8a1c6dca9be5b7aa:libx11/CHANGELOG
 f:ea89cd732696793293dcb327187e6ed5:libx11/spkgbuild
 f:da5757663d3e7a92cb5fa953bc71b809:libx11/override
 f:b85754471ef9b23c59c65eb752b05268:tesseract/.pkgfiles
-f:a183b11a8266d66e2f297ab6a45f0025:tesseract/CHANGELOG
-f:f69244612c2f3f1047c71bf39952e70d:tesseract/spkgbuild
+f:9cd928fb2de5e1b32cb26c414746ca33:tesseract/CHANGELOG
+f:be748a72860208cb5934997df9b15c51:tesseract/spkgbuild
 f:4ab928c09d4990dc30b5fe79813c61da:tesseract/override
 f:91fcf99fbe327b32a871b947b2135d2d:libpgm/CHANGELOG
 f:b9e34d9ac441b86f4b52d74dff6e3e3a:libpgm/spkgbuild
@@ -497,8 +497,8 @@ f:3dfbdf3b91b0ec315cc8ffe4b459eeb2:libpipeline/spkgbuild
 f:6ca34f8210ed856a1aeb18d3d23cc520:libspectre/.pkgfiles
 f:81a6c6c2cfa799b0fbb2d933d3bbdc8f:libspectre/CHANGELOG
 f:18eecc4cc02f7a3726ad96ca97d967dc:libspectre/spkgbuild
-f:c1ec579c38932b53eab2a8b593e7a61c:simdutf/CHANGELOG
-f:4ab352eecd032b434006ba2d038c1ba8:simdutf/spkgbuild
+f:7e3484ab3c3e3c8f010d0a8cef61ec9c:simdutf/CHANGELOG
+f:19c8e1d8306ca2ceb8da12a60a71fb2c:simdutf/spkgbuild
 f:ab5490fc41ec6d5a0fc62e9c2197e29a:simdutf/override
 f:546b98da6946f7c38ea2107f381a7c16:libspnav/spkgbuild
 f:927af33215eff1be7ee372da43e3342f:libspnav/override
@@ -703,8 +703,8 @@ f:a2df00a6809d9ee7ac2e9d7b85539c53:libcurl-gnutls/override
 f:86d40a4fee388766ec315521b3da76fb:ktoblzcheck/CHANGELOG
 f:8f5748c4c0fc648374ffadcf8cf11f7f:ktoblzcheck/spkgbuild
 f:c5037ccc431d36f9dfbf86f158cd7014:ktoblzcheck/override
-f:394dedb6904c4916aff765c362473f36:confuse/CHANGELOG
-f:6b98075710c16b0d9cf812cbdc90cae4:confuse/spkgbuild
+f:5dd8457014c574c91ceddaff034ccdcb:confuse/CHANGELOG
+f:d7dcc81d072e5cf937443b83a850e104:confuse/spkgbuild
 f:4ff67c317d64f9993b72981342461805:gcab/CHANGELOG
 f:d406ec1dd76bd807cf0f4c96ee6f2c4c:gcab/spkgbuild
 f:36db3a72714ae3e71ab666bced9cd32d:libksba/.pkgfiles
